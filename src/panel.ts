@@ -1,6 +1,6 @@
 import type { Citation, Figure, RelayEvent, Source } from "./facts.ts";
 import type { DayPlan } from "./schedule.ts";
-import { formatDate } from "./timeline.ts";
+import { formatDate, partOf } from "./timeline.ts";
 
 const escapeHtml = (text: string): string =>
   text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -20,7 +20,8 @@ export const eventHtml = (
   event: RelayEvent,
   sources: readonly Source[],
   onMap: boolean,
-): string => `<p>${formatDate(event.date, event.precision)}</p>
+): string => `<p><small>${partOf(event.date)}</small></p>
+<p>${formatDate(event.date, event.precision)}</p>
 <h2>${escapeHtml(event.title)}</h2>
 <span class="badge">${escapeHtml(event.confidence)}</span>
 <p>${escapeHtml(event.summary)}</p>

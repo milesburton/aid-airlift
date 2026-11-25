@@ -31,10 +31,18 @@
 
 - **MSF compilation:** quotes contemporary press reports. Locators give the PDF
   page and the quoted publication. Ratings reflect that these are quotations.
-- **Haulman, US Air Force history:** Part 1 was supplied as text and has not
-  been compared with the PDF. It was not published with Baidoa-only flight
-  figures. It names both "Belen Huen" and "Beladweyne", which appear to be the
-  same town.
+- **Haulman, US Air Force history:** Parts 1 and 2 were supplied as text and have
+  not been compared with the PDF. Part 1 gave no Baidoa-only flight figures. Part
+  2 is the only source for most events after May 1993 and writes from a US
+  military viewpoint. Check these in the original:
+  - Part 1 names both "Belen Huen" and "Beladweyne", apparently the same town.
+  - The mine attacks of 19 and 22 August 1993: the casualty sentence is garbled,
+    so its numbers are not used.
+  - Reinforcement flights are dated from 5 October, before the 7 October
+    announcement.
+  - UN strength is given as about 16,000 and later about 20,000.
+  - 59 flights are reported for early 1994 and 59 missions for early 1995.
+  - Somali casualties are given only as 500 to 1,500 wounded.
 - **Not read:** the Marine Corps history of Restore Hope. US military and CDC
   sites refused automated download and were not bypassed.
 

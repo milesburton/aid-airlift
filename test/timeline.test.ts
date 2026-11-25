@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chronological, formatDate, sceneFor } from "../src/timeline.ts";
+import { chronological, formatDate, partOf, sceneFor } from "../src/timeline.ts";
 
 const scenes = [{ date: "1992-12-19" }, { date: "1992-02-11" }];
 
@@ -19,8 +19,14 @@ describe("timeline", () => {
     expect(() => sceneFor([], "1992-01-01")).toThrow("No imagery");
   });
 
+  it("divides the story at the handover to the United Nations", () => {
+    expect(partOf("1993-05-03")).toContain("Part 1");
+    expect(partOf("1993-05-04")).toContain("Part 2");
+  });
+
   it("formats dates in British English", () => {
     expect(formatDate("1992-12-16")).toBe("16 December 1992");
     expect(formatDate("1992-08-01", "month")).toBe("August 1992");
+    expect(formatDate("1995-01-01", "year")).toBe("1995");
   });
 });

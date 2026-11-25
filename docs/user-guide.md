@@ -49,4 +49,6 @@ Flight rates are marked **reported** (a source gives it for that date),
 - "Unloaded so far" counts only the flights on the date shown, using the assumed
   or reported load. It is not a historical total.
 - Open **What we do not know**: the gaps are part of the lesson.
-- The material covers famine deaths and armed violence.
+- The material covers famine deaths, armed violence, civilians under fire and the
+  treatment of the dead in 1993.
+- Part 2 rests largely on one US military history. Say so.

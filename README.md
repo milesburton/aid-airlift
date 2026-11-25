@@ -14,12 +14,12 @@ screen.
 | ------------------------------------------------------------------------- | -------------------------------- |
 | Terrain and satellite imagery (January 1992, December 1992, January 1993) | Real data                        |
 | Airstrip outline, from a survey tagged as 1992                            | Real data                        |
-| Timeline of dated events from April 1992 to May 1993                      | Sourced, with confidence ratings |
+| Timeline of dated events from April 1992 to 1995, in two parts            | Sourced, with confidence ratings |
 | C-130 arrivals, unloading and departures                                  | Reconstruction                   |
 | Present-day roads (off by default)                                        | Real, but not from 1992          |
 
-Not yet built: onward distribution by truck, armed groups, crowds, helicopters,
-and Part 2 (May 1993 to March 1995).
+Not yet built: onward distribution by truck, armed groups, crowds, helicopters
+and a Mogadishu map. Part 2 (May 1993 to 1995) appears as text only.
 
 ## Quick start
 

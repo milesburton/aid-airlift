@@ -9,10 +9,36 @@
 
 ## Structure
 
-- Part 1, August 1992 to May 1993: famine, Provide Relief, Restore Hope,
-  early stabilisation. Current work.
-- Part 2, May 1993 to March 1995: UNOSOM II, the conflict with Aidid, the Battle
-  of Mogadishu, withdrawal. Not started; needs its source text.
+The Air Force history (both parts) guides the story. Aid is the thread: how it
+got in, what obstructed it, and what happened to it when the mission changed.
+
+| Chapter                 | Dates                | Place     | Shows                                  |
+| ----------------------- | -------------------- | --------- | -------------------------------------- |
+| 1 Famine and airlift    | to Dec 1992          | Baidoa    | Flights, distribution, looting         |
+| 2 Troops secure the aid | Dec 1992 to May 1993 | Baidoa    | Escorted distribution                  |
+| 3 From aid to war       | May to Sep 1993      | Mogadishu | Mission change, air and ground attacks |
+| 4 3 and 4 October       | Oct 1993             | Mogadishu | The battle, both sides and residents   |
+| 5 Withdrawal            | Oct 1993 to 1995     | Mogadishu | Departure, warehouses looted           |
+
+Chapters 1 and 2 are Part 1; 3 to 5 are Part 2.
+
+## What Part 2 requires
+
+- A second map, Mogadishu. Landsat scenes exist for 17 August and 20 October
+  1993, among others. 30 m pixels will not show streets clearly or any building.
+- Positions of the raid, crash sites and UN bases from a source with
+  coordinates. The history only gives relative distances.
+- Helicopter models. FlightGear has a UH-60 (not yet inspected for quality or
+  licence). No AH-6, C-5 or C-141 model has been found.
+- Sources beyond one US history, especially Somali and UN accounts.
+- Violence shown only as sourced, with civilians distinct from armed groups.
+
+## Order of work
+
+1. Distribution from Baidoa airstrip (chapters 1 and 2).
+2. Looting and armed groups in Baidoa.
+3. Mogadishu map and chapter structure.
+4. Chapter 4.
 
 ## Progress
 
@@ -20,9 +46,8 @@
   `data/gaps.json`.
 - Phase 1 (map): done for Baidoa.
 - Phase 2 (aircraft): done as a labelled reconstruction.
-- Next, phase 3: distribution from the airstrip to feeding centres. Positions and
-  convoy records are not yet found, so it needs the same labelling decision.
-- Then phase 4, armed groups and crowds; then Part 2.
+- Part 2: events and figures added to the timeline; nothing drawn yet.
+- Next: see "Order of work".
 
 ## Changes from the first draft
 

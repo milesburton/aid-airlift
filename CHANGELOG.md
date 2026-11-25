@@ -10,6 +10,7 @@
 - US Air Force history added: more events and figures.
 - Full documentation.
 - Licensed `GPL-2.0-or-later`.
+- Part 2 of the Air Force history: events and figures to 1995, and part headings.
 
 ## 0.1.0, 25 November 2026
 

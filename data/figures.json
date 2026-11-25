@@ -239,5 +239,99 @@
       }
     ],
     "note": "Not specific to Baidoa."
+  },
+  {
+    "id": "battle-casualties",
+    "title": "Casualties, 3 and 4 October 1993",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "18 US soldiers killed and up to 84 US personnel wounded; two other UN soldiers killed and nine wounded; between 500 and 1,500 Somalis wounded",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 2, note 33"
+          }
+        ]
+      }
+    ],
+    "note": "A US Air Force history. It gives no figure for Somalis killed and does not separate fighters from civilians."
+  },
+  {
+    "id": "un-strength",
+    "title": "UN force strength",
+    "confidence": "disputed",
+    "values": [
+      {
+        "value": "UNOSOM II eventually about 16,000 peacekeepers from 21 nations",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 2, note 18"
+          }
+        ]
+      },
+      {
+        "value": "About 20,000 UN troops remaining after US forces left in 1994",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 2, note 46"
+          }
+        ]
+      }
+    ],
+    "note": "The same history gives both; they may describe different dates."
+  },
+  {
+    "id": "us-after",
+    "title": "US forces after May 1993",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "About 2,600 logistics personnel, a quick reaction force of 1,100 and a small special operations element",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 2, note 17"
+          }
+        ]
+      }
+    ],
+    "note": "US troop numbers fell by about 80 per cent."
+  },
+  {
+    "id": "withdrawal-lift",
+    "title": "US withdrawal by air, 7 January to 24 March 1994",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "59 flights carrying more than 1,400 passengers and 1,400 short tons of cargo",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 2, note 42"
+          }
+        ]
+      }
+    ],
+    "note": "The history also gives 59 missions for early 1995, which may be a copying error."
+  },
+  {
+    "id": "assessment",
+    "title": "The Air Force historian's verdict",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "A qualified failure: limited objectives with ample forces succeeded; nation-building with too few did not",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 2, note 47"
+          }
+        ]
+      }
+    ],
+    "note": "One historian's interpretation, from a US military viewpoint."
   }
 ]

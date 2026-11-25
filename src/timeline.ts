@@ -16,6 +16,7 @@ export const sceneFor = <T extends Dated>(scenes: readonly T[], date: string): T
 };
 
 const MONTH = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+const YEAR = new Intl.DateTimeFormat("en-GB", { year: "numeric", timeZone: "UTC" });
 const DAY = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "long",
@@ -24,4 +25,12 @@ const DAY = new Intl.DateTimeFormat("en-GB", {
 });
 
 export const formatDate = (date: string, precision = "day"): string =>
-  (precision === "month" ? MONTH : DAY).format(new Date(`${date}T00:00:00Z`));
+  (precision === "year" ? YEAR : precision === "month" ? MONTH : DAY).format(
+    new Date(`${date}T00:00:00Z`),
+  );
+
+/** The story's two parts, divided at the handover to the United Nations. */
+export const partOf = (date: string): string =>
+  date < "1993-05-04"
+    ? "Part 1: relief and stabilisation"
+    : "Part 2: escalation, combat and withdrawal";

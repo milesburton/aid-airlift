@@ -399,21 +399,402 @@
     ]
   },
   {
-    "id": "restore-hope-ends",
-    "date": "1993-05-01",
-    "precision": "month",
+    "id": "resolution-814",
+    "date": "1993-03-26",
+    "precision": "day",
     "place": "somalia",
-    "title": "Handover to the United Nations",
-    "summary": "Operation Restore Hope ends in May. By then mass starvation has subsided; most US troops withdraw and the UN takes over responsibility for food deliveries.",
+    "title": "From peacekeeping to peace enforcement",
+    "summary": "Resolution 814 invokes Chapter VII of the UN Charter and sets up UNOSOM II to follow the US-led force, with the wider aim of rebuilding the state and challenging the warlords.",
     "confidence": "reported",
     "citations": [
       {
         "source": "haulman",
-        "locator": "Part 1, note 14"
+        "locator": "Part 2, note 16"
+      }
+    ]
+  },
+  {
+    "id": "restore-hope-ends",
+    "date": "1993-05-04",
+    "precision": "day",
+    "place": "somalia",
+    "title": "The United Nations takes command",
+    "summary": "The handover to UNOSOM II, under Turkish Lieutenant General Cevik Bir, is complete. Mass starvation has subsided. Far fewer troops now have a larger task, including disarming militias.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 17"
       },
       {
         "source": "haulman",
-        "locator": "Part 1, note 15"
+        "locator": "Part 2, note 18"
+      }
+    ]
+  },
+  {
+    "id": "convoy-june",
+    "date": "1993-06-05",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Peacekeepers ambushed",
+    "summary": "During inspections of weapon stores, Aideed's Somali National Alliance ambushes Pakistani troops, killing 24 and wounding 44.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 19"
+      }
+    ]
+  },
+  {
+    "id": "resolution-837",
+    "date": "1993-06-06",
+    "precision": "day",
+    "place": "somalia",
+    "title": "Resolution 837",
+    "summary": "The Security Council calls for those responsible to be arrested. It is widely read as a declaration of war on Aideed, and a five-month campaign follows.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 19"
+      }
+    ]
+  },
+  {
+    "id": "gunships-june",
+    "date": "1993-06-11",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Air attacks on militia sites",
+    "summary": "US AC-130 gunships begin raids on suspected weapon stores, vehicle compounds and Aideed's radio transmitter, continuing until 17 June.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 20"
+      }
+    ]
+  },
+  {
+    "id": "hq-captured",
+    "date": "1993-06-17",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Aideed goes into hiding",
+    "summary": "UN troops capture Aideed's headquarters but he escapes. A reward is offered for information leading to his arrest.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 20"
+      }
+    ]
+  },
+  {
+    "id": "italians-ambushed",
+    "date": "1993-07-02",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Italian troops ambushed",
+    "summary": "Three Italian soldiers serving the UN are killed and 21 wounded.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 21"
+      }
+    ]
+  },
+  {
+    "id": "july-12",
+    "date": "1993-07-12",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Command centre attacked without warning",
+    "summary": "US helicopters destroy a major Aideed command centre, this time without warning residents. Aideed is not killed or captured. The history gives no casualty figure.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 21"
+      }
+    ]
+  },
+  {
+    "id": "mine-august",
+    "date": "1993-08-08",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Mine attack on US military police",
+    "summary": "A mine under a US vehicle kills four military policemen. Further mines on 19 and 22 August cause more US casualties.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 21"
+      }
+    ]
+  },
+  {
+    "id": "task-force-ranger",
+    "date": "1993-08-22",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Task Force Ranger ordered to Somalia",
+    "summary": "A special operations force of 440, outside UN control, is sent to capture Aideed and his lieutenants. It makes six raids in August and September.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 22"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 23"
+      }
+    ]
+  },
+  {
+    "id": "crowd-fire",
+    "date": "1993-09-09",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Helicopters fire into a crowd",
+    "summary": "About 1,000 Somalis attack US and Pakistani troops, killing one Pakistani and wounding five people. US helicopters fire into the crowd, which includes women and children. The history gives no count of Somali casualties.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 23"
+      }
+    ]
+  },
+  {
+    "id": "blackhawk-sept",
+    "date": "1993-09-25",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Black Hawk shot down",
+    "summary": "A rocket-propelled grenade brings down a US helicopter, killing three soldiers.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 23"
+      }
+    ]
+  },
+  {
+    "id": "battle-mogadishu",
+    "date": "1993-10-03",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Battle of Mogadishu",
+    "summary": "A raid near the Olympic Hotel seizes 24 of Aideed's associates. Two Black Hawk helicopters are then shot down about a mile apart, and the fighting lasts into the next morning.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 25"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 26"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 27"
+      }
+    ]
+  },
+  {
+    "id": "battle-relief",
+    "date": "1993-10-04",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Relief column reaches the survivors",
+    "summary": "An armoured column rescues troops at the first crash site. At the second, militia and a crowd had killed the defenders and crew and captured the pilot, Michael Durant. Eighteen US and two other UN soldiers are dead; The history estimates 500 to 1,500 Somalis wounded and gives no figure for Somali dead.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 33"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 34"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 35"
+      }
+    ]
+  },
+  {
+    "id": "reinforcements",
+    "date": "1993-10-07",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Reinforce, then withdraw",
+    "summary": "President Clinton calls off the hunt for Aideed, announces 5,300 more troops to cover a withdrawal by the end of March 1994, and sets keeping food routes open among the new operation's aims. AC-130 gunships return; one is later lost off Kenya with eight crew.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 38"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 39"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 41"
+      }
+    ]
+  },
+  {
+    "id": "ceasefire-aideed",
+    "date": "1993-10-09",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Aideed declares a ceasefire",
+    "summary": "The ceasefire is unilateral.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 39"
+      }
+    ]
+  },
+  {
+    "id": "durant-release",
+    "date": "1993-10-14",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Captured pilot's release agreed",
+    "summary": "Aideed agrees to release the helicopter pilot held since 3 October.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 35"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 39"
+      }
+    ]
+  },
+  {
+    "id": "resolution-886",
+    "date": "1993-11-16",
+    "precision": "day",
+    "place": "somalia",
+    "title": "Inquiry into the June attack",
+    "summary": "Resolution 886 sets up a commission of inquiry into the 5 June attack. The manhunt for Aideed is effectively over.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 39"
+      }
+    ]
+  },
+  {
+    "id": "withdrawal-begins",
+    "date": "1994-01-07",
+    "precision": "day",
+    "place": "somalia",
+    "title": "US withdrawal under way",
+    "summary": "Air and sea movements begin to bring US forces home.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 42"
+      }
+    ]
+  },
+  {
+    "id": "us-gone",
+    "date": "1994-03-26",
+    "precision": "day",
+    "place": "somalia",
+    "title": "The last US Air Force personnel are home",
+    "summary": "They arrive in the United States from Mogadishu, completing the withdrawal. About 20,000 UN troops remain.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 44"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 46"
+      }
+    ]
+  },
+  {
+    "id": "port-looted",
+    "date": "1994-04-03",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Port warehouses looted",
+    "summary": "Gunmen raid and loot all the warehouses in the port area while UN forces are still in the city.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 45"
+      }
+    ]
+  },
+  {
+    "id": "aideed-victory",
+    "date": "1994-05-20",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Aideed returns in triumph",
+    "summary": "After declaring victory at a congress in Kampala, Aideed returns to cheering supporters.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 45"
+      }
+    ]
+  },
+  {
+    "id": "embassy-closed",
+    "date": "1994-09-01",
+    "precision": "day",
+    "place": "somalia",
+    "title": "US diplomats leave",
+    "summary": "The last US diplomats are evacuated. The Security Council later votes to withdraw all UN forces.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 46"
+      }
+    ]
+  },
+  {
+    "id": "united-shield",
+    "date": "1995-01-01",
+    "precision": "year",
+    "place": "somalia",
+    "title": "UN withdrawal completed",
+    "summary": "In Operation United Shield, with US airlift support, the remaining UN forces leave in early 1995. Somalia remains unstable.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 46"
       }
     ]
   }

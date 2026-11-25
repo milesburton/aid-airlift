@@ -27,5 +27,9 @@ test("loads, flies the reconstructed aircraft and labels it", async ({ page }) =
   await page.getByLabel("Timeline").fill(entry("flights-suspended"));
   await expect(page.getByText("No aircraft in view.")).toBeVisible();
   await expect(page.locator(".marker.active")).toHaveText("Baidoa airstrip");
+
+  await page.getByLabel("Timeline").fill(entry("battle-mogadishu"));
+  await expect(page.getByText("Part 2: escalation, combat and withdrawal")).toBeVisible();
+  await expect(page.getByText("This did not happen within the area shown.")).toBeVisible();
   expect(errors).toEqual([]);
 });
