@@ -1,13 +1,30 @@
 import * as THREE from "three";
 import { MapControls } from "three/addons/controls/MapControls.js";
-import { type BoundingBox, type Grid, heightAt, sizeMetres, toLocal } from "./geo.ts";
+import type { Aircraft } from "./aircraft.ts";
+import type { Pose } from "./flightpath.ts";
+import {
+  type BoundingBox,
+  type Grid,
+  heightAt,
+  runwayEnds,
+  sizeMetres,
+  toLocal,
+  type Way,
+} from "./geo.ts";
+import { WHEEL_DEPTH } from "./motions.ts";
 
-export type Way = Readonly<{ kind: string; points: readonly (readonly [number, number])[] }>;
 export type Marker = Readonly<{ id: string; label: string; lat: number; lon: number }>;
 
 /** Camera angle above the ground that gives a true isometric projection. */
 const ELEVATION = Math.atan(Math.SQRT1_2);
 const DISTANCE = 60_000;
+/** The runway strip is drawn this far above the terrain, in metres. */
+const SURFACE_LIFT = 0.8;
+/** Width of the 1992 survey's runway, in metres. */
+const RUNWAY_WIDTH = 40;
+/** View heights, in metres, when following the aircraft and in the close-up. */
+const FOLLOW_SPAN = 900;
+const CLOSE_SPAN = 33;
 
 export const createMap = (
   host: HTMLElement,
@@ -32,7 +49,8 @@ export const createMap = (
   const surface = (x: number, z: number, lift: number) =>
     new THREE.Vector3(x, heightAt(grid, box, x, z) - base + lift, z);
 
-  const plane = new THREE.PlaneGeometry(size.width, size.height, 352, 332);
+  // One vertex per height sample, so overlays sit exactly on the ground.
+  const plane = new THREE.PlaneGeometry(size.width, size.height, grid.width - 1, grid.height - 1);
   plane.rotateX(-Math.PI / 2);
   const positions = plane.getAttribute("position");
   Array.from({ length: positions.count }, (_, i) =>
@@ -73,9 +91,51 @@ export const createMap = (
 
   const layers = {
     roads: lines((k) => k === "road", 0xf5e6c4, 6),
-    runway: lines((k) => k !== "road", 0x35e0ff, 8),
+    runway: lines((k) => k !== "road", 0x35e0ff, SURFACE_LIFT + 0.2),
   };
   layers.roads.visible = false;
+
+  const [from, to] = runwayEnds(ways).map(([lon, lat]) => toLocal(box, lon, lat));
+  if (from && to) {
+    const length = Math.hypot(to.x - from.x, to.z - from.z);
+    const across = {
+      x: (-(to.z - from.z) / length) * (RUNWAY_WIDTH / 2),
+      z: ((to.x - from.x) / length) * (RUNWAY_WIDTH / 2),
+    };
+    const strip = new THREE.PlaneGeometry(1, 1, Math.ceil(length / 30), 1);
+    const vertices = strip.getAttribute("position");
+    Array.from({ length: vertices.count }, (_, i) => {
+      const t = vertices.getX(i) + 0.5;
+      const side = Math.sign(vertices.getY(i));
+      const at = surface(
+        from.x + (to.x - from.x) * t + across.x * side,
+        from.z + (to.z - from.z) * t + across.z * side,
+        SURFACE_LIFT,
+      );
+      return vertices.setXYZ(i, at.x, at.y, at.z);
+    });
+    layers.runway.add(
+      new THREE.Mesh(
+        strip,
+        new THREE.MeshBasicMaterial({
+          color: 0xb59f7d,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.75,
+        }),
+      ),
+    );
+  }
+
+  scene.add(new THREE.HemisphereLight(0xfff8ee, 0x9a866a, 2.8));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+  sun.position.set(-1, 2, 1);
+  scene.add(sun);
+  const close = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 4000);
+  // The only mutable view state: the loaded model, its pose and the camera mode.
+  let aircraft: Aircraft | undefined;
+  let pose: Pose | undefined;
+  let follow: number | undefined;
 
   const pins = markers.map((marker) => {
     const element = document.createElement("div");
@@ -90,7 +150,7 @@ export const createMap = (
   controls.enableRotate = false;
   controls.screenSpacePanning = false;
   controls.minZoom = 0.6;
-  controls.maxZoom = 12;
+  controls.maxZoom = 60;
 
   const orbit = (azimuth: number) => {
     camera.position
@@ -107,11 +167,48 @@ export const createMap = (
 
   const draw = () => {
     const { clientWidth: width, clientHeight: height } = host;
+    renderer.setViewport(0, 0, width, height);
+    renderer.setScissorTest(false);
     renderer.render(scene, camera);
+    const frame = host.querySelector<HTMLElement>("#close-up");
+    if (frame) frame.hidden = !(pose && aircraft);
+    if (pose && aircraft && frame) {
+      // A second, close view of the aircraft inside the frame.
+      const outer = host.getBoundingClientRect();
+      const inner = frame.getBoundingClientRect();
+      const aspect = inner.width / inner.height;
+      Object.assign(close, {
+        left: (-CLOSE_SPAN * aspect) / 2,
+        right: (CLOSE_SPAN * aspect) / 2,
+        top: CLOSE_SPAN / 2,
+        bottom: -CLOSE_SPAN / 2,
+      });
+      close.updateProjectionMatrix();
+      const target = aircraft.model.position;
+      close.position.copy(camera.position).sub(controls.target).setLength(1000).add(target);
+      close.lookAt(target);
+      const x = inner.left - outer.left;
+      const y = outer.bottom - inner.bottom;
+      renderer.setViewport(x, y, inner.width, inner.height);
+      renderer.setScissor(x, y, inner.width, inner.height);
+      renderer.setScissorTest(true);
+      renderer.render(scene, close);
+    }
+    const covered = host.querySelector("#close-up:not([hidden])")?.getBoundingClientRect();
     pins.forEach(({ element, position }) => {
       const p = position.clone().multiply(world.scale).project(camera);
       element.style.left = `${((p.x + 1) / 2) * width}px`;
       element.style.top = `${((1 - p.y) / 2) * height}px`;
+      // Labels would otherwise sit on top of the close view.
+      element.style.visibility = "visible";
+      const label = element.getBoundingClientRect();
+      const hidden =
+        covered &&
+        label.right > covered.left &&
+        label.left < covered.right &&
+        label.bottom > covered.top &&
+        label.top < covered.bottom;
+      element.style.visibility = hidden ? "hidden" : "visible";
     });
     const origin = new THREE.Vector3().project(camera);
     const north = new THREE.Vector3(0, 0, -1000).project(camera);
@@ -154,6 +251,45 @@ export const createMap = (
         ground.needsUpdate = true;
         draw();
       };
+    },
+    addAircraft(loaded: Aircraft) {
+      aircraft = loaded;
+      loaded.model.visible = false;
+      loaded.model.rotation.order = "YZX";
+      scene.add(loaded.model);
+    },
+    /** Places the aircraft, or hides it. `spin` is the propeller angle. */
+    fly(next: Pose | undefined, spin: number) {
+      pose = next;
+      if (aircraft) {
+        aircraft.model.visible = next !== undefined;
+        if (next) {
+          const ground =
+            (heightAt(grid, box, next.x, next.z) - base + SURFACE_LIFT) * world.scale.y;
+          aircraft.model.position.set(next.x, ground + next.agl + WHEEL_DEPTH, next.z);
+          // The model's nose points along its negative x axis.
+          aircraft.model.rotation.set(0, Math.PI - next.heading, -next.pitch);
+          aircraft.set({ gearUp: !next.gearDown, rampOpen: next.rampOpen, spin });
+          if (follow !== undefined) {
+            const offset = camera.position.clone().sub(controls.target);
+            controls.target.copy(aircraft.model.position);
+            camera.position.copy(controls.target).add(offset);
+            camera.zoom = (camera.top - camera.bottom) / FOLLOW_SPAN;
+            camera.updateProjectionMatrix();
+          }
+        }
+      }
+      draw();
+    },
+    /** Keeps the main view on the aircraft; switching off restores the zoom. */
+    follow(on: boolean) {
+      if (on) follow = camera.zoom;
+      else if (follow !== undefined) {
+        camera.zoom = follow;
+        follow = undefined;
+        camera.updateProjectionMatrix();
+        draw();
+      }
     },
     layer(name: keyof typeof layers, visible: boolean) {
       layers[name].visible = visible;

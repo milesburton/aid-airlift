@@ -1,0 +1,17 @@
+# Decisions
+
+All dated 25 November 2026.
+
+| #   | Decision                                       | Reason                                                                            | Consequence                                    |
+| --- | ---------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------- |
+| 1   | Somalia 1992–93, Baidoa first                  | Matches the subject and has period imagery                                        | Other airstrips come later                     |
+| 2   | Observer only                                  | The audience watches; there is no player                                          | Everything must run by itself                  |
+| 3   | Real data only; list the gaps                  | Accuracy is the main requirement                                                  | Much is absent                                 |
+| 4   | Three.js, orthographic isometric               | Real elevation and imagery render directly                                        | Needs WebGL; replaces the first idea of PixiJS |
+| 5   | Armed groups are modelled apart from civilians | Treating hungry people as the attackers would mislead                             | Applies when violence is animated              |
+| 6   | Flights are a labelled reconstruction          | Chosen over showing only documented movements                                     | Invented detail exists and must stay labelled  |
+| 7   | Four flights a day where unknown               | Midpoint of the reported one to seven; near the airlift-wide average per airfield | Marked "assumed"                               |
+| 8   | FlightGear C-130 model                         | Most detailed open model downloadable without an account                          | GPL-2.0 material in the project                |
+| 9   | Unmarked grey paint                            | Real markings are unknown; the originals were French                              | Not a likeness of a particular aircraft        |
+| 10  | Close view beside the map                      | A true-scale aircraft is tiny on a 21 km map                                      | The ground there is blurred (30 m pixels)      |
+| 11  | Not published                                  | No instruction to publish, and no licence chosen                                  | CI has not run                                 |

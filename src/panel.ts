@@ -1,4 +1,5 @@
 import type { Citation, Figure, RelayEvent, Source } from "./facts.ts";
+import type { DayPlan } from "./schedule.ts";
 import { formatDate } from "./timeline.ts";
 
 const escapeHtml = (text: string): string =>
@@ -36,3 +37,11 @@ ${f.values.map((v) => `<p>${escapeHtml(v.value)}</p>${citationList(v.citations, 
 <p><em>${escapeHtml(f.note)}</em></p></section>`,
     )
     .join("");
+
+export const basisHtml = (plan: DayPlan, sources: readonly Source[]): string => {
+  const rate =
+    plan.starts.length === 0
+      ? "<p>No flights are shown on this date.</p>"
+      : `<p>${plan.starts.length} a day, ${plan.tonnesPerFlight} t each. Rate: <strong>${escapeHtml(plan.basis)}</strong>.</p>`;
+  return `${rate}<p>${escapeHtml(plan.why)}</p>${citationList(plan.citations, sources)}`;
+};

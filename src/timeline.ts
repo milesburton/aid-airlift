@@ -15,10 +15,6 @@ export const sceneFor = <T extends Dated>(scenes: readonly T[], date: string): T
   return scene;
 };
 
-/** The next position during automatic playback, returning to the start at the end. */
-export const nextIndex = (index: number, length: number): number =>
-  length === 0 ? 0 : (index + 1) % length;
-
 const MONTH = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 const DAY = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",

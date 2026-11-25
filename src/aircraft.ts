@@ -1,0 +1,108 @@
+import * as THREE from "three";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { type AcObject, type Model, parseAc3d, triangles } from "./ac3d.ts";
+import { ENGINES, MOTIONS, type Motion } from "./motions.ts";
+
+/** Parts only used by FlightGear's alternative lighting, and mid-speed blur. */
+const HIDDEN = /^(HDR|propblur|pal[1-4]$)/;
+const GLASS = /^(vitres|hublot)/;
+
+const meshes = (object: AcObject, model: Model, texture: THREE.Texture): THREE.Group => {
+  const group = new THREE.Group();
+  group.name = object.name;
+  group.position.set(...object.location);
+  model.materials.forEach((material, index) => {
+    const { positions, uvs } = triangles(object, index);
+    if (positions.length === 0 || HIDDEN.test(object.name)) return;
+    const flat = new THREE.BufferGeometry();
+    flat.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    flat.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+    const geometry = toCreasedNormals(flat, THREE.MathUtils.degToRad(object.crease));
+    const glass = GLASS.test(object.name);
+    const disc = object.name === "propdisc";
+    group.add(
+      new THREE.Mesh(
+        geometry,
+        new THREE.MeshStandardMaterial({
+          // Windows are drawn dark: the cockpit interior is not loaded.
+          ...(glass ? { color: 0x17222c } : { map: texture }),
+          roughness: glass ? 0.2 : 0.75,
+          metalness: 0.1,
+          side: THREE.DoubleSide,
+          transparent: disc || (!glass && material.transparency > 0),
+          opacity: disc ? 0.45 : 1,
+          depthWrite: !disc,
+        }),
+      ),
+    );
+  });
+  for (const child of object.children) group.add(meshes(child, model, texture));
+  return group;
+};
+
+const apply = (part: THREE.Object3D, motion: Motion, base: THREE.Vector3, on: boolean) => {
+  const turn = new THREE.Quaternion();
+  const position = base.clone();
+  if (on && motion.turn) {
+    turn.setFromAxisAngle(
+      new THREE.Vector3(...motion.turn.axis),
+      THREE.MathUtils.degToRad(motion.turn.degrees),
+    );
+    const centre = new THREE.Vector3(...motion.turn.centre);
+    position.sub(centre).applyQuaternion(turn).add(centre);
+  }
+  if (on && motion.shift) position.add(new THREE.Vector3(...motion.shift));
+  part.quaternion.copy(turn);
+  part.position.copy(position);
+};
+
+/** Loads the C-130 and returns it with controls for its moving parts. */
+export const loadAircraft = async (folder: string) => {
+  const text = async (name: string) => {
+    const response = await fetch(`${folder}${name}`);
+    if (!response.ok) throw new Error(`Could not load ${name}: HTTP ${response.status}`);
+    return new TextDecoder("latin1").decode(await response.arrayBuffer());
+  };
+  const loader = new THREE.TextureLoader();
+  const image = async (name: string) => {
+    const texture = await loader.loadAsync(`${folder}${name}`);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 8;
+    return texture;
+  };
+  const [body, propeller, skin, blades] = await Promise.all([
+    text("c130.ac"),
+    text("propeller.ac"),
+    image("texture.png"),
+    image("propeller.png"),
+  ]);
+
+  const bodyModel = parseAc3d(body);
+  const airframe = meshes(bodyModel.root, bodyModel, skin);
+  const propellerModel = parseAc3d(propeller);
+  const propellers = ENGINES.map((hub) => {
+    const assembly = meshes(propellerModel.root, propellerModel, blades);
+    assembly.position.set(...hub);
+    return assembly;
+  });
+
+  const model = new THREE.Group();
+  model.add(airframe, ...propellers);
+
+  const moving = MOTIONS.flatMap((motion) =>
+    motion.parts.flatMap((name) => {
+      const part = airframe.getObjectByName(name);
+      return part ? [{ part, motion, base: part.position.clone() }] : [];
+    }),
+  );
+
+  return {
+    model,
+    set(state: Readonly<{ gearUp: boolean; rampOpen: boolean; spin: number }>) {
+      for (const { part, motion, base } of moving) apply(part, motion, base, state[motion.when]);
+      for (const propellerGroup of propellers) propellerGroup.rotation.x = state.spin;
+    },
+  };
+};
+
+export type Aircraft = Awaited<ReturnType<typeof loadAircraft>>;

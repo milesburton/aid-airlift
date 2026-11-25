@@ -1,0 +1,99 @@
+English/Français
+
+[English]
+----------
+
+A little history
+================
+
+
+
+C130 Hercules
+=============
+
+Manufacturer                  : Lockheed
+Type                          : Transport
+Year                          : 1956
+Powerplant                    :
+Wingspan                      : 40,41 m
+Length                        : 29,79 m
+Height                        : 11,9 m
+Loaded weight                 : 79 380 kg
+Cruise speed                  : 621 km/h
+Range                         :
+Crew                          :
+Charge                        :
+
+Some useful keys:
+=================
+
+d      : Open/Close door
+D      : Open/Close bay
+Ctrl-j : jump of parachutists
+
+Thanks
+======
+Didier FABERT for his superb textures
+Pierre GEOFFROY for its research on the engines
+
+===============
+BARANGER Emmanuel
+March,    08  2007
+February, 18, 2007
+February, 10, 2022
+July,     17, 2024
+January,  31, 2025
+August,   18, 2025
+February, 12, 2026
+
+http://helijah.free.fr/flightgear/hangar.htm
+http://embaranger.free.fr
+embaranger@gmail.com
+
+[Français]
+----------
+
+Un peu d'histoire
+=================
+
+Hercules C130
+=============
+
+Constructeur                  : Lockheed
+Type                          : Transport
+Année                         : 1956
+Moteur                        :
+Envergure                     : 40,41 m
+Longueur                      : 29,79 m
+Hauteur                       : 11,9 m
+Poids estimé au décollage     : 79 380 kg
+Vitesse de croisière          : 621 km/h
+Plafond                       :
+Autonomie estimée             :
+Equipage                      :
+
+Quelques touches utiles :
+=========================
+
+d      : Ouverture/Fermeture de la porte
+D      : Ouverture/Fermeture de la baie
+Ctrl-j : Saut de parachutistes.
+
+Remerciements
+=============
+Didier FABERT pour ses superbes textures
+Pierre GEOFFROY pour ses recherches sur les moteurs
+
+===============
+BARANGER Emmanuel
+08 Mars    2007
+18 Février 2007
+10 Février 2022
+17 Juillet 2024
+25 Janvier 2025
+18 Août    2025
+12 Février 2026
+
+http://helijah.free.fr/flightgear/hangar.htm
+http://embaranger.free.fr
+embaranger@gmail.com

@@ -12,8 +12,10 @@
         <div class="hud top-left">
           <h1>Baidoa, Somalia</h1>
           <p id="scene-date"></p>
+          <p id="clock"></p>
         </div>
         <div class="hud top-right">
+          <label><input id="follow" type="checkbox" /> Follow the aircraft</label>
           <label><input id="runway" type="checkbox" checked /> Airstrip (1992 survey)</label>
           <label><input id="roads" type="checkbox" /> Roads (present day, not 1992)</label>
           <label><input id="relief" type="checkbox" /> Exaggerate height 5×</label>
@@ -26,6 +28,9 @@
           <span id="north" title="North">↑N</span>
           <span id="scale-bar"></span><span id="scale-label"></span>
         </div>
+        <div id="close-up" hidden>
+          <span>C-130, close view. Movement reconstructed.</span>
+        </div>
         <div id="labels"></div>
       </div>
       <aside>
@@ -33,10 +38,35 @@
           <button id="play" type="button">Pause</button>
           <input id="timeline" type="range" min="0" step="1" aria-label="Timeline" />
         </div>
+        <div class="controls">
+          <label
+            >Speed
+            <select id="speed">
+              <option value="1">1× (real time)</option>
+              <option value="10" selected>10×</option>
+              <option value="30">30×</option>
+              <option value="120">120×</option>
+            </select></label
+          >
+          <label><input id="whole-day" type="checkbox" /> Show every flight</label>
+        </div>
         <article id="event" aria-live="polite"></article>
+        <section id="flights" aria-label="Reconstructed flights">
+          <h2>Flights this day <span class="badge reconstruction">Reconstruction</span></h2>
+          <p id="flight-now"></p>
+          <div id="flight-basis"></div>
+        </section>
         <details>
           <summary>Figures</summary>
           <div id="figures"></div>
+        </details>
+        <details>
+          <summary>How flights are reconstructed</summary>
+          <p>
+            No flight log for Baidoa has been found. Every aircraft movement shown is a
+            reconstruction built on these assumptions.
+          </p>
+          <dl id="assumptions"></dl>
         </details>
         <details>
           <summary>What we do not know</summary>
@@ -57,7 +87,14 @@
             Airstrip, roads and town: ©
             <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).
             The airstrip outline is tagged as traced from a 1992 US Defense Mapping Agency source.
-            Airfield reference point: OurAirports.
+            Airfield reference point: OurAirports. The runway strip is drawn 40 m wide, as the
+            survey tag records; its colour is illustrative.
+          </p>
+          <p>
+            C-130 model by Emmanuel Baranger, texture by Didier Fabert, from the FlightGear aircraft
+            library, <a href="models/c130/COPYING">GNU GPL version 2</a>. National markings and
+            codes have been removed from the
+            <a href="models/c130/texture-original.png">original paint</a>.
           </p>
         </details>
       </aside>

@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BAIDOA, heightAt, sizeMetres, toLocal } from "../src/geo.ts";
+import { BAIDOA, heightAt, runwayEnds, sizeMetres, toLocal } from "../src/geo.ts";
 
 describe("geography", () => {
   it("measures the Baidoa area at about 21 by 20 km", () => {
@@ -20,5 +21,37 @@ describe("geography", () => {
     expect(heightAt(grid, BAIDOA, 0, 0)).toBeCloseTo(15);
     expect(heightAt(grid, BAIDOA, -1e9, -1e9)).toBe(0);
     expect(heightAt(grid, BAIDOA, 1e9, 1e9)).toBe(30);
+  });
+});
+
+describe("runway", () => {
+  it("finds the two ends of the mapped Baidoa runway, about 2.9 km apart", () => {
+    const { ways } = JSON.parse(readFileSync("public/geo/osm.json", "utf8"));
+    const [a, b] = runwayEnds(ways).map(([lon, lat]) => toLocal(BAIDOA, lon, lat));
+    expect(a && b && a.x < b.x && a.z > b.z).toBe(true);
+    expect(Math.hypot((b?.x ?? 0) - (a?.x ?? 0), (b?.z ?? 0) - (a?.z ?? 0))).toBeCloseTo(2900, -3);
+  });
+
+  it("ignores closed outlines and fails without a centre line", () => {
+    const outline = {
+      kind: "runway",
+      points: [
+        [1, 1],
+        [2, 2],
+        [1, 1],
+      ] as const,
+    };
+    expect(() => runwayEnds([outline])).toThrow("no runway");
+    const line = {
+      kind: "runway",
+      points: [
+        [2, 2],
+        [1, 1],
+      ] as const,
+    };
+    expect(runwayEnds([outline, line])).toEqual([
+      [1, 1],
+      [2, 2],
+    ]);
   });
 });

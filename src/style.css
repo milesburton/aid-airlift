@@ -109,7 +109,49 @@ a {
 details {
   margin-top: 1rem;
 }
+#close-up {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 1;
+  width: min(32rem, 50%);
+  aspect-ratio: 16 / 10;
+  border: 2px solid #f2c36b;
+  border-radius: 6px;
+  pointer-events: none;
+}
+#close-up span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0.1rem 0.5rem;
+  background: #14110dd9;
+  font-size: 0.8rem;
+}
+.reconstruction {
+  color: #f2c36b;
+}
+#flights {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #463d30;
+}
+.controls + .controls {
+  margin-top: 0.5rem;
+  gap: 1rem;
+}
+dt {
+  font-weight: 700;
+}
+dd {
+  margin: 0 0 0.5rem;
+}
 @media (max-width: 800px) {
+  #close-up {
+    right: 0.5rem;
+    bottom: 12.5rem;
+    width: 60%;
+  }
   main {
     grid-template-columns: 1fr;
     grid-template-rows: 60dvh auto;
@@ -122,7 +164,7 @@ details {
     left: 0.5rem;
   }
   .bottom-left {
-    top: 5rem;
+    top: 6.75rem;
     bottom: auto;
   }
 }

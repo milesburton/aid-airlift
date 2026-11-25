@@ -16,10 +16,13 @@
 
 ## Progress
 
-- Phase 0 (fact base): first pass done for Baidoa; gaps in `data/gaps.json`.
+- Phase 0 (fact base): Baidoa and the Air Force history done; gaps in
+  `data/gaps.json`.
 - Phase 1 (map): done for Baidoa.
-- Next, phase 2: aircraft. Needs flight records, or an explicitly labelled
-  reconstruction from sourced rates.
+- Phase 2 (aircraft): done as a labelled reconstruction.
+- Next, phase 3: distribution from the airstrip to feeding centres. Positions and
+  convoy records are not yet found, so it needs the same labelling decision.
+- Then phase 4, armed groups and crowds; then Part 2.
 
 ## Changes from the first draft
 

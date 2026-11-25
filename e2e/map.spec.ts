@@ -1,21 +1,31 @@
 import { expect, test } from "@playwright/test";
+import events from "../data/events.json" with { type: "json" };
 
-test("loads the map and plays the timeline without errors", async ({ page }) => {
+const entry = (id: string) => String(events.findIndex((e) => e.id === id));
+
+test("loads, flies the reconstructed aircraft and labels it", async ({ page }) => {
+  test.setTimeout(150_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 
   await page.goto("/");
-  await expect(page.locator("body[data-ready=true]")).toBeAttached({ timeout: 30_000 });
+  await expect(page.locator("body[data-ready=true]")).toBeAttached({ timeout: 60_000 });
   await expect(page.locator("canvas")).toBeVisible();
   await expect(page.getByText("Image taken 26 January 1992")).toBeVisible();
+  await expect(page.getByText("No flights are shown on this date.")).toBeVisible();
 
-  await page.getByLabel("Timeline").fill("19");
-  await expect(page.getByRole("heading", { name: "Troops secure the airstrip" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
+  await page.getByLabel("Timeline").fill(entry("flights-cut"));
+  await expect(page.getByText("1 a day, 9 t each. Rate: reported.")).toBeVisible();
+  await expect(page.getByText("Flight 1 of 1: approach.")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("Movement reconstructed.")).toBeVisible();
+  await expect(page.getByText(/Local time 0[67]:\d\d \(reconstructed\)/)).toBeVisible();
+
+  await page.getByLabel("Speed").selectOption("120");
+  await expect(page.getByText(/Unloaded so far: 9 t/)).toBeVisible({ timeout: 60_000 });
+
+  await page.getByLabel("Timeline").fill(entry("flights-suspended"));
+  await expect(page.getByText("No aircraft in view.")).toBeVisible();
   await expect(page.locator(".marker.active")).toHaveText("Baidoa airstrip");
-
-  await page.getByLabel("Timeline").fill("22");
-  await expect(page.getByText("Image taken 20 January 1993")).toBeVisible();
   expect(errors).toEqual([]);
 });

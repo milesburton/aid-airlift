@@ -44,3 +44,20 @@ export const heightAt = (grid: Grid, box: BoundingBox, x: number, z: number): nu
     row - r,
   );
 };
+
+export type LonLat = readonly [number, number];
+export type Way = Readonly<{ kind: string; points: readonly LonLat[] }>;
+
+/**
+ * The two ends of the runway, south-west first. The map holds an outline (a
+ * closed shape) and a centre line (open); only the centre line has two ends.
+ */
+export const runwayEnds = (ways: readonly Way[]): readonly [LonLat, LonLat] => {
+  const ends = ways
+    .filter((w) => w.kind === "runway")
+    .map((w) => [w.points[0], w.points.at(-1)] as const)
+    .find(([a, b]) => a && b && (a[0] !== b[0] || a[1] !== b[1]));
+  const [a, b] = ends ?? [];
+  if (!a || !b) throw new Error("The map data has no runway centre line");
+  return a[0] < b[0] ? [a, b] : [b, a];
+};

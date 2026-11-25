@@ -1,0 +1,176 @@
+{
+  "before": "No Baidoa flight is shown before 28 August 1992.",
+  "after": "Operation Provide Relief ended on 28 February 1993. Later flights are not reconstructed.",
+  "periods": [
+    {
+      "from": "1992-08-28",
+      "to": "1992-11-11",
+      "flightsPerDay": 4,
+      "tonnesPerFlight": 10.5,
+      "basis": "assumed",
+      "why": "No figure for Baidoa. Four a day is the midpoint of the reported range of one to seven, and about the airlift-wide average of 16 missions a day shared among four inland airfields. The load is the airlift-wide average (25,534 t over 2,440 missions). The start date is that of the first reported C-130 landing in Somalia, at Belet Huen; the first Baidoa landing is not known.",
+      "citations": [
+        {
+          "source": "msf",
+          "locator": "PDF p. 115, Le Monde 12 November 1992"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 1, note 13"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 1, note 14"
+        }
+      ]
+    },
+    {
+      "from": "1992-11-12",
+      "to": "1992-11-12",
+      "flightsPerDay": 1,
+      "tonnesPerFlight": 9,
+      "basis": "reported",
+      "why": "Flights into Baidoa reported cut to one a day, with loads of at most 9 t.",
+      "citations": [
+        {
+          "source": "msf",
+          "locator": "PDF p. 115, Le Monde 12 November 1992"
+        }
+      ]
+    },
+    {
+      "from": "1992-11-13",
+      "to": "1992-11-22",
+      "flightsPerDay": 1,
+      "tonnesPerFlight": 9,
+      "basis": "extrapolated",
+      "why": "The rate reported on 12 November is carried forward.",
+      "citations": [
+        {
+          "source": "msf",
+          "locator": "PDF p. 115, Le Monde 12 November 1992"
+        }
+      ]
+    },
+    {
+      "from": "1992-11-23",
+      "to": "1992-11-25",
+      "flightsPerDay": 0,
+      "tonnesPerFlight": 9,
+      "basis": "extrapolated",
+      "why": "The inland airlift was reported all but suspended; no Baidoa figure.",
+      "citations": [
+        {
+          "source": "msf",
+          "locator": "PDF p. 117, AFP 25 November 1992"
+        }
+      ]
+    },
+    {
+      "from": "1992-11-26",
+      "to": "1992-12-09",
+      "flightsPerDay": 1,
+      "tonnesPerFlight": 9,
+      "basis": "extrapolated",
+      "why": "The rate reported on 12 November is carried forward.",
+      "citations": [
+        {
+          "source": "msf",
+          "locator": "PDF p. 115, Le Monde 12 November 1992"
+        }
+      ]
+    },
+    {
+      "from": "1992-12-10",
+      "to": "1992-12-11",
+      "flightsPerDay": 0,
+      "tonnesPerFlight": 9,
+      "basis": "reported",
+      "why": "The ICRC suspended its Baidoa flights. Applying this to all flights is an assumption.",
+      "citations": [
+        {
+          "source": "msf",
+          "locator": "PDF p. 137, AFP 10 December 1992"
+        }
+      ]
+    },
+    {
+      "from": "1992-12-12",
+      "to": "1992-12-12",
+      "flightsPerDay": 1,
+      "tonnesPerFlight": 9,
+      "basis": "assumed",
+      "why": "A reporter saw a civilian charter Hercules unloading at Baidoa in an article of 13 December. The day and load are assumed.",
+      "citations": [
+        {
+          "source": "msf",
+          "locator": "PDF p. 140, The Independent 13 December 1992"
+        }
+      ]
+    },
+    {
+      "from": "1992-12-13",
+      "to": "1992-12-15",
+      "flightsPerDay": 0,
+      "tonnesPerFlight": 9,
+      "basis": "reported",
+      "why": "The US Air Force was reported to have stopped flying in food.",
+      "citations": [
+        {
+          "source": "msf",
+          "locator": "PDF p. 140, The Independent 13 December 1992"
+        }
+      ]
+    },
+    {
+      "from": "1992-12-16",
+      "to": "1993-02-28",
+      "flightsPerDay": 4,
+      "tonnesPerFlight": 10.5,
+      "basis": "assumed",
+      "why": "No figure for Baidoa. Four a day is the midpoint of the reported range of one to seven, and about the airlift-wide average of 16 missions a day shared among four inland airfields. Resumption on 16 December is assumed from the arrival of troops. The load is the airlift-wide average (25,534 t over 2,440 missions).",
+      "citations": [
+        {
+          "source": "haulman",
+          "locator": "Part 1, note 13"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 1, note 14"
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "item": "Arrival times",
+      "value": "Spread evenly from 07:00, all in daylight",
+      "why": "No flight log found."
+    },
+    {
+      "item": "Direction",
+      "value": "Arrive from the south-west, land towards the north-east, leave towards the south-west",
+      "why": "Mombasa lies to the south-west. Wind and actual procedure are unknown."
+    },
+    {
+      "item": "Approach and speeds",
+      "value": "3 degree approach from 5 km; about 67 m/s over the threshold; 8 m/s taxiing; lift-off about 65 m/s",
+      "why": "Representative values for a loaded turboprop transport, not taken from a flight record."
+    },
+    {
+      "item": "Parking",
+      "value": "The mapped apron nearest the airfield reference point",
+      "why": "The apron used in 1992 is not recorded."
+    },
+    {
+      "item": "Time on the ground",
+      "value": "20 minutes unloading with engines running",
+      "why": "Engines kept running is reported (note 5 of the Air Force history); the duration is assumed."
+    },
+    {
+      "item": "Aircraft",
+      "value": "One C-130 model in unmarked grey",
+      "why": "Variants, serial numbers and paint schemes that visited Baidoa are not known. Some flights were by civilian charter Hercules."
+    }
+  ]
+}

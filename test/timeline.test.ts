@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chronological, formatDate, nextIndex, sceneFor } from "../src/timeline.ts";
+import { chronological, formatDate, sceneFor } from "../src/timeline.ts";
 
 const scenes = [{ date: "1992-12-19" }, { date: "1992-02-11" }];
 
@@ -17,12 +17,6 @@ describe("timeline", () => {
   it("falls back to the earliest scene and fails with none", () => {
     expect(sceneFor(scenes, "1990-01-01").date).toBe("1992-02-11");
     expect(() => sceneFor([], "1992-01-01")).toThrow("No imagery");
-  });
-
-  it("loops during playback", () => {
-    expect(nextIndex(0, 3)).toBe(1);
-    expect(nextIndex(2, 3)).toBe(0);
-    expect(nextIndex(0, 0)).toBe(0);
   });
 
   it("formats dates in British English", () => {

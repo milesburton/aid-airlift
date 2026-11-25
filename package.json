@@ -1,6 +1,6 @@
 {
   "name": "aid-airlift",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "An observer's isometric view of the 1992 relief airlift to Somalia, built from real data",
   "type": "module",
@@ -18,7 +18,8 @@
     "test": "vitest run --coverage",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm test",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "model": "node scripts/fetch-model.ts"
   },
   "dependencies": {
     "three": "^0.187.0"

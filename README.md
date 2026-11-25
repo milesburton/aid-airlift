@@ -1,52 +1,54 @@
 # Baidoa 1992: the relief airlift
 
-An isometric, self-playing view of Baidoa, Somalia, during the 1992 to 1993
-famine relief operation, for teaching adults how aid reaches a crisis and what
-obstructs it. Built only from real data: what is not known is left out and
-listed as unknown.
+A self-playing, isometric view of Baidoa, Somalia, during the 1992 to 1993
+famine relief operation. It is for teaching adults how aid reaches a crisis and
+what obstructs it. The viewer only watches.
 
-## What works
+Real data is shown as it is. Where records are missing, nothing is shown, except
+aircraft movements, which are a **reconstruction** and are labelled as one on
+screen.
 
-- Real terrain, with satellite images taken in January 1992, December 1992 and
-  January 1993.
-- The airstrip, from a survey tagged as a 1992 US Defense Mapping Agency source.
-- A timeline that plays by itself through dated events, each with its sources and
-  a confidence rating.
+## What it shows
 
-## Not built yet
+| Layer                                                                     | Nature                           |
+| ------------------------------------------------------------------------- | -------------------------------- |
+| Terrain and satellite imagery (January 1992, December 1992, January 1993) | Real data                        |
+| Airstrip outline, from a survey tagged as 1992                            | Real data                        |
+| Timeline of dated events from April 1992 to May 1993                      | Sourced, with confidence ratings |
+| C-130 arrivals, unloading and departures                                  | Reconstruction                   |
+| Present-day roads (off by default)                                        | Real, but not from 1992          |
 
-Aircraft, trucks, food flows, armed groups and crowds. Daily flight and convoy
-records have not been found yet; see the gaps listed in the app.
+Not yet built: onward distribution by truck, armed groups, crowds, helicopters,
+and Part 2 (May 1993 to March 1995).
 
-## Run
+## Quick start
+
+Needs Node.js 22.18 or newer and a browser with WebGL.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-## Rules for facts
+Open the address it prints.
 
-Every event and figure in [data/](data/) cites a source. Ratings:
+## Documentation
 
-| Rating     | Meaning                                                               |
-| ---------- | --------------------------------------------------------------------- |
-| confirmed  | A primary study or dataset, or two independent sources that were read |
-| reported   | One contemporary or later account that was read                       |
-| disputed   | Sources disagree; all values are shown                                |
-| unverified | Seen only in a search summary; the original has not been read         |
+| Document                                        | For                                         |
+| ----------------------------------------------- | ------------------------------------------- |
+| [User guide](docs/user-guide.md)                | Anyone watching or presenting it            |
+| [Data and sources](docs/data.md)                | Checking or adding facts and map data       |
+| [Flight reconstruction](docs/reconstruction.md) | What is invented about the flights, and why |
+| [Aircraft model](docs/aircraft-model.md)        | Origin, licence and changes                 |
+| [Architecture](docs/architecture.md)            | How the code fits together                  |
+| [Development](docs/development.md)              | Commands, tests and troubleshooting         |
+| [Decisions](docs/decisions.md)                  | Why it is the way it is                     |
+| [Third-party material](THIRD-PARTY.md)          | Licences and credits                        |
+| [Changelog](CHANGELOG.md)                       | What changed                                |
+| [Plan](PLAN.md)                                 | What comes next                             |
 
-`npm run check` fails if a rule is broken. `npm run test:e2e` runs the app in a
-browser. `npm run geo` rebuilds the map data from the public sources.
+## Licence
 
-## Credits
-
-- Landsat imagery courtesy of the US Geological Survey, via Microsoft Planetary
-  Computer.
-- Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus
-  Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
-  Union and ESA; all rights reserved.
-- Map features © OpenStreetMap contributors, available under the
-  [ODbL](https://www.openstreetmap.org/copyright). `public/geo/osm.json` is an
-  extract under that licence.
-- Airfield reference point from [OurAirports](https://ourairports.com/data/).
+No licence has been chosen for this project's own code. It includes material
+under other licences, including a GPL-2.0 aircraft model: see
+[THIRD-PARTY.md](THIRD-PARTY.md) before sharing it.
