@@ -48,7 +48,12 @@ export const basisHtml = (plan: DayPlan, sources: readonly Source[]): string => 
   return `${rate}<p>${escapeHtml(plan.why)}</p>${citationList(plan.citations, sources)}`;
 };
 
-export const foodHtml = (state: FoodState, rationKg: number): string => {
+export const foodHtml = (
+  state: FoodState,
+  rationKg: number,
+  range: Readonly<{ least: number; most: number }> | undefined,
+  outside: string,
+): string => {
   const delivered = state.kitchen + state.village;
   const rows: readonly (readonly [string, number])[] = [
     ["Waiting at the airstrip", state.airstrip],
@@ -60,6 +65,17 @@ export const foodHtml = (state: FoodState, rationKg: number): string => {
   const table = rows
     .map(([name, t]) => `<tr><th scope="row">${name}</th><td>${t.toFixed(1)} t</td></tr>`)
     .join("");
-  const people = personDays(delivered, rationKg).toLocaleString("en-GB");
-  return `<table>${table}</table><p>If all of it were dry food, what has arrived would feed about <strong>${people}</strong> people for one day.</p>`;
+  const people = (tonnes: number) => personDays(tonnes, rationKg).toLocaleString("en-GB");
+  const losses = range
+    ? `<p class="warning">With the losses reported, only <strong>${range.least.toFixed(1)} to ${range.most.toFixed(1)} t</strong> of what has arrived would reach the intended people: enough for about <strong>${people(range.least)} to ${people(range.most)}</strong> people for one day.</p>`
+    : `<p class="warning">${escapeHtml(outside)}</p>`;
+  return `<table>${table}</table><p>Without any loss, and if all of it were dry food, what has arrived would feed about <strong>${people(delivered)}</strong> people for one day.</p>${losses}`;
 };
+
+export const incidentHtml = (
+  text: Readonly<{ title: string; reported: string; assumed: string }>,
+  progress: string,
+): string => `<h3>${escapeHtml(text.title)}</h3>
+${progress === "" ? "" : `<p><strong>${escapeHtml(progress)}</strong></p>`}
+<p><strong>Reported:</strong> ${escapeHtml(text.reported)}</p>
+<p><strong>Assumed:</strong> ${escapeHtml(text.assumed)}</p>`;

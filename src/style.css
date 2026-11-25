@@ -194,7 +194,8 @@ td {
   padding: 0.4rem 0.6rem;
   border-left: 3px solid #f2c36b;
 }
-#legend {
+#legend,
+#incident-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 0.7rem;
@@ -204,7 +205,8 @@ td {
   list-style: none;
   font-size: 0.8rem;
 }
-#legend[hidden] {
+#legend[hidden],
+#incident-legend[hidden] {
   display: none;
 }
 .key {
@@ -226,4 +228,31 @@ td {
   height: 2px;
   vertical-align: middle;
   background: #ffa033;
+}
+#incident,
+#food {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #463d30;
+}
+#incident[hidden],
+#food[hidden] {
+  display: none;
+}
+h3 {
+  margin: 0.25rem 0;
+  font-size: 1rem;
+}
+.key.gunman {
+  background: #ff3b30;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.key.taken {
+  background: #ff8a80;
+}
+.key.area {
+  width: 1rem;
+  height: 0;
+  border-top: 2px dashed #ff3b30;
+  vertical-align: middle;
 }

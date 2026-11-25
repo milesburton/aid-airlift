@@ -24,10 +24,18 @@
           >
           <ul id="legend">
             <li><span class="key truck"></span>Truck</li>
-            <li><span class="key kitchen"></span>Kitchen site</li>
+            <li><span class="key kitchen"></span>Kitchen: civilians fed</li>
             <li><span class="key village"></span>Village</li>
             <li><span class="key route"></span>Route</li>
             <li>Warehouse assumed at the town label</li>
+          </ul>
+          <label
+            ><input id="incidents" type="checkbox" checked /> Armed incidents (reconstructed)</label
+          >
+          <ul id="incident-legend">
+            <li><span class="key gunman"></span>Armed group</li>
+            <li><span class="key taken"></span>Truck taken</li>
+            <li><span class="key area"></span>Area; exact site not recorded</li>
           </ul>
           <label><input id="runway" type="checkbox" checked /> Airstrip (1992 survey)</label>
           <label><input id="roads" type="checkbox" /> Roads (present day, not 1992)</label>
@@ -70,13 +78,14 @@
           <p id="flight-now"></p>
           <div id="flight-basis"></div>
         </section>
+        <section id="incident" aria-label="Reconstructed incident" hidden>
+          <h2>Armed incident <span class="badge reconstruction">Reconstruction</span></h2>
+          <div id="incident-text"></div>
+        </section>
         <section id="food" aria-label="Reconstructed food distribution">
           <h2>Food this day <span class="badge reconstruction">Reconstruction</span></h2>
           <div id="food-now"></div>
-          <p class="warning">
-            <strong>No losses are modelled yet.</strong> Reports describe armed groups taking much of
-            the food (see Figures). These deliveries are a best case.
-          </p>
+          <p id="loss-basis"></p>
         </section>
         <details>
           <summary>Figures</summary>

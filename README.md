@@ -5,8 +5,8 @@ famine relief operation. It is for teaching adults how aid reaches a crisis and
 what obstructs it. The viewer only watches.
 
 Real data is shown as it is. Where records are missing, nothing is shown, except
-aircraft, truck movements and sites, which are a **reconstruction** and are
-labelled as one on screen.
+aircraft and truck movements, sites and armed incidents, which are a
+**reconstruction** and are labelled as one on screen.
 
 ## What it shows
 
@@ -17,10 +17,12 @@ labelled as one on screen.
 | Timeline of dated events from April 1992 to 1995, in two parts            | Sourced, with confidence ratings |
 | C-130 arrivals, unloading and departures                                  | Reconstruction                   |
 | Trucks carrying food to a warehouse, kitchens and villages                | Reconstruction                   |
+| Five reported armed incidents at Baidoa                                   | Reconstruction, from reports     |
+| Food lost, as a range from two conflicting reports                        | Estimate                         |
 | Present-day roads (off by default)                                        | Real, but not from 1992          |
 
-Not yet built: looting and armed groups, crowds, helicopters and a Mogadishu map.
-Part 2 (May 1993 to 1995) appears as text only.
+Not yet built: crowds, helicopters and a Mogadishu map. Part 2 (May 1993 to
+1995) appears as text only.
 
 ## Quick start
 

@@ -32,6 +32,16 @@ describe("reconstruction document", () => {
     for (const a of d.assumptions) expect(doc).toContain(a.why);
   });
 
+  it("lists every incident and the loss range as the data has them", () => {
+    for (const i of data.incidents) {
+      expect(doc).toContain(i.reported);
+      expect(doc).toContain(i.assumed);
+    }
+    const { low, high, from, to, why } = data.losses;
+    expect(doc).toContain(`**${low * 100}% to ${high * 100}%**, applied from ${from} to ${to}.`);
+    expect(doc).toContain(why);
+  });
+
   it("is right that visits never overlap", () => {
     const visit = duration(
       visitLegs({ x: -1030, z: 1030 }, { x: 1030, z: -1030 }, { x: 0, z: 200 }),

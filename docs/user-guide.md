@@ -18,8 +18,18 @@ next begins; after the last it starts again.
 ## Food this day
 
 The panel follows every unloaded tonne: airstrip, road, warehouse, kitchens or
-villages. **No losses are modelled**, so it is a best case. The count of people
-fed treats all cargo as dry food at 30 lb a person a month.
+villages. It then gives two answers for how many people are fed for a day:
+
+- **without loss**, treating all cargo as dry food at 30 lb a person a month;
+- **with reported losses**, as a range from two reports that disagree. Neither is
+  about Baidoa alone. After 15 December 1992 no figure was found, and the panel
+  says losses are unknown.
+
+## Armed incidents
+
+Five entries replace the day's flights with a reconstructed incident. A dashed
+circle means the exact site is not recorded. Red triangles are armed groups; their
+number and movement are illustrative. Read **Reported** and **Assumed** aloud.
 
 ## Controls
 
@@ -30,6 +40,7 @@ fed treats all cargo as dry food at 30 lb a person a month.
 | Speed                | 1× to 120×. Unloading, and road journeys with no aircraft in view, run a further 8 times faster |
 | Show every flight    | Stays on a date until all its flights have been shown; otherwise only the first                 |
 | Distribution         | Shows or hides trucks, routes and sites; only on dates with flights                             |
+| Armed incidents      | Shows or hides incident symbols                                                                 |
 | Follow the aircraft  | Zooms the main view to the aircraft; untick to restore                                          |
 | Airstrip             | The 1992 survey outline and runway strip                                                        |
 | Roads                | Present-day roads, for orientation only                                                         |
@@ -55,7 +66,7 @@ Flight rates are marked **reported** (a source gives it for that date),
   has a reported rate for Baidoa.
 - "Unloaded so far" counts only the flights on the date shown, using the assumed
   or reported load. It is not a historical total.
-- Say that sites and routes are illustrative, and that no looting is shown yet.
+- Say that sites and routes are illustrative, and that the loss range is not specific to Baidoa.
 - Open **What we do not know**: the gaps are part of the lesson.
 - The material covers famine deaths, armed violence, civilians under fire and the
   treatment of the dead in 1993.

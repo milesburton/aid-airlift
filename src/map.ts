@@ -12,6 +12,7 @@ import {
   toLocal,
   type Way,
 } from "./geo.ts";
+import type { Scene as IncidentScene } from "./incidents.ts";
 import { WHEEL_DEPTH } from "./motions.ts";
 
 export type Marker = Readonly<{ id: string; label: string; lat: number; lon: number }>;
@@ -191,6 +192,84 @@ export const createMap = (
     showKitchens(ends(sites.kitchens));
     showVillages(ends(sites.villages));
   };
+  const trouble = new THREE.Group();
+  scene.add(trouble);
+  const symbol = (path: (c: CanvasRenderingContext2D) => void, colour: string) => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 32, height: 32 });
+    const context = canvas.getContext("2d");
+    if (context) {
+      path(context);
+      context.fillStyle = colour;
+      context.strokeStyle = "#14110d";
+      context.lineWidth = 3;
+      context.fill();
+      context.stroke();
+    }
+    return new THREE.CanvasTexture(canvas);
+  };
+  const marks = (texture: THREE.Texture, size: number, order: number) => {
+    const points = new THREE.Points(
+      new THREE.BufferGeometry(),
+      new THREE.PointsMaterial({
+        map: texture,
+        size: size * window.devicePixelRatio,
+        sizeAttenuation: false,
+        depthTest: false,
+        transparent: true,
+      }),
+    );
+    points.frustumCulled = false;
+    points.renderOrder = order;
+    trouble.add(points);
+    return (at: readonly { x: number; z: number }[]) => {
+      points.geometry.dispose();
+      points.geometry = new THREE.BufferGeometry().setFromPoints(at.map((p) => lifted(p, 5)));
+    };
+  };
+  const triangle = symbol((c) => {
+    c.moveTo(16, 2);
+    c.lineTo(30, 29);
+    c.lineTo(2, 29);
+    c.closePath();
+  }, "#ff3b30");
+  const square = (colour: string) => symbol((c) => c.rect(5, 5, 22, 22), colour);
+  const showConvoy = marks(square("#ffffff"), 9, 20);
+  const showTaken = marks(square("#ff8a80"), 9, 21);
+  const showGunmen = marks(triangle, 13, 22);
+  const area = new THREE.Line(
+    new THREE.BufferGeometry(),
+    new THREE.LineDashedMaterial({ color: 0xff3b30, dashSize: 90, gapSize: 60, depthTest: false }),
+  );
+  const fire = new THREE.LineSegments(
+    new THREE.BufferGeometry(),
+    new THREE.LineBasicMaterial({ color: 0xffe14d, depthTest: false }),
+  );
+  for (const line of [area, fire]) {
+    line.frustumCulled = false;
+    trouble.add(line);
+  }
+  const incidentView = { observer: true, present: false };
+  trouble.visible = false;
+  const drawScene = (incident: IncidentScene) => {
+    const { centre, radius } = incident.area;
+    const ring = Array.from({ length: 97 }, (_, i) => {
+      const angle = (i / 96) * 2 * Math.PI;
+      return lifted(
+        { x: centre.x + radius * Math.cos(angle), z: centre.z + radius * Math.sin(angle) },
+        4,
+      );
+    });
+    area.geometry.dispose();
+    area.geometry = new THREE.BufferGeometry().setFromPoints(ring);
+    area.computeLineDistances();
+    fire.geometry.dispose();
+    fire.geometry = new THREE.BufferGeometry().setFromPoints(
+      incident.shots.flatMap(([a, b]) => [lifted(a, 5), lifted(b, 5)]),
+    );
+    showConvoy(incident.trucks);
+    showTaken(incident.takenTrucks);
+    showGunmen(incident.gunmen);
+  };
   // The only mutable view state: the loaded model, its pose and the camera mode.
   let aircraft: Aircraft | undefined;
   let pose: Pose | undefined;
@@ -366,6 +445,17 @@ export const createMap = (
     showDistribution(visible: boolean) {
       wanted.observer = visible;
       distribution.visible = wanted.observer && wanted.day;
+      draw();
+    },
+    /** Draws an armed incident, or clears it. */
+    incident(next: IncidentScene | undefined) {
+      incidentView.present = next !== undefined;
+      trouble.visible = incidentView.observer && incidentView.present;
+      if (next) drawScene(next);
+    },
+    showIncidents(visible: boolean) {
+      incidentView.observer = visible;
+      trouble.visible = visible && incidentView.present;
       draw();
     },
     layer(name: keyof typeof layers, visible: boolean) {

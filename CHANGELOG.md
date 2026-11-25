@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 (unreleased), 25 November 2026
+
+- Five reported Baidoa incidents as labelled reconstructions, with armed groups
+  shown separately and areas where sites are unknown.
+- Food losses shown as a range, or as unknown outside the reported period.
+
 ## 0.3.0 (unreleased), 25 November 2026
 
 - Reconstructed distribution: trucks from the airstrip to a warehouse, kitchens

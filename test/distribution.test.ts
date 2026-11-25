@@ -6,7 +6,7 @@ import sources from "../data/sources.json";
 import { along, foodAt, lengthOf, personDays, tripsFor } from "../src/distribution.ts";
 import { BAIDOA, toLocal } from "../src/geo.ts";
 import { planFor } from "../src/schedule.ts";
-import { placeSites } from "../src/sites.ts";
+import { placeSites, roadFromSouthEast } from "../src/sites.ts";
 
 const rules = data.distribution;
 const p = (x: number, z: number) => ({ x, z });
@@ -98,6 +98,20 @@ describe("Baidoa sites from the real map", () => {
     }
     expect(lengthOf(real.inbound)).toBeGreaterThan(2000);
     expect(lengthOf(real.inbound)).toBeLessThan(8000);
+  });
+
+  it("finds a road in from the south-east, long enough to hold an ambush 3 km out", () => {
+    const centre = local(town);
+    const road = roadFromSouthEast(
+      osm.ways
+        .filter((w) => w.kind === "road")
+        .map((w) => w.points.map(([lon, lat]) => toLocal(BAIDOA, lon, lat))),
+      centre,
+    );
+    const edge = road[0] ?? centre;
+    expect(edge.x).toBeGreaterThan(centre.x);
+    expect(edge.z).toBeGreaterThan(centre.z);
+    expect(lengthOf(road)).toBeGreaterThan(5000);
   });
 
   it("finishes each flight's deliveries before the next flight arrives", () => {

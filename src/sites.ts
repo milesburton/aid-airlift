@@ -37,3 +37,22 @@ export const placeSites = (
     ]),
   };
 };
+
+/**
+ * The road into town from the south-east, the direction of Mogadishu: from the
+ * edge of the map to the town point.
+ */
+export const roadFromSouthEast = (
+  roads: readonly (readonly Ground[])[],
+  town: Ground,
+): readonly Ground[] => {
+  const network = buildNetwork(roads);
+  // Furthest towards the bearing of Mogadishu: mostly east, partly south.
+  const reach = (id: number) => {
+    const p = network.points[id] as Ground;
+    return (p.x - town.x) * 0.82 + (p.z - town.z) * 0.57;
+  };
+  const edge = network.main.reduce((best, id) => (reach(id) > reach(best) ? id : best));
+  const start = nearest(network, town);
+  return [...pathTo(network, routesFrom(network, start), edge)].reverse();
+};

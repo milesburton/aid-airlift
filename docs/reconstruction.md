@@ -1,4 +1,4 @@
-# Reconstruction: flights and distribution
+# Reconstruction: flights, distribution and incidents
 
 No flight log, truck record or site plan for Baidoa has been found. Every aircraft
 and truck movement and every site in the app is a reconstruction. Showing it was agreed on 25 November 2026, on condition that it
@@ -65,7 +65,7 @@ a test checks this.
 | Shares         | Truckloads alternate between kitchens and villages                                  | No split is recorded. Villages receive nothing from 10 to 15 December, when supplies to surrounding areas were reported halted. |
 | Routes         | Shortest route on present-day OpenStreetMap roads                                   | Roads used in 1992 are not recorded. Straight links join the apron and sites to the nearest road.                               |
 | Trucks         | 5 t each, 20 km/h, 15 minutes to load, 2 minutes apart, 15 minutes at the warehouse | Representative values. No fleet record found. Escorts are not shown.                                                            |
-| Losses         | None                                                                                | Reports describe heavy looting. It is not yet modelled, so deliveries shown are a best case.                                    |
+| Losses         | Shown separately as a range                                                         | See Losses below.                                                                                                               |
 | Stock          | Each day starts empty                                                               | Stores carried between days are unknown.                                                                                        |
 
 | Setting                     | Value                       |
@@ -85,10 +85,45 @@ Sites are chosen from the present-day road network: kitchens and villages are
 spread as far apart as possible. Routes are the shortest by road
 ([src/routes.ts](../src/routes.ts), [src/sites.ts](../src/sites.ts)).
 
+## Armed incidents
+
+Only incidents reported for Baidoa on a date are shown. Where a site is not
+recorded, the map draws a dashed **area**, not a point. Armed groups use their own
+symbol; civilians appear only as kitchen sites, and no civilian is shown taking or
+using force, because no report read for Baidoa describes it.
+
+| Incident                                        | Reported                                                                                                                                                                                                                                                   | Assumed                                                                                                                                                                                                                                                                           |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Convoy ambushed (`convoy-ambush`)               | About thirty CARE trucks were ambushed on the outskirts of Baidoa one evening and at least eight food trucks were taken. A journalist was told the attackers were General Aideed's fighters. A narrative dates a convoy attack near Baidoa to 12 November. | Approach by the road from the south-east (towards Mogadishu), the convoy first shown 6 km out, the ambush 3 km out, the time of 18:00, which trucks are taken, where they go, the number of gunmen shown, speeds and spacing. It is assumed that the two accounts are one attack. |
+| Armed men at the airstrip (`racket`)            | Armed men charged a daily landing fee at the Baidoa airstrip.                                                                                                                                                                                              | Where they stood, how many there were and their movements.                                                                                                                                                                                                                        |
+| Fighting between armed factions (`gunfight`)    | At least 22 casualties in one gunfight between factions, and a fight for control of a Red Cross food warehouse.                                                                                                                                            | The site, the shape of the fighting, the numbers shown and the time of day. The area is drawn around the town point.                                                                                                                                                              |
+| Warehouse looted (`flights-suspended`)          | The Red Cross warehouse was looted and flights over Baidoa were suspended.                                                                                                                                                                                 | The warehouse's position, the numbers shown and the time of day.                                                                                                                                                                                                                  |
+| Aid agencies under attack (`agencies-besieged`) | Six of seven aid agencies were looted within a week and about 60 people died in clan fighting.                                                                                                                                                             | Sites, numbers shown and timing. The week's attacks are shown as one scene over the town.                                                                                                                                                                                         |
+
+| Convoy setting       | Value                    |
+| -------------------- | ------------------------ |
+| Trucks, taken        | 30, 8                    |
+| First shown, ambush  | 6000 m, 3000 m from town |
+| Spacing, speed, halt | 60 m, 20 km/h, 4 minutes |
+
+The number of gunmen symbols is not a count of people. Casualties are given in
+text only. The positions and movement of the symbols are made by rule in
+[src/incidents.ts](../src/incidents.ts), with no randomness.
+
+## Losses
+
+Loss range: **30% to 80%**, applied from 1992-08-28 to 1992-12-15.
+
+Two reports that disagree, neither about Baidoa alone. The Red Cross counted 65,000 to 70,000 t consumed as intended out of about 100,000 t shipped, leaving 30 to 35% unaccounted for. A French newspaper attributed to the UN a loss of 70 to 80% to armed militias. The dates the range is applied to are assumed.
+
+No loss figure was found for this date. Losses are unknown, not zero. The map does not choose particular trucks to lose: the range is
+applied to the totals, so that no attack is invented.
+
 ## What this does not model
 
 - Holding, go-arounds, diversions, refused landings or ground fire.
-- Looting, checkpoints, escorts or any loss of food.
+- Checkpoints or escorts, or attacks beyond those listed.
+- Which loads were lost, or civilian crowds.
 - Stores carried from one day to the next.
 - Wind, weather, runway condition or damage.
 - More than one aircraft on the ground at once.

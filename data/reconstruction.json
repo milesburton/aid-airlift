@@ -247,8 +247,8 @@
       },
       {
         "item": "Losses",
-        "value": "None",
-        "why": "Reports describe heavy looting. It is not yet modelled, so deliveries shown are a best case."
+        "value": "Shown separately as a range",
+        "why": "See Losses below."
       },
       {
         "item": "Stock",
@@ -256,5 +256,93 @@
         "why": "Stores carried between days are unknown."
       }
     ]
-  }
+  },
+  "losses": {
+    "from": "1992-08-28",
+    "to": "1992-12-15",
+    "low": 0.3,
+    "high": 0.8,
+    "why": "Two reports that disagree, neither about Baidoa alone. The Red Cross counted 65,000 to 70,000 t consumed as intended out of about 100,000 t shipped, leaving 30 to 35% unaccounted for. A French newspaper attributed to the UN a loss of 70 to 80% to armed militias. The dates the range is applied to are assumed.",
+    "outside": "No loss figure was found for this date. Losses are unknown, not zero.",
+    "citations": [
+      {
+        "source": "csm0902",
+        "locator": ""
+      },
+      {
+        "source": "msf",
+        "locator": "PDF p. 117, Libération 27 November 1992"
+      }
+    ]
+  },
+  "incidents": [
+    {
+      "event": "convoy-ambush",
+      "kind": "ambush",
+      "title": "Convoy ambushed",
+      "reported": "About thirty CARE trucks were ambushed on the outskirts of Baidoa one evening and at least eight food trucks were taken. A journalist was told the attackers were General Aideed's fighters. A narrative dates a convoy attack near Baidoa to 12 November.",
+      "assumed": "Approach by the road from the south-east (towards Mogadishu), the convoy first shown 6 km out, the ambush 3 km out, the time of 18:00, which trucks are taken, where they go, the number of gunmen shown, speeds and spacing. It is assumed that the two accounts are one attack.",
+      "startSeconds": 64800,
+      "trucks": 30,
+      "taken": 8,
+      "approachMetres": 6000,
+      "ambushMetres": 3000,
+      "spacingMetres": 60,
+      "speedKmh": 20,
+      "haltMinutes": 4,
+      "gunmenShown": 12
+    },
+    {
+      "event": "racket",
+      "kind": "presence",
+      "title": "Armed men at the airstrip",
+      "reported": "Armed men charged a daily landing fee at the Baidoa airstrip.",
+      "assumed": "Where they stood, how many there were and their movements.",
+      "startSeconds": 28800,
+      "at": "airstrip",
+      "radiusMetres": 350,
+      "groups": 1,
+      "gunmenShown": 8,
+      "minutes": 15
+    },
+    {
+      "event": "gunfight",
+      "kind": "fighting",
+      "title": "Fighting between armed factions",
+      "reported": "At least 22 casualties in one gunfight between factions, and a fight for control of a Red Cross food warehouse.",
+      "assumed": "The site, the shape of the fighting, the numbers shown and the time of day. The area is drawn around the town point.",
+      "startSeconds": 43200,
+      "at": "town",
+      "radiusMetres": 900,
+      "groups": 2,
+      "gunmenShown": 16,
+      "minutes": 20
+    },
+    {
+      "event": "flights-suspended",
+      "kind": "raid",
+      "title": "Warehouse looted",
+      "reported": "The Red Cross warehouse was looted and flights over Baidoa were suspended.",
+      "assumed": "The warehouse's position, the numbers shown and the time of day.",
+      "startSeconds": 43200,
+      "at": "town",
+      "radiusMetres": 500,
+      "groups": 1,
+      "gunmenShown": 10,
+      "minutes": 20
+    },
+    {
+      "event": "agencies-besieged",
+      "kind": "raid",
+      "title": "Aid agencies under attack",
+      "reported": "Six of seven aid agencies were looted within a week and about 60 people died in clan fighting.",
+      "assumed": "Sites, numbers shown and timing. The week's attacks are shown as one scene over the town.",
+      "startSeconds": 43200,
+      "at": "town",
+      "radiusMetres": 1200,
+      "groups": 3,
+      "gunmenShown": 18,
+      "minutes": 20
+    }
+  ]
 }

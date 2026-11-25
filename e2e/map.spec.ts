@@ -4,7 +4,7 @@ import events from "../data/events.json" with { type: "json" };
 const entry = (id: string) => String(events.findIndex((e) => e.id === id));
 
 test("loads, flies the reconstructed aircraft and labels it", async ({ page }) => {
-  test.setTimeout(150_000);
+  test.setTimeout(300_000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
@@ -28,11 +28,18 @@ test("loads, flies the reconstructed aircraft and labels it", async ({ page }) =
   // The finished state is held for a few seconds, then playback moves on.
   await expect(arrived("Reached villages")).toHaveText("4.5 t", { timeout: 60_000 });
   await expect(arrived("Reached town kitchens")).toHaveText("4.5 t", { timeout: 1000 });
-  await expect(page.getByText("No losses are modelled yet.")).toBeVisible();
+  await expect(page.getByText(/only 1\.8 to 6\.3 t/)).toBeVisible();
 
   await page.getByLabel("Timeline").fill(entry("flights-suspended"));
   await expect(page.getByText("No aircraft in view.")).toBeVisible();
   await expect(page.locator(".marker.active")).toHaveText("Baidoa airstrip");
+
+  await page.getByLabel("Timeline").fill(entry("convoy-ambush"));
+  await expect(page.getByRole("heading", { name: "Convoy ambushed", exact: true })).toBeVisible();
+  await expect(page.getByText(/Local time 1[78]:\d\d \(reconstructed\)/)).toBeVisible();
+  await expect(page.getByText("Taken: 8 of about 30 trucks. Reached town: 22.")).toBeVisible({
+    timeout: 60_000,
+  });
 
   await page.getByLabel("Timeline").fill(entry("battle-mogadishu"));
   await expect(page.getByText("Part 2: escalation, combat and withdrawal")).toBeVisible();

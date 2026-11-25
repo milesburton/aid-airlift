@@ -8,8 +8,10 @@ import { loadAircraft } from "./aircraft.ts";
 import { foodAt, type Trip, tripsFor } from "./distribution.ts";
 import { duration, type Ground, poseAt, visitLegs } from "./flightpath.ts";
 import { type BoundingBox, runwayEnds, toLocal, type Way } from "./geo.ts";
+import { type Incident, sceneAt, secondsOf } from "./incidents.ts";
+import { reaching } from "./losses.ts";
 import { createMap } from "./map.ts";
-import { basisHtml, eventHtml, figuresHtml, foodHtml } from "./panel.ts";
+import { basisHtml, eventHtml, figuresHtml, foodHtml, incidentHtml } from "./panel.ts";
 import {
   activeVisit,
   advance,
@@ -19,7 +21,7 @@ import {
   type Playback,
 } from "./playback.ts";
 import { planFor } from "./schedule.ts";
-import { placeSites } from "./sites.ts";
+import { placeSites, roadFromSouthEast } from "./sites.ts";
 import { chronological, formatDate, sceneFor } from "./timeline.ts";
 
 /** Propeller turn per frame, in radians. */
@@ -100,10 +102,16 @@ const start = async () => {
   const { legs, apron } = airfield(box, ways);
   const local = ({ lon, lat }: { lon: number; lat: number }): Ground => toLocal(box, lon, lat);
   const rules = reconstruction.distribution;
+  const roads = ways
+    .filter((w) => w.kind === "road")
+    .map((w) => w.points.map(([lon, lat]) => toLocal(box, lon, lat)));
+  const setting = {
+    road: roadFromSouthEast(roads, local(town)),
+    town: local(town),
+    airstrip: apron,
+  };
   const sites = placeSites(
-    ways
-      .filter((w) => w.kind === "road")
-      .map((w) => w.points.map(([lon, lat]) => toLocal(box, lon, lat))),
+    roads,
     apron,
     local(town),
     towns.filter((t) => t.place === "village").map(local),
@@ -141,11 +149,28 @@ const start = async () => {
     );
     return { trips, settled };
   });
-  const visitOf = (entry: number) => ({ ...flight, settled: runs[entry]?.settled ?? 0 });
+  const incidents = reconstruction.incidents as unknown as readonly (Incident & {
+    title: string;
+    reported: string;
+    assumed: string;
+  })[];
+  const incidentOf = (entry: number) => incidents.find((i) => i.event === ordered[entry]?.id);
   const planOf = (entry: number) => {
     const plan = plans[entry];
     if (!plan) throw new Error(`No timeline entry ${entry}`);
     return plan;
+  };
+  /** What playback follows: the incident on an incident entry, else the flights. */
+  const playOf = (entry: number) => {
+    const incident = incidentOf(entry);
+    const plan = planOf(entry);
+    return incident ? { ...plan, starts: [incident.startSeconds] } : plan;
+  };
+  const visitOf = (entry: number) => {
+    const incident = incidentOf(entry);
+    return incident
+      ? { seconds: 0, unloading: [0, 0] as const, settled: secondsOf(incident, setting) }
+      : { ...flight, settled: runs[entry]?.settled ?? 0 };
   };
 
   const slider = element<HTMLInputElement>("timeline");
@@ -168,40 +193,71 @@ const start = async () => {
       sources,
       event.place === "area" || markers.some((m) => m.id === event.place),
     );
-    element("flight-basis").innerHTML = basisHtml(planOf(entry), sources);
+    const incident = incidentOf(entry);
+    element("incident").hidden = !incident;
+    element("food").hidden = Boolean(incident);
+    element("flight-basis").innerHTML = incident
+      ? "<p>This entry shows an incident. The day's flights and food appear under other entries.</p>"
+      : basisHtml(planOf(entry), sources);
+    const { losses } = reconstruction;
+    element("loss-basis").textContent = reaching(1, event.date, losses) ? losses.why : "";
   };
 
   let shownFood = "";
 
+  let shownIncident = "";
+
+  const write = (id: string, html: string, shown: string) => {
+    // Rewritten only on change, so screen readers and selections are left alone.
+    if (html !== shown) element(id).innerHTML = html;
+    return html;
+  };
+
   /** Updates everything that moves. */
   const frame = (state: Playback, spin: number) => {
-    const plan = planOf(state.entry);
-    const index = activeVisit(plan, state.clock, flight.seconds);
+    const plan = playOf(state.entry);
+    const incident = incidentOf(state.entry);
+    const index = incident ? -1 : activeVisit(plan, state.clock, flight.seconds);
     const pose = poseAt(legs, state.clock - (plan.starts[index] ?? Number.POSITIVE_INFINITY));
-    const trips = runs[state.entry]?.trips ?? [];
+    const trips = incident ? [] : (runs[state.entry]?.trips ?? []);
     const food = foodAt(trips, state.clock, rules.speedKmh);
+    const scene = incident
+      ? sceneAt(incident, setting, state.clock - incident.startSeconds)
+      : undefined;
+    map.incident(scene);
     map.trucks(food.trucks, trips.length > 0);
     map.fly(pose, spin);
     element("clock").textContent =
       plan.starts.length > 0 ? `Local time ${formatClock(state.clock)} (reconstructed)` : "";
+
     const delivered = deliveredBy(plan, state.clock, unloadEnd);
     const now = pose
       ? `Flight ${index + 1} of ${plan.starts.length}: ${pose.phase}.`
       : "No aircraft in view.";
-    const total = plan.starts.length > 0 ? ` Unloaded so far: ${delivered} t.` : "";
+    const total = !incident && plan.starts.length > 0 ? ` Unloaded so far: ${delivered} t.` : "";
     const text = `${now}${total}`;
     if (element("flight-now").textContent !== text) element("flight-now").textContent = text;
-    const html = foodHtml(food, rules.rationKgPerPersonDay);
-    // Rewritten only on change, so screen readers and selections are left alone.
-    if (html !== shownFood) {
-      element("food-now").innerHTML = html;
-      shownFood = html;
+
+    if (incident) {
+      const progress =
+        incident.kind === "ambush" && scene
+          ? `Taken: ${scene.taken} of about ${incident.trucks} trucks. Reached town: ${scene.arrived}.`
+          : "";
+      shownIncident = write("incident-text", incidentHtml(incident, progress), shownIncident);
+    } else {
+      const range = reaching(
+        food.kitchen + food.village,
+        ordered[state.entry]?.date ?? "",
+        reconstruction.losses,
+      );
+      const html = foodHtml(food, rules.rationKgPerPersonDay, range, reconstruction.losses.outside);
+      shownFood = write("food-now", html, shownFood);
     }
   };
 
   const play = element<HTMLButtonElement>("play");
   // The only mutable state: where playback has got to.
-  let state = enter(0, planOf(0));
+  let state = enter(0, playOf(0));
   let playing = true;
   let spin = 0;
   let last = performance.now();
@@ -221,10 +277,10 @@ const start = async () => {
         advance(
           state,
           seconds,
-          planOf(state.entry),
+          playOf(state.entry),
           { speed: Number(speed.value), wholeDay: wholeDay.checked, entries: ordered.length },
           visitOf(state.entry),
-          planOf,
+          playOf,
         ),
       );
       spin += PROP_STEP;
@@ -239,7 +295,7 @@ const start = async () => {
   });
   slider.addEventListener("input", () => {
     const entry = Number(slider.value);
-    go(enter(entry, planOf(entry)));
+    go(enter(entry, playOf(entry)));
     frame(state, spin);
   });
   const toggle = (id: string, apply: (on: boolean) => void) =>
@@ -251,6 +307,10 @@ const start = async () => {
   toggle("distribution", (on) => {
     map.showDistribution(on);
     element("legend").hidden = !on;
+  });
+  toggle("incidents", (on) => {
+    map.showIncidents(on);
+    element("incident-legend").hidden = !on;
   });
   toggle("runway", (on) => map.layer("runway", on));
   toggle("roads", (on) => map.layer("roads", on));
