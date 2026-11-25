@@ -49,6 +49,13 @@ Open the address it prints.
 
 ## Licence
 
-No licence has been chosen for this project's own code. It includes material
-under other licences, including a GPL-2.0 aircraft model: see
-[THIRD-PARTY.md](THIRD-PARTY.md) before sharing it.
+Copyright (C) 2026 Miles Burton.
+
+This project's own code and documentation are free software: you can
+redistribute them and/or modify them under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 2 of the
+License, or (at your option) any later version. They are distributed without any
+warranty. The full text is in [LICENSE](LICENSE).
+
+The aircraft model, map data and imagery keep their own terms: see
+[THIRD-PARTY.md](THIRD-PARTY.md).

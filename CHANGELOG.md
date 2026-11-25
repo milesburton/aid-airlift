@@ -9,6 +9,7 @@
 - Speed control and "show every flight".
 - US Air Force history added: more events and figures.
 - Full documentation.
+- Licensed `GPL-2.0-or-later`.
 
 ## 0.1.0, 25 November 2026
 

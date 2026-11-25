@@ -14,4 +14,5 @@ All dated 25 November 2026.
 | 8   | FlightGear C-130 model                         | Most detailed open model downloadable without an account                          | GPL-2.0 material in the project                |
 | 9   | Unmarked grey paint                            | Real markings are unknown; the originals were French                              | Not a likeness of a particular aircraft        |
 | 10  | Close view beside the map                      | A true-scale aircraft is tiny on a 21 km map                                      | The ground there is blurred (30 m pixels)      |
-| 11  | Not published                                  | No instruction to publish, and no licence chosen                                  | CI has not run                                 |
+| 11  | Not published                                  | No instruction to publish                                                         | CI has not run                                 |
+| 12  | Project licence `GPL-2.0-or-later`             | Chosen to fit the GPL-2.0 aircraft model                                          | Distributions must offer source under the GPL  |

@@ -10,12 +10,23 @@
 | Facts and figures                         | `data/`                    | Summarised, with citations; source texts are not copied into the project | As listed in `data/sources.json`                                                                                                                                                      |
 | Three.js                                  | dependency                 | MIT                                                                      | three.js authors                                                                                                                                                                      |
 
+## How this fits the project licence
+
+The project's own code and documentation are `GPL-2.0-or-later`
+([LICENSE](LICENSE)). That licence does not replace the terms above.
+
+- The aircraft model comes with the GPL version 2 text. No "or later" wording
+  was found in the files fetched, so treat the model, and a distribution that
+  includes it, as GPL version 2.
+- Three.js (MIT) is compatible and keeps its own notice.
+- Elevation, imagery and map data are separate data under their own terms; the
+  GPL does not relicense them.
+
 ## Before publishing
 
 - Terms above are a summary, not legal advice. Check the Copernicus notice
   against the current licence text.
-- The aircraft model is GPL-2.0. Distribute it with `COPYING`, the original
-  texture and the script that modifies it. The layered texture source is in the
-  upstream revision (`Models/texture.xcf.gz`). Whether the whole application must
-  also be GPL is a question to settle when choosing its licence; GPL-2.0 or later
-  for the whole project is the cautious choice.
+- Ship `public/models/c130/COPYING`, the original texture and the script that
+  modifies it. The layered texture source is in the upstream revision
+  (`Models/texture.xcf.gz`).
+- Anyone given the built application must be able to get its source.
