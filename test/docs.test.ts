@@ -17,6 +17,21 @@ describe("reconstruction document", () => {
     }
   });
 
+  it("states the distribution settings as the data has them", () => {
+    const d = data.distribution;
+    for (const row of [
+      `| Kitchens | ${d.kitchens}, within ${d.kitchenRadiusMetres} m |`,
+      `| Villages | ${d.villages} |`,
+      `| Truck load | ${d.truckTonnes} t |`,
+      `| Speed | ${d.speedKmh} km/h |`,
+      `| Ration | ${d.rationKgPerPersonDay} kg per person per day |`,
+      `| Villages halted | ${d.villagesHalted.from} to ${d.villagesHalted.to} |`,
+    ]) {
+      expect(doc).toContain(row);
+    }
+    for (const a of d.assumptions) expect(doc).toContain(a.why);
+  });
+
   it("is right that visits never overlap", () => {
     const visit = duration(
       visitLegs({ x: -1030, z: 1030 }, { x: 1030, z: -1030 }, { x: 0, z: 200 }),

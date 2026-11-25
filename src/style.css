@@ -56,8 +56,13 @@ a {
 .top-right {
   top: 0.75rem;
   right: 0.75rem;
+}
+.layer-list {
   display: grid;
   gap: 0.25rem;
+}
+.top-right summary {
+  cursor: pointer;
 }
 .bottom-left {
   bottom: 0.75rem;
@@ -167,4 +172,58 @@ dd {
     top: 6.75rem;
     bottom: auto;
   }
+}
+#food {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #463d30;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  text-align: left;
+  font-weight: 400;
+}
+td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.warning {
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid #f2c36b;
+}
+#legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.7rem;
+  max-width: 15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+}
+#legend[hidden] {
+  display: none;
+}
+.key {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.3rem;
+}
+.key.truck {
+  background: #fff;
+}
+.key.kitchen {
+  background: #ff6ad5;
+}
+.key.village {
+  background: #9dff6a;
+}
+.key.route {
+  height: 2px;
+  vertical-align: middle;
+  background: #ffa033;
 }

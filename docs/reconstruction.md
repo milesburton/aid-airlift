@@ -1,7 +1,7 @@
-# Flight reconstruction
+# Reconstruction: flights and distribution
 
-No flight log for Baidoa has been found. Every aircraft movement in the app is a
-reconstruction. Showing it was agreed on 25 November 2026, on condition that it
+No flight log, truck record or site plan for Baidoa has been found. Every aircraft
+and truck movement and every site in the app is a reconstruction. Showing it was agreed on 25 November 2026, on condition that it
 is labelled.
 
 ## Rate and load by date
@@ -50,9 +50,46 @@ touchdown 150 m along the runway, 1,400 m landing and take-off runs, a climb to
 500 m by 7 km, 20 s for a half turn on the ground and 20 minutes unloading. One
 visit lasts about half an hour.
 
+## Distribution from the airstrip
+
+Each flight's load is split into truckloads, driven to a warehouse in town and on
+to a kitchen or a village. Every unloaded tonne is always in exactly one place;
+a test checks this.
+
+| Item           | Assumption                                                                          | Why                                                                                                                             |
+| -------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Chain          | Airstrip to one warehouse in town, then to a kitchen or a village                   | Trucking from Baidoa to villages, and from a warehouse to an orphanage, are reported. A single warehouse is a simplification.   |
+| Warehouse site | The mapped town point                                                               | Warehouse locations in 1992 are not recorded here.                                                                              |
+| Kitchens       | 12 sites spread along roads within 1.2 km of the town point                         | 12 kitchens were reported on 12 June 1992. Their positions, and whether the number held later, are unknown.                     |
+| Villages       | 6 present-day villages within the map area                                          | Present-day names and positions. Which villages received food, and many more distant ones, are not shown.                       |
+| Shares         | Truckloads alternate between kitchens and villages                                  | No split is recorded. Villages receive nothing from 10 to 15 December, when supplies to surrounding areas were reported halted. |
+| Routes         | Shortest route on present-day OpenStreetMap roads                                   | Roads used in 1992 are not recorded. Straight links join the apron and sites to the nearest road.                               |
+| Trucks         | 5 t each, 20 km/h, 15 minutes to load, 2 minutes apart, 15 minutes at the warehouse | Representative values. No fleet record found. Escorts are not shown.                                                            |
+| Losses         | None                                                                                | Reports describe heavy looting. It is not yet modelled, so deliveries shown are a best case.                                    |
+| Stock          | Each day starts empty                                                               | Stores carried between days are unknown.                                                                                        |
+
+| Setting                     | Value                       |
+| --------------------------- | --------------------------- |
+| Kitchens                    | 12, within 1200 m           |
+| Villages                    | 6                           |
+| Truck load                  | 5 t                         |
+| Speed                       | 20 km/h                     |
+| Loading, headway, warehouse | 15, 2, 15 minutes           |
+| Ration                      | 0.454 kg per person per day |
+| Villages halted             | 1992-12-10 to 1992-12-15    |
+
+The ration is the reported 30 lb a month. "People fed for one day" treats all
+cargo as dry food, which overstates it: flights also carried medicine and water.
+
+Sites are chosen from the present-day road network: kitchens and villages are
+spread as far apart as possible. Routes are the shortest by road
+([src/routes.ts](../src/routes.ts), [src/sites.ts](../src/sites.ts)).
+
 ## What this does not model
 
 - Holding, go-arounds, diversions, refused landings or ground fire.
+- Looting, checkpoints, escorts or any loss of food.
+- Stores carried from one day to the next.
 - Wind, weather, runway condition or damage.
 - More than one aircraft on the ground at once.
 - Different C-130 variants, or civilian charter paint.

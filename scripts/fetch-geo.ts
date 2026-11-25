@@ -66,7 +66,7 @@ const imagery = async (): Promise<void> => {
 
 const openStreetMap = async (): Promise<void> => {
   const box = `${south},${west},${north},${east}`;
-  const data = `[out:json][timeout:90];(way["highway"~"^(primary|secondary|tertiary|unclassified|track)$"](${box});way["aeroway"~"^(runway|taxiway|apron)$"](${box});node["place"="city"](${box}););out geom;`;
+  const data = `[out:json][timeout:90];(way["highway"~"^(primary|secondary|tertiary|unclassified|track)$"](${box});way["aeroway"~"^(runway|taxiway|apron)$"](${box});node["place"~"^(city|village)$"](${box}););out geom;`;
   const response = await get("https://overpass-api.de/api/interpreter", {
     method: "POST",
     body: new URLSearchParams({ data }),
@@ -93,7 +93,7 @@ const openStreetMap = async (): Promise<void> => {
     }));
   const towns = elements
     .filter((e) => e.type === "node")
-    .map(({ id, tags, lat, lon }) => ({ id, name: tags.name, lat, lon }));
+    .map(({ id, tags, lat, lon }) => ({ id, name: tags.name, place: tags.place, lat, lon }));
   await writeFile(
     new URL("osm.json", OUT),
     `${JSON.stringify({ retrieved: osm3s.timestamp_osm_base, ways, towns })}\n`,

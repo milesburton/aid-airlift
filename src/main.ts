@@ -5,10 +5,11 @@ import places from "../data/places.json";
 import reconstruction from "../data/reconstruction.json";
 import sources from "../data/sources.json";
 import { loadAircraft } from "./aircraft.ts";
-import { duration, poseAt, visitLegs } from "./flightpath.ts";
+import { foodAt, type Trip, tripsFor } from "./distribution.ts";
+import { duration, type Ground, poseAt, visitLegs } from "./flightpath.ts";
 import { type BoundingBox, runwayEnds, toLocal, type Way } from "./geo.ts";
 import { createMap } from "./map.ts";
-import { basisHtml, eventHtml, figuresHtml } from "./panel.ts";
+import { basisHtml, eventHtml, figuresHtml, foodHtml } from "./panel.ts";
 import {
   activeVisit,
   advance,
@@ -18,6 +19,7 @@ import {
   type Playback,
 } from "./playback.ts";
 import { planFor } from "./schedule.ts";
+import { placeSites } from "./sites.ts";
 import { chronological, formatDate, sceneFor } from "./timeline.ts";
 
 /** Propeller turn per frame, in radians. */
@@ -57,7 +59,7 @@ const airfield = (box: BoundingBox, ways: readonly Way[]) => {
         Math.hypot(a.x - origin.x, a.z - origin.z) - Math.hypot(b.x - origin.x, b.z - origin.z),
     );
   if (!southWest || !northEast || !apron) throw new Error("The map data has no apron");
-  return visitLegs(southWest, northEast, apron);
+  return { legs: visitLegs(southWest, northEast, apron), apron };
 };
 
 const start = async () => {
@@ -68,10 +70,12 @@ const start = async () => {
   ]);
   const box = meta.bbox as BoundingBox;
   const grid = { width: meta.width, height: meta.height, values: new Float32Array(terrain) };
-  const town = (osm.towns as { name: string; lat: number; lon: number }[])[0];
+  const towns = osm.towns as { place: string; lat: number; lon: number }[];
+  const town = towns.find((t) => t.place === "city");
+  if (!town) throw new Error("The map data has no town");
   const markers = [
     ...places.map((p) => ({ id: p.id, label: p.name, lat: p.lat, lon: p.lon })),
-    ...(town ? [{ id: "baidoa", label: "Baidoa town", lat: town.lat, lon: town.lon }] : []),
+    { id: "baidoa", label: "Baidoa town", lat: town.lat, lon: town.lon },
   ];
 
   const map = createMap(
@@ -92,11 +96,23 @@ const start = async () => {
     },
   );
 
-  const legs = airfield(box, osm.ways as Way[]);
+  const ways = osm.ways as Way[];
+  const { legs, apron } = airfield(box, ways);
+  const local = ({ lon, lat }: { lon: number; lat: number }): Ground => toLocal(box, lon, lat);
+  const rules = reconstruction.distribution;
+  const sites = placeSites(
+    ways
+      .filter((w) => w.kind === "road")
+      .map((w) => w.points.map(([lon, lat]) => toLocal(box, lon, lat))),
+    apron,
+    local(town),
+    towns.filter((t) => t.place === "village").map(local),
+    rules,
+  );
   const before = legs.findIndex((leg) => leg.phase === "unloading");
   const unloadStart = duration(legs.slice(0, before));
   const unloadEnd = unloadStart + (legs[before]?.seconds ?? 0);
-  const visit = { seconds: duration(legs), unloading: [unloadStart, unloadEnd] as const };
+  const flight = { seconds: duration(legs), unloading: [unloadStart, unloadEnd] as const };
 
   const scenes = meta.scenes as { date: string; satellite: string }[];
   const [show, aircraft] = await Promise.all([
@@ -108,9 +124,24 @@ const start = async () => {
     loadAircraft(asset("models/c130/")),
   ]);
   map.addAircraft(aircraft);
+  map.addSites(sites);
 
   const ordered = chronological(events);
   const plans = ordered.map((e) => planFor(reconstruction, e.date));
+  const runs = ordered.map((e, i): { trips: readonly Trip[]; settled: number } => {
+    const plan = plans[i] ?? planFor(reconstruction, e.date);
+    const trips = tripsFor(plan, e.date, unloadEnd, sites, rules);
+    // The longest any flight of the day takes to be delivered.
+    const settled = Math.max(
+      flight.seconds,
+      ...trips.map((t, n) => {
+        const perFlight = trips.length / plan.starts.length;
+        return t.arrives - (plan.starts[Math.floor(n / perFlight)] ?? 0);
+      }),
+    );
+    return { trips, settled };
+  });
+  const visitOf = (entry: number) => ({ ...flight, settled: runs[entry]?.settled ?? 0 });
   const planOf = (entry: number) => {
     const plan = plans[entry];
     if (!plan) throw new Error(`No timeline entry ${entry}`);
@@ -140,11 +171,16 @@ const start = async () => {
     element("flight-basis").innerHTML = basisHtml(planOf(entry), sources);
   };
 
+  let shownFood = "";
+
   /** Updates everything that moves. */
   const frame = (state: Playback, spin: number) => {
     const plan = planOf(state.entry);
-    const index = activeVisit(plan, state.clock, visit.seconds);
+    const index = activeVisit(plan, state.clock, flight.seconds);
     const pose = poseAt(legs, state.clock - (plan.starts[index] ?? Number.POSITIVE_INFINITY));
+    const trips = runs[state.entry]?.trips ?? [];
+    const food = foodAt(trips, state.clock, rules.speedKmh);
+    map.trucks(food.trucks, trips.length > 0);
     map.fly(pose, spin);
     element("clock").textContent =
       plan.starts.length > 0 ? `Local time ${formatClock(state.clock)} (reconstructed)` : "";
@@ -155,6 +191,12 @@ const start = async () => {
     const total = plan.starts.length > 0 ? ` Unloaded so far: ${delivered} t.` : "";
     const text = `${now}${total}`;
     if (element("flight-now").textContent !== text) element("flight-now").textContent = text;
+    const html = foodHtml(food, rules.rationKgPerPersonDay);
+    // Rewritten only on change, so screen readers and selections are left alone.
+    if (html !== shownFood) {
+      element("food-now").innerHTML = html;
+      shownFood = html;
+    }
   };
 
   const play = element<HTMLButtonElement>("play");
@@ -181,7 +223,7 @@ const start = async () => {
           seconds,
           planOf(state.entry),
           { speed: Number(speed.value), wholeDay: wholeDay.checked, entries: ordered.length },
-          visit,
+          visitOf(state.entry),
           planOf,
         ),
       );
@@ -206,18 +248,26 @@ const start = async () => {
       frame(state, spin);
     });
   toggle("follow", (on) => map.follow(on));
+  toggle("distribution", (on) => {
+    map.showDistribution(on);
+    element("legend").hidden = !on;
+  });
   toggle("runway", (on) => map.layer("runway", on));
   toggle("roads", (on) => map.layer("roads", on));
   toggle("relief", (on) => map.exaggerate(on ? 5 : 1));
   element("rotate-left").addEventListener("click", () => map.rotate(-1));
   element("rotate-right").addEventListener("click", () => map.rotate(1));
 
+  // On a narrow screen the open panel would hide most of the map.
+  if (window.matchMedia("(max-width: 800px)").matches) {
+    element("layers").removeAttribute("open");
+  }
   element("figures").innerHTML = figuresHtml(figures, sources);
   element("gaps").replaceChildren(
     ...gaps.map((gap) => Object.assign(document.createElement("li"), { textContent: gap })),
   );
   element("assumptions").replaceChildren(
-    ...reconstruction.assumptions.flatMap(({ item, value, why }) => [
+    ...[...reconstruction.assumptions, ...rules.assumptions].flatMap(({ item, value, why }) => [
       Object.assign(document.createElement("dt"), { textContent: item }),
       Object.assign(document.createElement("dd"), { textContent: `${value}. ${why}` }),
     ]),

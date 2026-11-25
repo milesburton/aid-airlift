@@ -1,3 +1,4 @@
+import { type FoodState, personDays } from "./distribution.ts";
 import type { Citation, Figure, RelayEvent, Source } from "./facts.ts";
 import type { DayPlan } from "./schedule.ts";
 import { formatDate, partOf } from "./timeline.ts";
@@ -45,4 +46,20 @@ export const basisHtml = (plan: DayPlan, sources: readonly Source[]): string => 
       ? "<p>No flights are shown on this date.</p>"
       : `<p>${plan.starts.length} a day, ${plan.tonnesPerFlight} t each. Rate: <strong>${escapeHtml(plan.basis)}</strong>.</p>`;
   return `${rate}<p>${escapeHtml(plan.why)}</p>${citationList(plan.citations, sources)}`;
+};
+
+export const foodHtml = (state: FoodState, rationKg: number): string => {
+  const delivered = state.kitchen + state.village;
+  const rows: readonly (readonly [string, number])[] = [
+    ["Waiting at the airstrip", state.airstrip],
+    ["On the road", state.road],
+    ["At the warehouse", state.warehouse],
+    ["Reached town kitchens", state.kitchen],
+    ["Reached villages", state.village],
+  ];
+  const table = rows
+    .map(([name, t]) => `<tr><th scope="row">${name}</th><td>${t.toFixed(1)} t</td></tr>`)
+    .join("");
+  const people = personDays(delivered, rationKg).toLocaleString("en-GB");
+  return `<table>${table}</table><p>If all of it were dry food, what has arrived would feed about <strong>${people}</strong> people for one day.</p>`;
 };

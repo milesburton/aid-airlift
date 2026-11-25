@@ -5,7 +5,9 @@ import {
   deliveredBy,
   enter,
   formatClock,
+  HOLD_SECONDS,
   READING_SECONDS,
+  TRUCK_BOOST,
   UNLOADING_BOOST,
 } from "../src/playback.ts";
 import type { DayPlan } from "../src/schedule.ts";
@@ -19,10 +21,10 @@ const plan = (...starts: number[]): DayPlan => ({
 });
 const two = plan(1000, 5000);
 const none = plan();
-const visit = { seconds: 100, unloading: [20, 60] as const };
+const visit = { seconds: 100, unloading: [20, 60] as const, settled: 100 };
 const settings = { speed: 10, wholeDay: false, entries: 3 };
-const step = (clock: number, watched: number, day = two, options = settings) =>
-  advance({ entry: 2, clock, watched }, 1, day, options, visit, () => none);
+const step = (clock: number, watched: number, day = two, options = settings, held = 0) =>
+  advance({ entry: 2, clock, watched, held }, 1, day, options, visit, () => none);
 
 describe("playback", () => {
   it("starts just before the first arrival, or at 07:00", () => {
@@ -32,12 +34,29 @@ describe("playback", () => {
 
   it("runs faster while unloading", () => {
     expect(step(1000, 0).clock).toBe(1010);
-    expect(step(1030, 0).clock).toBe(1030 + 10 * UNLOADING_BOOST);
+    const longer = { ...visit, settled: 1000 };
+    const state = { entry: 2, clock: 1030, watched: 0, held: 0 };
+    expect(advance(state, 1, two, settings, longer, () => none).clock).toBe(
+      1030 + 10 * UNLOADING_BOOST,
+    );
   });
 
-  it("moves on after the first visit once there has been time to read", () => {
-    expect(step(1095, 0).entry).toBe(2);
-    expect(step(1095, READING_SECONDS)).toEqual({ entry: 0, clock: 25_200, watched: 0 });
+  it("waits for the trucks, faster once the aircraft has gone", () => {
+    const longer = { ...visit, settled: 1000 };
+    const state = { entry: 2, clock: 1200, watched: 99, held: 0 };
+    expect(advance(state, 1, two, settings, longer, () => none)).toMatchObject({
+      entry: 2,
+      clock: 1200 + 10 * TRUCK_BOOST,
+    });
+  });
+
+  it("freezes on the finished result before moving on", () => {
+    expect(step(1095, 99)).toEqual({ entry: 2, clock: 1100, watched: 100, held: 1 });
+    expect(step(1100, 99, two, settings, HOLD_SECONDS)).toEqual(enter(0, none));
+  });
+
+  it("does not move on before there has been time to read", () => {
+    expect(step(1100, 0, two, settings, HOLD_SECONDS).entry).toBe(2);
   });
 
   it("follows the whole day when asked, skipping the empty gap", () => {

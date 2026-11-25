@@ -24,6 +24,12 @@ test("loads, flies the reconstructed aircraft and labels it", async ({ page }) =
   await page.getByLabel("Speed").selectOption("120");
   await expect(page.getByText(/Unloaded so far: 9 t/)).toBeVisible({ timeout: 60_000 });
 
+  const arrived = (name: string) => page.getByRole("row", { name }).getByRole("cell");
+  // The finished state is held for a few seconds, then playback moves on.
+  await expect(arrived("Reached villages")).toHaveText("4.5 t", { timeout: 60_000 });
+  await expect(arrived("Reached town kitchens")).toHaveText("4.5 t", { timeout: 1000 });
+  await expect(page.getByText("No losses are modelled yet.")).toBeVisible();
+
   await page.getByLabel("Timeline").fill(entry("flights-suspended"));
   await expect(page.getByText("No aircraft in view.")).toBeVisible();
   await expect(page.locator(".marker.active")).toHaveText("Baidoa airstrip");

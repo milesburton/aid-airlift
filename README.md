@@ -5,8 +5,8 @@ famine relief operation. It is for teaching adults how aid reaches a crisis and
 what obstructs it. The viewer only watches.
 
 Real data is shown as it is. Where records are missing, nothing is shown, except
-aircraft movements, which are a **reconstruction** and are labelled as one on
-screen.
+aircraft, truck movements and sites, which are a **reconstruction** and are
+labelled as one on screen.
 
 ## What it shows
 
@@ -16,10 +16,11 @@ screen.
 | Airstrip outline, from a survey tagged as 1992                            | Real data                        |
 | Timeline of dated events from April 1992 to 1995, in two parts            | Sourced, with confidence ratings |
 | C-130 arrivals, unloading and departures                                  | Reconstruction                   |
+| Trucks carrying food to a warehouse, kitchens and villages                | Reconstruction                   |
 | Present-day roads (off by default)                                        | Real, but not from 1992          |
 
-Not yet built: onward distribution by truck, armed groups, crowds, helicopters
-and a Mogadishu map. Part 2 (May 1993 to 1995) appears as text only.
+Not yet built: looting and armed groups, crowds, helicopters and a Mogadishu map.
+Part 2 (May 1993 to 1995) appears as text only.
 
 ## Quick start
 
@@ -34,18 +35,18 @@ Open the address it prints.
 
 ## Documentation
 
-| Document                                        | For                                         |
-| ----------------------------------------------- | ------------------------------------------- |
-| [User guide](docs/user-guide.md)                | Anyone watching or presenting it            |
-| [Data and sources](docs/data.md)                | Checking or adding facts and map data       |
-| [Flight reconstruction](docs/reconstruction.md) | What is invented about the flights, and why |
-| [Aircraft model](docs/aircraft-model.md)        | Origin, licence and changes                 |
-| [Architecture](docs/architecture.md)            | How the code fits together                  |
-| [Development](docs/development.md)              | Commands, tests and troubleshooting         |
-| [Decisions](docs/decisions.md)                  | Why it is the way it is                     |
-| [Third-party material](THIRD-PARTY.md)          | Licences and credits                        |
-| [Changelog](CHANGELOG.md)                       | What changed                                |
-| [Plan](PLAN.md)                                 | What comes next                             |
+| Document                                 | For                                       |
+| ---------------------------------------- | ----------------------------------------- |
+| [User guide](docs/user-guide.md)         | Anyone watching or presenting it          |
+| [Data and sources](docs/data.md)         | Checking or adding facts and map data     |
+| [Reconstruction](docs/reconstruction.md) | What is invented about movements, and why |
+| [Aircraft model](docs/aircraft-model.md) | Origin, licence and changes               |
+| [Architecture](docs/architecture.md)     | How the code fits together                |
+| [Development](docs/development.md)       | Commands, tests and troubleshooting       |
+| [Decisions](docs/decisions.md)           | Why it is the way it is                   |
+| [Third-party material](THIRD-PARTY.md)   | Licences and credits                      |
+| [Changelog](CHANGELOG.md)                | What changed                              |
+| [Plan](PLAN.md)                          | What comes next                           |
 
 ## Licence
 

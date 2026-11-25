@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (unreleased), 25 November 2026
+
+- Reconstructed distribution: trucks from the airstrip to a warehouse, kitchens
+  and villages, with every tonne accounted for and labelled as a best case.
+- Playback now holds the finished result before moving on.
+- Layer controls fold away on narrow screens.
+
 ## 0.2.0 (unreleased), 25 November 2026
 
 - Reconstructed C-130 visits: approach, landing, taxi, unloading with the ramp

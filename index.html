@@ -14,8 +14,21 @@
           <p id="scene-date"></p>
           <p id="clock"></p>
         </div>
-        <div class="hud top-right">
+        <details id="layers" class="hud top-right" open>
+          <summary>Layers and view</summary>
+          <div class="layer-list">
           <label><input id="follow" type="checkbox" /> Follow the aircraft</label>
+          <label
+            ><input id="distribution" type="checkbox" checked /> Distribution
+            (reconstructed)</label
+          >
+          <ul id="legend">
+            <li><span class="key truck"></span>Truck</li>
+            <li><span class="key kitchen"></span>Kitchen site</li>
+            <li><span class="key village"></span>Village</li>
+            <li><span class="key route"></span>Route</li>
+            <li>Warehouse assumed at the town label</li>
+          </ul>
           <label><input id="runway" type="checkbox" checked /> Airstrip (1992 survey)</label>
           <label><input id="roads" type="checkbox" /> Roads (present day, not 1992)</label>
           <label><input id="relief" type="checkbox" /> Exaggerate height 5×</label>
@@ -23,7 +36,8 @@
             <button id="rotate-left" type="button" aria-label="Rotate left">⟲</button>
             <button id="rotate-right" type="button" aria-label="Rotate right">⟳</button>
           </div>
-        </div>
+          </div>
+        </details>
         <div class="hud bottom-left">
           <span id="north" title="North">↑N</span>
           <span id="scale-bar"></span><span id="scale-label"></span>
@@ -56,15 +70,23 @@
           <p id="flight-now"></p>
           <div id="flight-basis"></div>
         </section>
+        <section id="food" aria-label="Reconstructed food distribution">
+          <h2>Food this day <span class="badge reconstruction">Reconstruction</span></h2>
+          <div id="food-now"></div>
+          <p class="warning">
+            <strong>No losses are modelled yet.</strong> Reports describe armed groups taking much of
+            the food (see Figures). These deliveries are a best case.
+          </p>
+        </section>
         <details>
           <summary>Figures</summary>
           <div id="figures"></div>
         </details>
         <details>
-          <summary>How flights are reconstructed</summary>
+          <summary>How movements are reconstructed</summary>
           <p>
-            No flight log for Baidoa has been found. Every aircraft movement shown is a
-            reconstruction built on these assumptions.
+            No flight log, truck record or site plan for Baidoa has been found. Every aircraft and
+            truck movement and every site shown is a reconstruction built on these assumptions.
           </p>
           <dl id="assumptions"></dl>
         </details>

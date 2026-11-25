@@ -172,5 +172,89 @@
       "value": "One C-130 model in unmarked grey",
       "why": "Variants, serial numbers and paint schemes that visited Baidoa are not known. Some flights were by civilian charter Hercules."
     }
-  ]
+  ],
+  "distribution": {
+    "kitchens": 12,
+    "kitchenRadiusMetres": 1200,
+    "villages": 6,
+    "truckTonnes": 5,
+    "speedKmh": 20,
+    "loadMinutes": 15,
+    "headwayMinutes": 2,
+    "warehouseMinutes": 15,
+    "rationKgPerPersonDay": 0.454,
+    "villagesHalted": {
+      "from": "1992-12-10",
+      "to": "1992-12-15"
+    },
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 75, fax of 12 June 1992"
+      },
+      {
+        "source": "csm1216",
+        "locator": ""
+      },
+      {
+        "source": "msf",
+        "locator": "PDF p. 141, The New York Times 17 December 1992"
+      },
+      {
+        "source": "msf",
+        "locator": "PDF p. 140, The Independent 13 December 1992"
+      },
+      {
+        "source": "csm0902",
+        "locator": ""
+      }
+    ],
+    "assumptions": [
+      {
+        "item": "Chain",
+        "value": "Airstrip to one warehouse in town, then to a kitchen or a village",
+        "why": "Trucking from Baidoa to villages, and from a warehouse to an orphanage, are reported. A single warehouse is a simplification."
+      },
+      {
+        "item": "Warehouse site",
+        "value": "The mapped town point",
+        "why": "Warehouse locations in 1992 are not recorded here."
+      },
+      {
+        "item": "Kitchens",
+        "value": "12 sites spread along roads within 1.2 km of the town point",
+        "why": "12 kitchens were reported on 12 June 1992. Their positions, and whether the number held later, are unknown."
+      },
+      {
+        "item": "Villages",
+        "value": "6 present-day villages within the map area",
+        "why": "Present-day names and positions. Which villages received food, and many more distant ones, are not shown."
+      },
+      {
+        "item": "Shares",
+        "value": "Truckloads alternate between kitchens and villages",
+        "why": "No split is recorded. Villages receive nothing from 10 to 15 December, when supplies to surrounding areas were reported halted."
+      },
+      {
+        "item": "Routes",
+        "value": "Shortest route on present-day OpenStreetMap roads",
+        "why": "Roads used in 1992 are not recorded. Straight links join the apron and sites to the nearest road."
+      },
+      {
+        "item": "Trucks",
+        "value": "5 t each, 20 km/h, 15 minutes to load, 2 minutes apart, 15 minutes at the warehouse",
+        "why": "Representative values. No fleet record found. Escorts are not shown."
+      },
+      {
+        "item": "Losses",
+        "value": "None",
+        "why": "Reports describe heavy looting. It is not yet modelled, so deliveries shown are a best case."
+      },
+      {
+        "item": "Stock",
+        "value": "Each day starts empty",
+        "why": "Stores carried between days are unknown."
+      }
+    ]
+  }
 }

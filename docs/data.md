@@ -9,7 +9,7 @@
 | `figures.json`        | Numbers, with every competing value where sources disagree                          |
 | `places.json`         | Map markers and the basis for their position                                        |
 | `gaps.json`           | What is not known                                                                   |
-| `reconstruction.json` | Flight rules and assumptions ([explained here](reconstruction.md))                  |
+| `reconstruction.json` | Flight and distribution rules and assumptions ([explained here](reconstruction.md)) |
 
 ### Rules, enforced by tests
 
@@ -55,7 +55,7 @@ Built by `npm run geo` for the box 43.55–43.74° E, 3.02–3.20° N (about
 | --------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `terrain.bin`   | Copernicus DEM GLO-30                                                      | 32-bit floats, row by row from the north-west. A surface model surveyed 2011–2015, so it includes buildings and trees of that time |
 | `landsat-*.png` | Landsat 4 and 5 TM, Collection 2 Level-2, via Microsoft Planetary Computer | Red, green and blue; the same brightness stretch for every date                                                                    |
-| `osm.json`      | OpenStreetMap                                                              | Runway, taxiways, aprons, town point and present-day roads, with retrieval time                                                    |
+| `osm.json`      | OpenStreetMap                                                              | Runway, taxiways, aprons, town and village points and present-day roads, with retrieval time                                       |
 | `meta.json`     | Generated                                                                  | Box, size, elevation range and scene identifiers                                                                                   |
 
 The January 1992 scene was chosen over 11 February 1992, which has coloured

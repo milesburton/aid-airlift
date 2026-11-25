@@ -47,7 +47,8 @@ Chapters 1 and 2 are Part 1; 3 to 5 are Part 2.
 - Phase 1 (map): done for Baidoa.
 - Phase 2 (aircraft): done as a labelled reconstruction.
 - Part 2: events and figures added to the timeline; nothing drawn yet.
-- Next: see "Order of work".
+- Order of work step 1 (Baidoa distribution): done as a labelled reconstruction.
+- Next: step 2, looting and armed groups in Baidoa.
 
 ## Changes from the first draft
 

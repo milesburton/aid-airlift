@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { MapControls } from "three/addons/controls/MapControls.js";
 import type { Aircraft } from "./aircraft.ts";
+import { along, lengthOf, type Route, type Sites } from "./distribution.ts";
 import type { Pose } from "./flightpath.ts";
 import {
   type BoundingBox,
@@ -132,6 +133,64 @@ export const createMap = (
   sun.position.set(-1, 2, 1);
   scene.add(sun);
   const close = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 4000);
+  const distribution = new THREE.Group();
+  scene.add(distribution);
+  const lifted = (p: { x: number; z: number }, lift: number) => {
+    const at = surface(p.x, p.z, lift);
+    return at.setY(at.y * world.scale.y);
+  };
+  /** Dots of a fixed size on screen, drawn over the terrain. */
+  const dots = (colour: number, size: number) => {
+    const points = new THREE.Points(
+      new THREE.BufferGeometry(),
+      new THREE.PointsMaterial({
+        color: colour,
+        size: size * window.devicePixelRatio,
+        sizeAttenuation: false,
+        depthTest: false,
+        transparent: true,
+      }),
+    );
+    points.frustumCulled = false;
+    points.renderOrder = size;
+    distribution.add(points);
+    return (at: readonly { x: number; z: number }[]) => {
+      points.geometry.dispose();
+      points.geometry = new THREE.BufferGeometry().setFromPoints(at.map((p) => lifted(p, 4)));
+    };
+  };
+  const showKitchens = dots(0xff6ad5, 7);
+  const showVillages = dots(0x9dff6a, 9);
+  const showTrucks = dots(0xffffff, 8);
+  const routeLines = new THREE.Group();
+  distribution.add(routeLines);
+  const routeMaterial = new THREE.LineBasicMaterial({
+    color: 0xffa033,
+    transparent: true,
+    opacity: 0.8,
+  });
+  let sites: Sites | undefined;
+  // Shown only if the observer wants it and the day has any distribution.
+  const wanted = { observer: true, day: false };
+  distribution.visible = false;
+  const drawSites = () => {
+    if (!sites) return;
+    const routes = [sites.inbound, ...sites.kitchens, ...sites.villages];
+    for (const line of routeLines.children) (line as THREE.Line).geometry.dispose();
+    routeLines.clear();
+    for (const route of routes) {
+      const length = lengthOf(route);
+      const samples = Array.from({ length: Math.ceil(length / 50) + 1 }, (_, i) =>
+        lifted(along(route, i * 50), 3),
+      );
+      routeLines.add(
+        new THREE.Line(new THREE.BufferGeometry().setFromPoints(samples), routeMaterial),
+      );
+    }
+    const ends = (list: readonly Route[]) => list.flatMap((r) => r.at(-1) ?? []);
+    showKitchens(ends(sites.kitchens));
+    showVillages(ends(sites.villages));
+  };
   // The only mutable view state: the loaded model, its pose and the camera mode.
   let aircraft: Aircraft | undefined;
   let pose: Pose | undefined;
@@ -192,7 +251,11 @@ export const createMap = (
       renderer.setViewport(x, y, inner.width, inner.height);
       renderer.setScissor(x, y, inner.width, inner.height);
       renderer.setScissorTest(true);
+      // Map symbols would swamp a view this close.
+      const symbols = distribution.visible;
+      distribution.visible = false;
       renderer.render(scene, close);
+      distribution.visible = symbols;
     }
     const covered = host.querySelector("#close-up:not([hidden])")?.getBoundingClientRect();
     pins.forEach(({ element, position }) => {
@@ -291,12 +354,27 @@ export const createMap = (
         draw();
       }
     },
+    addSites(placed: Sites) {
+      sites = placed;
+      drawSites();
+    },
+    trucks(at: readonly { x: number; z: number }[], active: boolean) {
+      showTrucks(at);
+      wanted.day = active;
+      distribution.visible = wanted.observer && wanted.day;
+    },
+    showDistribution(visible: boolean) {
+      wanted.observer = visible;
+      distribution.visible = wanted.observer && wanted.day;
+      draw();
+    },
     layer(name: keyof typeof layers, visible: boolean) {
       layers[name].visible = visible;
       draw();
     },
     exaggerate(factor: number) {
       world.scale.y = factor;
+      drawSites();
       draw();
     },
     rotate(quarterTurns: number) {
