@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Baidoa 1992: the relief airlift</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <div id="map">
+        <div class="hud top-left">
+          <h1>Baidoa, Somalia</h1>
+          <p id="scene-date"></p>
+        </div>
+        <div class="hud top-right">
+          <label><input id="runway" type="checkbox" checked /> Airstrip (1992 survey)</label>
+          <label><input id="roads" type="checkbox" /> Roads (present day, not 1992)</label>
+          <label><input id="relief" type="checkbox" /> Exaggerate height 5×</label>
+          <div>
+            <button id="rotate-left" type="button" aria-label="Rotate left">⟲</button>
+            <button id="rotate-right" type="button" aria-label="Rotate right">⟳</button>
+          </div>
+        </div>
+        <div class="hud bottom-left">
+          <span id="north" title="North">↑N</span>
+          <span id="scale-bar"></span><span id="scale-label"></span>
+        </div>
+        <div id="labels"></div>
+      </div>
+      <aside>
+        <div class="controls">
+          <button id="play" type="button">Pause</button>
+          <input id="timeline" type="range" min="0" step="1" aria-label="Timeline" />
+        </div>
+        <article id="event" aria-live="polite"></article>
+        <details>
+          <summary>Figures</summary>
+          <div id="figures"></div>
+        </details>
+        <details>
+          <summary>What we do not know</summary>
+          <ul id="gaps"></ul>
+        </details>
+        <details>
+          <summary>About the map</summary>
+          <p>
+            Imagery: Landsat 4 and 5, courtesy of the US Geological Survey, via Microsoft Planetary
+            Computer. 30 m per pixel: individual buildings and vehicles cannot be seen.
+          </p>
+          <p>
+            Terrain (surveyed 2011 to 2015): produced using Copernicus WorldDEM-30 © DLR e.V.
+            2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the
+            European Union and ESA; all rights reserved.
+          </p>
+          <p>
+            Airstrip, roads and town: ©
+            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).
+            The airstrip outline is tagged as traced from a 1992 US Defense Mapping Agency source.
+            Airfield reference point: OurAirports.
+          </p>
+        </details>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

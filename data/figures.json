@@ -1,0 +1,148 @@
+[
+  {
+    "id": "mortality",
+    "title": "Death rate, displaced people in Baidoa camps",
+    "confidence": "confirmed",
+    "values": [
+      {
+        "value": "16.8 per 10,000 per day (95% CI 14.6 to 19.1) over the 232 days before the survey",
+        "citations": [
+          {
+            "source": "lancet",
+            "locator": ""
+          }
+        ]
+      }
+    ],
+    "note": "About 74% of children under five in the camps died in that period."
+  },
+  {
+    "id": "icrc-deaths",
+    "title": "Deaths in Red Cross feeding centres, Baidoa",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "5,000 in August, 6,000 in September, 2,500 in October, 1,400 in November 1992",
+        "citations": [
+          {
+            "source": "msf",
+            "locator": "PDF p. 140, The Independent 13 December 1992"
+          }
+        ]
+      }
+    ],
+    "note": "Not a total for the town."
+  },
+  {
+    "id": "population",
+    "title": "Baidoa population",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "15,000 before the famine, swollen to 70,000 by displaced people",
+        "citations": [
+          {
+            "source": "msf",
+            "locator": "PDF p. 138, fax of 10 December 1992"
+          }
+        ]
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "diversion",
+    "title": "Share of aid diverted",
+    "confidence": "disputed",
+    "values": [
+      {
+        "value": "70 to 80% taken by armed militias (attributed to the UN)",
+        "citations": [
+          {
+            "source": "msf",
+            "locator": "PDF p. 117, Libération 27 November 1992"
+          }
+        ]
+      },
+      {
+        "value": "65,000 to 70,000 t consumed as intended out of about 100,000 t shipped by the ICRC",
+        "citations": [
+          {
+            "source": "csm0902",
+            "locator": ""
+          }
+        ]
+      }
+    ],
+    "note": "Different dates, areas and methods."
+  },
+  {
+    "id": "tonnage",
+    "title": "Weight delivered by the Provide Relief airlift",
+    "confidence": "disputed",
+    "values": [
+      {
+        "value": "48,000 tons",
+        "citations": [
+          {
+            "source": "wiki",
+            "locator": ""
+          }
+        ]
+      },
+      {
+        "value": "about 34,000 short tons",
+        "citations": [
+          {
+            "source": "amc",
+            "locator": ""
+          }
+        ]
+      },
+      {
+        "value": "more than 23,000 tons",
+        "citations": [
+          {
+            "source": "asf",
+            "locator": ""
+          }
+        ]
+      }
+    ],
+    "note": "Official histories still to be read."
+  },
+  {
+    "id": "rotations",
+    "title": "Airlift flights into Baidoa",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "Seven rotations on some days, reduced to one a day",
+        "citations": [
+          {
+            "source": "msf",
+            "locator": "PDF p. 115, Le Monde 12 November 1992"
+          }
+        ]
+      }
+    ],
+    "note": "A published remark, not a flight log."
+  },
+  {
+    "id": "load",
+    "title": "Cargo per C-130 flight",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "Never more than 9 tonnes, according to MSF coordinators",
+        "citations": [
+          {
+            "source": "msf",
+            "locator": "PDF p. 115, Le Monde 12 November 1992"
+          }
+        ]
+      }
+    ],
+    "note": "They write that their own aircraft carried 15 tonnes in similar conditions."
+  }
+]

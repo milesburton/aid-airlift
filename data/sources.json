@@ -1,0 +1,92 @@
+[
+  {
+    "id": "msf",
+    "title": "Somalia 1991-1993: civil war, famine alert and UN military-humanitarian intervention (compiles contemporary reports)",
+    "publisher": "Médecins Sans Frontières",
+    "date": "2013",
+    "url": "https://www.msf.org/sites/default/files/2019-04/MSF%20Speaking%20Out%20Somalia%201991-1993.pdf",
+    "access": "read",
+    "kind": "compilation"
+  },
+  {
+    "id": "hrw93",
+    "title": "World Report 1993: Somalia",
+    "publisher": "Human Rights Watch",
+    "date": "1993",
+    "url": "https://www.hrw.org/reports/1993/WR93/Afw-08.htm",
+    "access": "read",
+    "kind": "report"
+  },
+  {
+    "id": "csm0902",
+    "title": "Looting Hinders Relief in Somalia",
+    "publisher": "The Christian Science Monitor",
+    "date": "1992-09-02",
+    "url": "https://www.csmonitor.com/1992/0902/02081.html",
+    "access": "read",
+    "kind": "news"
+  },
+  {
+    "id": "csm1216",
+    "title": "Frustration in Baidoa As US Troops Arrive",
+    "publisher": "The Christian Science Monitor",
+    "date": "1992-12-16",
+    "url": "https://www.csmonitor.com/1992/1216/16011.html",
+    "access": "read",
+    "kind": "news"
+  },
+  {
+    "id": "lancet",
+    "title": "Moore et al., Mortality rates in displaced and resident populations of central Somalia during 1992 famine (abstract)",
+    "publisher": "The Lancet 341:935-8",
+    "date": "1993-04-10",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8096276/",
+    "access": "read",
+    "kind": "study"
+  },
+  {
+    "id": "wiki",
+    "title": "Operation Provide Relief",
+    "publisher": "Wikipedia",
+    "date": "2026-11-25",
+    "url": "https://en.wikipedia.org/wiki/Operation_Provide_Relief",
+    "access": "read",
+    "kind": "tertiary"
+  },
+  {
+    "id": "amcm",
+    "title": "Provide Relief",
+    "publisher": "Air Mobility Command Museum",
+    "date": "undated",
+    "url": "https://www.amcmuseum.org/history/provide-relief/",
+    "access": "search-summary",
+    "kind": "museum"
+  },
+  {
+    "id": "amc",
+    "title": "Air Force history of the Somalia airlift",
+    "publisher": "US Air Mobility Command",
+    "date": "undated",
+    "url": "https://www.amc.af.mil/Portals/12/documents/AFD-131018-041.pdf",
+    "access": "search-summary",
+    "kind": "official"
+  },
+  {
+    "id": "asf",
+    "title": "This Day in Airpower: 14 August 1992",
+    "publisher": "Air & Space Forces Magazine",
+    "date": "undated",
+    "url": "https://www.airandspaceforces.com/this-day-in-airpower/august-14-1992",
+    "access": "search-summary",
+    "kind": "magazine"
+  },
+  {
+    "id": "landsat",
+    "title": "Landsat 4-5 Thematic Mapper, Collection 2 Level-2",
+    "publisher": "US Geological Survey",
+    "date": "1992-1993",
+    "url": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2",
+    "access": "read",
+    "kind": "imagery"
+  }
+]

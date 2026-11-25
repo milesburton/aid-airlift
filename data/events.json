@@ -1,0 +1,314 @@
+[
+  {
+    "id": "image-before",
+    "date": "1992-01-26",
+    "precision": "day",
+    "place": "area",
+    "title": "Satellite view before the airlift",
+    "summary": "Landsat photographs the Baidoa area seven months before the airlift is announced.",
+    "confidence": "confirmed",
+    "citations": [
+      {
+        "source": "landsat",
+        "locator": "Landsat 5, scene LT05_L2SP_164058_19920126_02_T1"
+      }
+    ]
+  },
+  {
+    "id": "icrc-kitchens",
+    "date": "1992-06-12",
+    "precision": "day",
+    "place": "baidoa",
+    "title": "Red Cross kitchens open",
+    "summary": "An MSF coordinator reports that the ICRC has just opened 12 wet kitchens in town, serving 10,000 to 12,000 meals a day.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 75, fax of 12 June 1992"
+      }
+    ]
+  },
+  {
+    "id": "airlift-announced",
+    "date": "1992-08-01",
+    "precision": "month",
+    "place": "somalia",
+    "title": "United States announces an airlift",
+    "summary": "In mid-August the US administration announces that it will airlift relief supplies to Somalia.",
+    "confidence": "confirmed",
+    "citations": [
+      {
+        "source": "hrw93",
+        "locator": ""
+      },
+      {
+        "source": "wiki",
+        "locator": ""
+      }
+    ]
+  },
+  {
+    "id": "msf-alert",
+    "date": "1992-08-20",
+    "precision": "day",
+    "place": "region",
+    "title": "Villages between Baidoa and Bardera dying",
+    "summary": "An MSF fact-finding team reports empty or destroyed villages and extreme malnutrition among young children.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 87, press release of 20 August 1992"
+      }
+    ]
+  },
+  {
+    "id": "first-c130",
+    "date": "1992-08-28",
+    "precision": "day",
+    "place": "belet-huen",
+    "title": "First C-130 lands inside Somalia",
+    "summary": "A C-130 of the 314th Airlift Wing lands at Belet Huen.",
+    "confidence": "unverified",
+    "citations": [
+      {
+        "source": "amcm",
+        "locator": ""
+      }
+    ]
+  },
+  {
+    "id": "kismayo-looting",
+    "date": "1992-09-02",
+    "precision": "day",
+    "place": "somalia",
+    "title": "Organised looting of relief food",
+    "summary": "Reporters describe hired guards, merchants and militias diverting food from ports and convoys.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "csm0902",
+        "locator": ""
+      }
+    ]
+  },
+  {
+    "id": "msf-baidoa",
+    "date": "1992-09-15",
+    "precision": "month",
+    "place": "baidoa",
+    "title": "MSF medical programme opens",
+    "summary": "MSF Holland opens an emergency medical programme in Baidoa, centred on the hospital.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 87"
+      }
+    ]
+  },
+  {
+    "id": "convoy-ambush",
+    "date": "1992-11-12",
+    "precision": "day",
+    "place": "baidoa",
+    "title": "Food convoy ambushed outside town",
+    "summary": "A convoy of about thirty CARE trucks is ambushed on the outskirts; at least eight food trucks are taken. Reports date the attack to 11 or 12 November.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 116, AFP 17 November 1992"
+      }
+    ]
+  },
+  {
+    "id": "flights-cut",
+    "date": "1992-11-12",
+    "precision": "day",
+    "place": "airstrip",
+    "title": "Fewer flights into Baidoa",
+    "summary": "Two MSF coordinators write that flights into Baidoa have been cut as too risky, to one rotation a day where there had been seven on some days, and that C-130 loads do not exceed 9 tonnes.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 115, Le Monde 12 November 1992"
+      }
+    ]
+  },
+  {
+    "id": "airlift-stall",
+    "date": "1992-11-25",
+    "precision": "day",
+    "place": "region",
+    "title": "Inland airlift almost suspended",
+    "summary": "Flights to the interior are all but suspended after a World Food Programme aircraft returns from the Bardera region with bullet holes.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 117, AFP 25 November 1992"
+      }
+    ]
+  },
+  {
+    "id": "us-offer",
+    "date": "1992-11-25",
+    "precision": "day",
+    "place": "somalia",
+    "title": "United States offers troops",
+    "summary": "Washington tells the United Nations it is willing to send troops to protect relief supplies.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "hrw93",
+        "locator": ""
+      }
+    ]
+  },
+  {
+    "id": "racket",
+    "date": "1992-11-27",
+    "precision": "day",
+    "place": "baidoa",
+    "title": "Fees and diversion",
+    "summary": "A French newspaper reports a daily landing fee charged by armed men at the Baidoa airstrip, and that only two of six convoys from Mogadishu arrived recognisably intact.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 117, Libération 27 November 1992"
+      }
+    ]
+  },
+  {
+    "id": "resolution-794",
+    "date": "1992-12-03",
+    "precision": "day",
+    "place": "somalia",
+    "title": "UN Security Council Resolution 794",
+    "summary": "The Council authorises a US-led force to secure the delivery of humanitarian aid.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "wiki",
+        "locator": ""
+      }
+    ]
+  },
+  {
+    "id": "gunfight",
+    "date": "1992-12-07",
+    "precision": "day",
+    "place": "baidoa",
+    "title": "Fighting between armed factions",
+    "summary": "At least 22 casualties in one gunfight; relief agencies and a Red Cross food warehouse are caught up in the violence.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 133, The Globe and Mail 9 December 1992"
+      }
+    ]
+  },
+  {
+    "id": "mogadishu-landing",
+    "date": "1992-12-09",
+    "precision": "day",
+    "place": "somalia",
+    "title": "US Marines land in Mogadishu",
+    "summary": "Gunmen leaving the capital move inland, and agencies in Baidoa report a surge of attacks.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "csm1216",
+        "locator": ""
+      },
+      {
+        "source": "msf",
+        "locator": "PDF p. 135"
+      }
+    ]
+  },
+  {
+    "id": "flights-suspended",
+    "date": "1992-12-10",
+    "precision": "day",
+    "place": "airstrip",
+    "title": "Flights over Baidoa suspended",
+    "summary": "The ICRC suspends its Baidoa flights for security reasons as its warehouse is looted.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 137-138, AFP 10 December 1992 and MSF fax"
+      }
+    ]
+  },
+  {
+    "id": "agencies-besieged",
+    "date": "1992-12-13",
+    "precision": "day",
+    "place": "baidoa",
+    "title": "Agencies under attack",
+    "summary": "A newspaper reports six of seven aid agencies looted within a week, about 60 people killed in clan fighting and supplies to surrounding areas halted.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 140, The Independent 13 December 1992"
+      }
+    ]
+  },
+  {
+    "id": "marines-baidoa",
+    "date": "1992-12-16",
+    "precision": "day",
+    "place": "airstrip",
+    "title": "Troops secure the airstrip",
+    "summary": "US Marines and French troops secure the airstrip and escort food from a warehouse to an orphanage. MSF's own narrative dates the deployment to 17 December.",
+    "confidence": "disputed",
+    "citations": [
+      {
+        "source": "msf",
+        "locator": "PDF p. 141, The New York Times 17 December 1992"
+      },
+      {
+        "source": "csm1216",
+        "locator": ""
+      }
+    ]
+  },
+  {
+    "id": "image-arrival",
+    "date": "1992-12-19",
+    "precision": "day",
+    "place": "area",
+    "title": "Satellite view, days after troops arrive",
+    "summary": "A largely clear Landsat view of Baidoa three days after the troops reach the town.",
+    "confidence": "confirmed",
+    "citations": [
+      {
+        "source": "landsat",
+        "locator": "Landsat 4, scene LT04_L2SP_164058_19921219_02_T1"
+      }
+    ]
+  },
+  {
+    "id": "image-after",
+    "date": "1993-01-20",
+    "precision": "day",
+    "place": "area",
+    "title": "Satellite view, January 1993",
+    "summary": "A cloud-free view of Baidoa about five weeks after troops arrive.",
+    "confidence": "confirmed",
+    "citations": [
+      {
+        "source": "landsat",
+        "locator": "Landsat 4, scene LT04_L2SP_164058_19930120_02_T1"
+      }
+    ]
+  }
+]

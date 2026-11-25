@@ -1,0 +1,128 @@
+:root {
+  color-scheme: dark;
+  font:
+    15px / 1.45 system-ui,
+    sans-serif;
+  background: #14110d;
+  color: #eee7da;
+}
+body {
+  margin: 0;
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr 24rem;
+  height: 100dvh;
+}
+#map {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+canvas {
+  display: block;
+  touch-action: none;
+}
+aside {
+  overflow: auto;
+  padding: 1rem;
+  border-left: 1px solid #463d30;
+}
+h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+h2 {
+  margin: 0.25rem 0;
+  font-size: 1.1rem;
+}
+a {
+  color: #f2c36b;
+}
+.hud {
+  position: absolute;
+  z-index: 2;
+  padding: 0.5rem 0.75rem;
+  background: #14110dd9;
+  border-radius: 6px;
+}
+.hud p {
+  margin: 0;
+}
+.top-left {
+  top: 0.75rem;
+  left: 0.75rem;
+}
+.top-right {
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  gap: 0.25rem;
+}
+.bottom-left {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+#north {
+  display: inline-block;
+  font-weight: 700;
+}
+#scale-bar {
+  height: 6px;
+  border: 2px solid currentcolor;
+  border-top: 0;
+}
+.marker {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 0.15rem 0.5rem;
+  white-space: nowrap;
+  background: #14110dd9;
+  border: 1px solid #8a7a5f;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.marker.active {
+  background: #a8321f;
+  border-color: #ffd2c4;
+  font-weight: 700;
+}
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+#timeline {
+  flex: 1;
+}
+.badge {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+details {
+  margin-top: 1rem;
+}
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60dvh auto;
+    height: auto;
+  }
+  .top-right {
+    top: auto;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+  }
+  .bottom-left {
+    top: 5rem;
+    bottom: auto;
+  }
+}
