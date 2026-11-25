@@ -21,3 +21,6 @@ All dated 25 November 2026.
 | 15  | Incidents only where reported; areas where sites are unknown      | A pin would claim knowledge that does not exist                                   | Five scenes, each stating what is reported and assumed |
 | 16  | Losses as a range applied to totals                               | Sources conflict and name no particular loads                                     | No attack is invented to make up the numbers           |
 | 17  | No civilian violence shown                                        | No report read for Baidoa describes it                                            | Crowd behaviour waits for evidence                     |
+| 18  | A second map for Mogadishu, switching with the story              | Part 2 happens there                                                              | Two maps are held in memory                            |
+| 19  | Mogadishu shows places only, no movement yet                      | Positions are secondary or disputed, and the battle needs its own sources         | The battle is a later step                             |
+| 20  | Show every casualty count, side by side                           | Accounts differ by an order of magnitude and by who is counted                    | No single death toll is given                          |

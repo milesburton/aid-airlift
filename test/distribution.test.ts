@@ -71,7 +71,7 @@ describe("distribution", () => {
 });
 
 describe("Baidoa sites from the real map", () => {
-  const osm = JSON.parse(readFileSync("public/geo/osm.json", "utf8")) as {
+  const osm = JSON.parse(readFileSync("public/geo/baidoa/osm.json", "utf8")) as {
     ways: { kind: string; points: [number, number][] }[];
     towns: { place: string; lat: number; lon: number }[];
   };

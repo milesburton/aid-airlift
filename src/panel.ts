@@ -79,3 +79,19 @@ export const incidentHtml = (
 ${progress === "" ? "" : `<p><strong>${escapeHtml(progress)}</strong></p>`}
 <p><strong>Reported:</strong> ${escapeHtml(text.reported)}</p>
 <p><strong>Assumed:</strong> ${escapeHtml(text.assumed)}</p>`;
+
+export const placesHtml = (
+  places: readonly Readonly<{
+    name: string;
+    confidence: string;
+    basis: string;
+    citations: readonly Citation[];
+  }>[],
+  sources: readonly Source[],
+): string =>
+  places
+    .map(
+      (p) => `<h3>${escapeHtml(p.name)} <span class="badge">${escapeHtml(p.confidence)}</span></h3>
+<p>${escapeHtml(p.basis)}</p>${citationList(p.citations, sources)}`,
+    )
+    .join("");

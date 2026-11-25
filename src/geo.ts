@@ -4,6 +4,9 @@ export type BoundingBox = readonly [number, number, number, number];
 /** The area around Baidoa town and airstrip. */
 export const BAIDOA: BoundingBox = [43.55, 3.02, 43.74, 3.2];
 
+/** Central and western Mogadishu with the airport. */
+export const MOGADISHU: BoundingBox = [45.27, 2, 45.38, 2.09];
+
 const METRES_PER_DEGREE = 111_320;
 
 /** Ground size of a box. Equirectangular, adequate for ~20 km near the equator. */

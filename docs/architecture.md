@@ -38,6 +38,12 @@ sources read by hand ───────────▶ data/*.json ───�
 Logic lives in the pure modules. The few pieces of mutable state (playback
 position, camera mode, loaded aircraft) are in `main.ts` and `map.ts`.
 
+## Areas
+
+Two maps are built at start, each in its own element with its own WebGL context.
+`timeline.areaFor` chooses which an entry uses; the other is hidden. Flights,
+distribution and incidents exist only on Baidoa.
+
 ## One frame
 
 1. `playback.advance` moves the clock, perhaps to the next entry.

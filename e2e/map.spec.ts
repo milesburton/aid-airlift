@@ -11,7 +11,7 @@ test("loads, flies the reconstructed aircraft and labels it", async ({ page }) =
 
   await page.goto("/");
   await expect(page.locator("body[data-ready=true]")).toBeAttached({ timeout: 60_000 });
-  await expect(page.locator("canvas")).toBeVisible();
+  await expect(page.locator("#stage-baidoa canvas")).toBeVisible();
   await expect(page.getByText("Image taken 26 January 1992")).toBeVisible();
   await expect(page.getByText("No flights are shown on this date.")).toBeVisible();
 
@@ -43,6 +43,15 @@ test("loads, flies the reconstructed aircraft and labels it", async ({ page }) =
 
   await page.getByLabel("Timeline").fill(entry("battle-mogadishu"));
   await expect(page.getByText("Part 2: escalation, combat and withdrawal")).toBeVisible();
-  await expect(page.getByText("This did not happen within the area shown.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Mogadishu, Somalia" })).toBeVisible();
+  await expect(page.getByText("Image taken 17 August 1993")).toBeVisible();
+  await expect(page.locator(".marker.active")).toHaveText("Raid target");
+  await expect(page.getByText("This did not happen within the area shown.")).toBeHidden();
+  await expect(page.getByLabel("Follow the aircraft")).toBeHidden();
+  await expect(page.getByLabel("Airfield (present day)")).toBeVisible();
+
+  await page.getByLabel("Timeline").fill(entry("flights-cut"));
+  await expect(page.getByRole("heading", { name: "Baidoa, Somalia" })).toBeVisible();
+  await expect(page.getByLabel("Follow the aircraft")).toBeVisible();
   expect(errors).toEqual([]);
 });

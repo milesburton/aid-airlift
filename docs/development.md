@@ -2,16 +2,16 @@
 
 ## Commands
 
-| Command            | Does                                                        |
-| ------------------ | ----------------------------------------------------------- |
-| `npm run dev`      | Local server with reload                                    |
-| `npm run build`    | Type check and production build into `dist/`                |
-| `npm run preview`  | Serves the build                                            |
-| `npm run check`    | Lint, type check, unit tests with coverage                  |
-| `npm run format`   | Fixes formatting                                            |
-| `npm run test:e2e` | Builds, then drives the app in headless Chromium            |
-| `npm run geo`      | Rebuilds map data (needs network)                           |
-| `npm run model`    | Rebuilds the aircraft model (needs network and ImageMagick) |
+| Command                 | Does                                                        |
+| ----------------------- | ----------------------------------------------------------- |
+| `npm run dev`           | Local server with reload                                    |
+| `npm run build`         | Type check and production build into `dist/`                |
+| `npm run preview`       | Serves the build                                            |
+| `npm run check`         | Lint, type check, unit tests with coverage                  |
+| `npm run format`        | Fixes formatting                                            |
+| `npm run test:e2e`      | Builds, then drives the app in headless Chromium            |
+| `npm run geo [-- area]` | Rebuilds map data (needs network)                           |
+| `npm run model`         | Rebuilds the aircraft model (needs network and ImageMagick) |
 
 First browser test on a machine: `npx playwright install chromium`.
 

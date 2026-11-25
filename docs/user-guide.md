@@ -31,6 +31,13 @@ Five entries replace the day's flights with a reconstructed incident. A dashed
 circle means the exact site is not recorded. Red triangles are armed groups; their
 number and movement are illustrative. Read **Reported** and **Assumed** aloud.
 
+## Mogadishu
+
+Entries about Mogadishu switch to a second map. Nothing moves there. Labels mark
+places, and the panel gives the basis and rating of each. Sites of 3 October 1993
+appear from that date. Zoomed in, 30 m pixels cannot show streets clearly or any
+building as it was.
+
 ## Controls
 
 | Control              | Effect                                                                                          |
@@ -70,4 +77,5 @@ Flight rates are marked **reported** (a source gives it for that date),
 - Open **What we do not know**: the gaps are part of the lesson.
 - The material covers famine deaths, armed violence, civilians under fire and the
   treatment of the dead in 1993.
-- Part 2 rests largely on one US military history. Say so.
+- Much of Part 2 rests on one US military history. Where other accounts differ,
+  open **Figures** and read all the values aloud.

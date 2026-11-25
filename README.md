@@ -1,7 +1,7 @@
-# Baidoa 1992: the relief airlift
+# Somalia 1992 to 1995: the relief airlift and after
 
-A self-playing, isometric view of Baidoa, Somalia, during the 1992 to 1993
-famine relief operation. It is for teaching adults how aid reaches a crisis and
+A self-playing, isometric view of Somalia from the 1992 famine relief airlift at
+Baidoa to the withdrawal from Mogadishu. It is for teaching adults how aid reaches a crisis and
 what obstructs it. The viewer only watches.
 
 Real data is shown as it is. Where records are missing, nothing is shown, except
@@ -10,19 +10,21 @@ aircraft and truck movements, sites and armed incidents, which are a
 
 ## What it shows
 
-| Layer                                                                     | Nature                           |
-| ------------------------------------------------------------------------- | -------------------------------- |
-| Terrain and satellite imagery (January 1992, December 1992, January 1993) | Real data                        |
-| Airstrip outline, from a survey tagged as 1992                            | Real data                        |
-| Timeline of dated events from April 1992 to 1995, in two parts            | Sourced, with confidence ratings |
-| C-130 arrivals, unloading and departures                                  | Reconstruction                   |
-| Trucks carrying food to a warehouse, kitchens and villages                | Reconstruction                   |
-| Five reported armed incidents at Baidoa                                   | Reconstruction, from reports     |
-| Food lost, as a range from two conflicting reports                        | Estimate                         |
-| Present-day roads (off by default)                                        | Real, but not from 1992          |
+| Layer                                                                 | Nature                           |
+| --------------------------------------------------------------------- | -------------------------------- |
+| Baidoa and Mogadishu: terrain and satellite imagery from 1992 to 1994 | Real data                        |
+| Airstrip outline, from a survey tagged as 1992                        | Real data                        |
+| Timeline of dated events from April 1992 to 1995, in two parts        | Sourced, with confidence ratings |
+| C-130 arrivals, unloading and departures                              | Reconstruction                   |
+| Trucks carrying food to a warehouse, kitchens and villages            | Reconstruction                   |
+| Five reported armed incidents at Baidoa                               | Reconstruction, from reports     |
+| Food lost, as a range from two conflicting reports                    | Estimate                         |
+| Present-day roads (off by default)                                    | Real, but not from 1992          |
 
-Not yet built: crowds, helicopters and a Mogadishu map. Part 2 (May 1993 to
-1995) appears as text only.
+| Mogadishu sites of 3 October 1993 | Public coordinates, rated; one disputed |
+
+Not yet built: any movement in Mogadishu (including the battle), crowds and
+helicopters.
 
 ## Quick start
 

@@ -9,36 +9,45 @@
   <body>
     <main>
       <div id="map">
+        <div id="stage-baidoa" class="stage">
+          <div id="close-up" class="close-up" hidden>
+            <span>C-130, close view. Movement reconstructed.</span>
+          </div>
+          <div class="labels"></div>
+        </div>
+        <div id="stage-mogadishu" class="stage" hidden>
+          <div class="labels"></div>
+        </div>
         <div class="hud top-left">
-          <h1>Baidoa, Somalia</h1>
+          <h1 id="area-name">Baidoa, Somalia</h1>
           <p id="scene-date"></p>
           <p id="clock"></p>
         </div>
         <details id="layers" class="hud top-right" open>
           <summary>Layers and view</summary>
           <div class="layer-list">
-          <label><input id="follow" type="checkbox" /> Follow the aircraft</label>
-          <label
+          <label class="baidoa-only"><input id="follow" type="checkbox" /> Follow the aircraft</label>
+          <label class="baidoa-only"
             ><input id="distribution" type="checkbox" checked /> Distribution
             (reconstructed)</label
           >
-          <ul id="legend">
+          <ul id="legend" class="baidoa-only">
             <li><span class="key truck"></span>Truck</li>
             <li><span class="key kitchen"></span>Kitchen: civilians fed</li>
             <li><span class="key village"></span>Village</li>
             <li><span class="key route"></span>Route</li>
             <li>Warehouse assumed at the town label</li>
           </ul>
-          <label
+          <label class="baidoa-only"
             ><input id="incidents" type="checkbox" checked /> Armed incidents (reconstructed)</label
           >
-          <ul id="incident-legend">
+          <ul id="incident-legend" class="baidoa-only">
             <li><span class="key gunman"></span>Armed group</li>
             <li><span class="key taken"></span>Truck taken</li>
             <li><span class="key area"></span>Area; exact site not recorded</li>
           </ul>
-          <label><input id="runway" type="checkbox" checked /> Airstrip (1992 survey)</label>
-          <label><input id="roads" type="checkbox" /> Roads (present day, not 1992)</label>
+          <label><input id="runway" type="checkbox" checked /> <span id="runway-name">Airstrip (1992 survey)</span></label>
+          <label><input id="roads" type="checkbox" /> Roads (present day)</label>
           <label><input id="relief" type="checkbox" /> Exaggerate height 5×</label>
           <div>
             <button id="rotate-left" type="button" aria-label="Rotate left">⟲</button>
@@ -50,10 +59,6 @@
           <span id="north" title="North">↑N</span>
           <span id="scale-bar"></span><span id="scale-label"></span>
         </div>
-        <div id="close-up" hidden>
-          <span>C-130, close view. Movement reconstructed.</span>
-        </div>
-        <div id="labels"></div>
       </div>
       <aside>
         <div class="controls">
@@ -77,6 +82,11 @@
           <h2>Flights this day <span class="badge reconstruction">Reconstruction</span></h2>
           <p id="flight-now"></p>
           <div id="flight-basis"></div>
+        </section>
+        <section id="places" aria-label="Marked places" hidden>
+          <h2>Marked places</h2>
+          <p>Nothing is animated in Mogadishu yet. These are the positions on the map.</p>
+          <div id="places-list"></div>
         </section>
         <section id="incident" aria-label="Reconstructed incident" hidden>
           <h2>Armed incident <span class="badge reconstruction">Reconstruction</span></h2>
@@ -115,9 +125,10 @@
             European Union and ESA; all rights reserved.
           </p>
           <p>
-            Airstrip, roads and town: ©
+            Airfields, roads and town: ©
             <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).
-            The airstrip outline is tagged as traced from a 1992 US Defense Mapping Agency source.
+            The Baidoa airstrip outline is tagged as traced from a 1992 US Defense Mapping Agency source;
+            Mogadishu airfield and all roads are present-day mapping.
             Airfield reference point: OurAirports. The runway strip is drawn 40 m wide, as the
             survey tag records; its colour is illustrative.
           </p>

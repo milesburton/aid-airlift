@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 (unreleased), 25 November 2026
+
+- Mogadishu map with 1993-94 imagery and rated, sourced places.
+- Human Rights Watch 1994 and further accounts: new events, and casualty counts
+  shown side by side.
+
 ## 0.4.0 (unreleased), 25 November 2026
 
 - Five reported Baidoa incidents as labelled reconstructions, with armed groups

@@ -11,7 +11,7 @@ import { type BoundingBox, runwayEnds, toLocal, type Way } from "./geo.ts";
 import { type Incident, sceneAt, secondsOf } from "./incidents.ts";
 import { reaching } from "./losses.ts";
 import { createMap } from "./map.ts";
-import { basisHtml, eventHtml, figuresHtml, foodHtml, incidentHtml } from "./panel.ts";
+import { basisHtml, eventHtml, figuresHtml, foodHtml, incidentHtml, placesHtml } from "./panel.ts";
 import {
   activeVisit,
   advance,
@@ -22,10 +22,18 @@ import {
 } from "./playback.ts";
 import { planFor } from "./schedule.ts";
 import { placeSites, roadFromSouthEast } from "./sites.ts";
-import { chronological, formatDate, sceneFor } from "./timeline.ts";
+import { type AreaId, areaFor, chronological, formatDate, sceneFor } from "./timeline.ts";
 
 /** Propeller turn per frame, in radians. */
 const PROP_STEP = 2.2;
+/** View height, in metres, when centred on a Mogadishu site. */
+const SITE_SPAN = 2600;
+const LABEL_SIDES: Readonly<Record<string, "below" | "right">> = {
+  hotel: "below",
+  "crash-1": "right",
+  "crash-2": "below",
+};
+const AREA_NAMES = { baidoa: "Baidoa, Somalia", mogadishu: "Mogadishu, Somalia" } as const;
 
 const element = <T extends HTMLElement = HTMLElement>(id: string): T => {
   const found = document.getElementById(id);
@@ -39,6 +47,31 @@ const load = async (path: string): Promise<Response> => {
   const response = await fetch(asset(`geo/${path}`));
   if (!response.ok) throw new Error(`Could not load ${path}: HTTP ${response.status}`);
   return response;
+};
+
+/** The map data of one area. */
+const loadArea = async (id: AreaId) => {
+  const [meta, osm, terrain] = await Promise.all([
+    load(`${id}/meta.json`).then((r) => r.json()),
+    load(`${id}/osm.json`).then((r) => r.json()),
+    load(`${id}/terrain.bin`).then((r) => r.arrayBuffer()),
+  ]);
+  return {
+    box: meta.bbox as BoundingBox,
+    grid: { width: meta.width, height: meta.height, values: new Float32Array(terrain) },
+    base: meta.elevation.min as number,
+    scenes: meta.scenes as { date: string; satellite: string }[],
+    ways: osm.ways as Way[],
+    towns: osm.towns as { place: string; lat: number; lon: number }[],
+  };
+};
+
+const showScale = (metresPerPixel: number, northAngle: number) => {
+  const nice = [20, 50, 100, 200, 500, 1000, 2000, 5000].findLast((m) => m / metresPerPixel <= 160);
+  const length = nice ?? 20;
+  element("scale-bar").style.width = `${length / metresPerPixel}px`;
+  element("scale-label").textContent = length >= 1000 ? `${length / 1000} km` : `${length} m`;
+  element("north").style.transform = `rotate(${northAngle}rad)`;
 };
 
 /** Where flights start and finish on the ground, from the mapped airfield. */
@@ -65,40 +98,30 @@ const airfield = (box: BoundingBox, ways: readonly Way[]) => {
 };
 
 const start = async () => {
-  const [meta, osm, terrain] = await Promise.all([
-    load("meta.json").then((r) => r.json()),
-    load("osm.json").then((r) => r.json()),
-    load("terrain.bin").then((r) => r.arrayBuffer()),
-  ]);
-  const box = meta.bbox as BoundingBox;
-  const grid = { width: meta.width, height: meta.height, values: new Float32Array(terrain) };
-  const towns = osm.towns as { place: string; lat: number; lon: number }[];
+  const [baidoa, mogadishu] = await Promise.all([loadArea("baidoa"), loadArea("mogadishu")]);
+  const { box, ways, towns } = baidoa;
   const town = towns.find((t) => t.place === "city");
   if (!town) throw new Error("The map data has no town");
+  const markersIn = (area: AreaId) =>
+    places
+      .filter((p) => p.area === area)
+      .map(({ id, name, lat, lon }) => ({ id, label: name, lat, lon, side: LABEL_SIDES[id] }));
   const markers = [
-    ...places.map((p) => ({ id: p.id, label: p.name, lat: p.lat, lon: p.lon })),
+    ...markersIn("baidoa"),
     { id: "baidoa", label: "Baidoa town", lat: town.lat, lon: town.lon },
   ];
 
-  const map = createMap(
-    element("map"),
-    box,
-    grid,
-    meta.elevation.min,
-    osm.ways as Way[],
-    markers,
-    (metresPerPixel, northAngle) => {
-      const nice = [20, 50, 100, 200, 500, 1000, 2000, 5000].findLast(
-        (m) => m / metresPerPixel <= 160,
-      );
-      const length = nice ?? 20;
-      element("scale-bar").style.width = `${length / metresPerPixel}px`;
-      element("scale-label").textContent = length >= 1000 ? `${length / 1000} km` : `${length} m`;
-      element("north").style.transform = `rotate(${northAngle}rad)`;
-    },
-  );
+  const mapOf = (
+    id: AreaId,
+    data: typeof baidoa,
+    pins: Parameters<typeof createMap>[5],
+    strip: boolean,
+  ) => {
+    const { box, grid, base, ways } = data;
+    return createMap(element(`stage-${id}`), box, grid, base, ways, pins, showScale, { strip });
+  };
+  const map = mapOf("baidoa", baidoa, markers, true);
 
-  const ways = osm.ways as Way[];
   const { legs, apron } = airfield(box, ways);
   const local = ({ lon, lat }: { lon: number; lat: number }): Ground => toLocal(box, lon, lat);
   const rules = reconstruction.distribution;
@@ -122,15 +145,29 @@ const start = async () => {
   const unloadEnd = unloadStart + (legs[before]?.seconds ?? 0);
   const flight = { seconds: duration(legs), unloading: [unloadStart, unloadEnd] as const };
 
-  const scenes = meta.scenes as { date: string; satellite: string }[];
-  const [show, aircraft] = await Promise.all([
-    Promise.all(
-      scenes.map(
-        async (s) => [s.date, await map.imagery(asset(`geo/landsat-${s.date}.png`))] as const,
+  // The second map is built while hidden, and sized when first shown.
+  const maps = {
+    baidoa: map,
+    mogadishu: mapOf("mogadishu", mogadishu, markersIn("mogadishu"), false),
+  };
+  const imagery = async (id: AreaId, data: typeof baidoa) =>
+    new Map(
+      await Promise.all(
+        data.scenes.map(
+          async (s) =>
+            [s.date, await maps[id].imagery(asset(`geo/${id}/landsat-${s.date}.png`))] as const,
+        ),
       ),
-    ).then((entries) => new Map(entries)),
+    );
+  const [baidoaImages, mogadishuImages, aircraft] = await Promise.all([
+    imagery("baidoa", baidoa),
+    imagery("mogadishu", mogadishu),
     loadAircraft(asset("models/c130/")),
   ]);
+  const views = {
+    baidoa: { scenes: baidoa.scenes, images: baidoaImages },
+    mogadishu: { scenes: mogadishu.scenes, images: mogadishuImages },
+  };
   map.addAircraft(aircraft);
   map.addSites(sites);
 
@@ -182,20 +219,47 @@ const start = async () => {
   const showEntry = (entry: number) => {
     const event = ordered[entry];
     if (!event) return;
+    const area = areaFor(event.place, event.date);
+    const inBaidoa = area === "baidoa";
+    element("stage-baidoa").hidden = !inBaidoa;
+    element("stage-mogadishu").hidden = inBaidoa;
+    for (const only of document.querySelectorAll<HTMLElement>(".baidoa-only")) {
+      only.hidden = !inBaidoa;
+    }
+    element("flights").hidden = !inBaidoa;
+    element("places").hidden = inBaidoa;
+    element("area-name").textContent = AREA_NAMES[area];
+    element("runway-name").textContent = inBaidoa
+      ? "Airstrip (1992 survey)"
+      : "Airfield (present day)";
+    const shown = maps[area];
+    shown.redraw();
+    const { scenes, images } = views[area];
     const scene = sceneFor(scenes, event.date);
-    show.get(scene.date)?.();
+    images.get(scene.date)?.();
     slider.value = String(entry);
-    map.highlight(event.place);
     element("scene-date").textContent =
       `Image taken ${formatDate(scene.date)} by ${scene.satellite}`;
+    // Sites appear only from the date they became sites.
+    const dated = places.filter((p) => p.area === area && (p.from ?? "") <= event.date);
+    const site = dated.find((p) => (p.events as readonly string[]).includes(event.id));
+    shown.show([...dated.map((p) => p.id), ...(inBaidoa ? ["baidoa"] : [])]);
+    // Only the map on screen has a highlighted place.
+    for (const m of Object.values(maps)) m.highlight("");
+    shown.highlight(inBaidoa ? event.place : (site?.id ?? ""));
+    if (!inBaidoa) shown.focus(site?.id, SITE_SPAN);
+    element("places-list").innerHTML = inBaidoa ? "" : placesHtml(dated, sources);
     element("event").innerHTML = eventHtml(
       event,
       sources,
-      event.place === "area" || markers.some((m) => m.id === event.place),
+      event.place === "area" ||
+        event.place === "mogadishu" ||
+        (inBaidoa && markers.some((m) => m.id === event.place)),
     );
     const incident = incidentOf(entry);
     element("incident").hidden = !incident;
-    element("food").hidden = Boolean(incident);
+    element("food").hidden = Boolean(incident) || !inBaidoa;
+    if (!inBaidoa) element("incident").hidden = true;
     element("flight-basis").innerHTML = incident
       ? "<p>This entry shows an incident. The day's flights and food appear under other entries.</p>"
       : basisHtml(planOf(entry), sources);
@@ -312,11 +376,24 @@ const start = async () => {
     map.showIncidents(on);
     element("incident-legend").hidden = !on;
   });
-  toggle("runway", (on) => map.layer("runway", on));
-  toggle("roads", (on) => map.layer("roads", on));
-  toggle("relief", (on) => map.exaggerate(on ? 5 : 1));
-  element("rotate-left").addEventListener("click", () => map.rotate(-1));
-  element("rotate-right").addEventListener("click", () => map.rotate(1));
+  const both = Object.values(maps);
+  toggle("runway", (on) => {
+    for (const m of both) m.layer("runway", on);
+  });
+  toggle("roads", (on) => {
+    for (const m of both) m.layer("roads", on);
+  });
+  toggle("relief", (on) => {
+    for (const m of both) m.exaggerate(on ? 5 : 1);
+  });
+  for (const [id, turns] of [
+    ["rotate-left", -1],
+    ["rotate-right", 1],
+  ] as const) {
+    element(id).addEventListener("click", () => {
+      for (const m of both) m.rotate(turns);
+    });
+  }
 
   // On a narrow screen the open panel would hide most of the map.
   if (window.matchMedia("(max-width: 800px)").matches) {

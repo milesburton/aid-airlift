@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chronological, formatDate, partOf, sceneFor } from "../src/timeline.ts";
+import { areaFor, chronological, formatDate, partOf, sceneFor } from "../src/timeline.ts";
 
 const scenes = [{ date: "1992-12-19" }, { date: "1992-02-11" }];
 
@@ -17,6 +17,13 @@ describe("timeline", () => {
   it("falls back to the earliest scene and fails with none", () => {
     expect(sceneFor(scenes, "1990-01-01").date).toBe("1992-02-11");
     expect(() => sceneFor([], "1992-01-01")).toThrow("No imagery");
+  });
+
+  it("chooses the map for an entry", () => {
+    expect(areaFor("mogadishu", "1993-10-03")).toBe("mogadishu");
+    expect(areaFor("somalia", "1992-12-09")).toBe("baidoa");
+    expect(areaFor("somalia", "1993-11-16")).toBe("mogadishu");
+    expect(areaFor("airstrip", "1993-11-16")).toBe("baidoa");
   });
 
   it("divides the story at the handover to the United Nations", () => {

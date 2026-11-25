@@ -4,18 +4,27 @@ import figures from "../data/figures.json";
 import places from "../data/places.json";
 import sources from "../data/sources.json";
 import { problems, type Source } from "../src/facts.ts";
-import { BAIDOA } from "../src/geo.ts";
+import { BAIDOA, MOGADISHU } from "../src/geo.ts";
 
 describe("fact base", () => {
   it("follows its own sourcing rules", () => {
     expect(problems(sources, events, figures)).toEqual([]);
   });
 
-  it("places every marker inside the mapped area", () => {
-    const [west, south, east, north] = BAIDOA;
-    for (const { lat, lon } of places) {
+  it("places every marker inside its mapped area, with a source", () => {
+    const boxes: Record<string, typeof BAIDOA> = { baidoa: BAIDOA, mogadishu: MOGADISHU };
+    const ids = sources.map((x) => x.id);
+    for (const { area, lat, lon, citations, events: linked } of places) {
+      const [west, south, east, north] = boxes[area] ?? [0, 0, 0, 0];
       expect(lon > west && lon < east && lat > south && lat < north).toBe(true);
+      expect(citations.length).toBeGreaterThan(0);
+      for (const c of citations) expect(ids).toContain(c.source);
+      for (const id of linked) expect(events.map((e) => e.id)).toContain(id);
     }
+  });
+
+  it("records the disagreement over the second crash site", () => {
+    expect(places.find((p) => p.id === "crash-2")?.confidence).toBe("disputed");
   });
 });
 

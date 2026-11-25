@@ -34,3 +34,14 @@ export const partOf = (date: string): string =>
   date < "1993-05-04"
     ? "Part 1: relief and stabilisation"
     : "Part 2: escalation, combat and withdrawal";
+
+export type AreaId = "baidoa" | "mogadishu";
+
+/**
+ * Which map tells an entry. National events stay on Baidoa in the first part
+ * and on Mogadishu in the second.
+ */
+export const areaFor = (place: string, date: string): AreaId =>
+  place === "mogadishu" || (place === "somalia" && partOf(date).startsWith("Part 2"))
+    ? "mogadishu"
+    : "baidoa";

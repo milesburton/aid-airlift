@@ -15,7 +15,14 @@ import {
 import type { Scene as IncidentScene } from "./incidents.ts";
 import { WHEEL_DEPTH } from "./motions.ts";
 
-export type Marker = Readonly<{ id: string; label: string; lat: number; lon: number }>;
+export type Marker = Readonly<{
+  id: string;
+  label: string;
+  lat: number;
+  lon: number;
+  /** Where the label sits, to keep neighbouring labels apart. Above if unset. */
+  side?: "below" | "right" | undefined;
+}>;
 
 /** Camera angle above the ground that gives a true isometric projection. */
 const ELEVATION = Math.atan(Math.SQRT1_2);
@@ -36,6 +43,7 @@ export const createMap = (
   ways: readonly Way[],
   markers: readonly Marker[],
   onView: (metresPerPixel: number, northAngle: number) => void,
+  options: Readonly<{ strip: boolean }> = { strip: true },
 ) => {
   const size = sizeMetres(box);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -97,7 +105,9 @@ export const createMap = (
   };
   layers.roads.visible = false;
 
-  const [from, to] = runwayEnds(ways).map(([lon, lat]) => toLocal(box, lon, lat));
+  const [from, to] = options.strip
+    ? runwayEnds(ways).map(([lon, lat]) => toLocal(box, lon, lat))
+    : [];
   if (from && to) {
     const length = Math.hypot(to.x - from.x, to.z - from.z);
     const across = {
@@ -277,9 +287,9 @@ export const createMap = (
 
   const pins = markers.map((marker) => {
     const element = document.createElement("div");
-    element.className = "marker";
+    element.className = `marker ${marker.side ?? ""}`.trim();
     element.textContent = marker.label;
-    host.querySelector("#labels")?.append(element);
+    host.querySelector(".labels")?.append(element);
     const { x, z } = toLocal(box, marker.lon, marker.lat);
     return { ...marker, element, position: surface(x, z, 0) };
   });
@@ -305,10 +315,12 @@ export const createMap = (
 
   const draw = () => {
     const { clientWidth: width, clientHeight: height } = host;
+    // A map that is not on screen has no size.
+    if (width === 0 || height === 0) return;
     renderer.setViewport(0, 0, width, height);
     renderer.setScissorTest(false);
     renderer.render(scene, camera);
-    const frame = host.querySelector<HTMLElement>("#close-up");
+    const frame = host.querySelector<HTMLElement>(".close-up");
     if (frame) frame.hidden = !(pose && aircraft);
     if (pose && aircraft && frame) {
       // A second, close view of the aircraft inside the frame.
@@ -336,7 +348,7 @@ export const createMap = (
       renderer.render(scene, close);
       distribution.visible = symbols;
     }
-    const covered = host.querySelector("#close-up:not([hidden])")?.getBoundingClientRect();
+    const covered = host.querySelector(".close-up:not([hidden])")?.getBoundingClientRect();
     pins.forEach(({ element, position }) => {
       const p = position.clone().multiply(world.scale).project(camera);
       element.style.left = `${((p.x + 1) / 2) * width}px`;
@@ -362,6 +374,7 @@ export const createMap = (
 
   const resize = () => {
     const { clientWidth: width, clientHeight: height } = host;
+    if (width === 0 || height === 0) return;
     const span = Math.max(size.width, size.height) * 0.75;
     const aspect = width / height;
     Object.assign(camera, {
@@ -469,6 +482,26 @@ export const createMap = (
     },
     rotate(quarterTurns: number) {
       orbit(controls.getAzimuthalAngle() + quarterTurns * (Math.PI / 2));
+    },
+    /** Shows only the markers named. */
+    show(ids: readonly string[]) {
+      for (const p of pins) p.element.hidden = !ids.includes(p.id);
+      draw();
+    },
+    /** Centres on a marker at a view height in metres, or shows the whole area. */
+    focus(id: string | undefined, span: number) {
+      const pin = pins.find((p) => p.id === id);
+      const offset = camera.position.clone().sub(controls.target);
+      controls.target.set(0, 0, 0);
+      if (pin) controls.target.copy(pin.position);
+      camera.position.copy(controls.target).add(offset);
+      camera.zoom = pin ? (camera.top - camera.bottom) / span : 1;
+      camera.updateProjectionMatrix();
+      controls.update();
+      draw();
+    },
+    redraw() {
+      resize();
     },
     highlight(id: string) {
       for (const p of pins) p.element.classList.toggle("active", p.id === id);

@@ -43,26 +43,43 @@
   - UN strength is given as about 16,000 and later about 20,000.
   - 59 flights are reported for early 1994 and 59 missions for early 1995.
   - Somali casualties are given only as 500 to 1,500 wounded.
-- **Not read:** the Marine Corps history of Restore Hope. US military and CDC
+- **Human Rights Watch 1993 and 1994:** the source for UN force abuses, the
+  Red Cross count for 12 July and Somali casualty claims. Also reports violations
+  by Aideed's forces.
+- **Not read:** the UN Commission of Inquiry report (S/1994/653) and the Marine Corps history of Restore Hope. US military and CDC
   sites refused automated download and were not bypassed.
 
-## Map data (`public/geo/`)
+## Map data (`public/geo/<area>/`)
 
-Built by `npm run geo` for the box 43.55–43.74° E, 3.02–3.20° N (about
-21 × 20 km), 704 × 668 samples, about 30 m each.
+Built by `npm run geo`, or `npm run geo -- mogadishu` for one area. About 30 m a
+sample.
+
+| Area        | Box (° E, ° N)         | Size      | Imagery dates                                     |
+| ----------- | ---------------------- | --------- | ------------------------------------------------- |
+| `baidoa`    | 43.55–43.74, 3.02–3.20 | 704 × 668 | 26 Jan 1992, 19 Dec 1992, 20 Jan 1993             |
+| `mogadishu` | 45.27–45.38, 2.00–2.09 | 408 × 334 | 6 Feb 1993, 17 Aug 1993, 20 Oct 1993, 24 Jan 1994 |
 
 | File            | Source                                                                     | Notes                                                                                                                              |
 | --------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `terrain.bin`   | Copernicus DEM GLO-30                                                      | 32-bit floats, row by row from the north-west. A surface model surveyed 2011–2015, so it includes buildings and trees of that time |
 | `landsat-*.png` | Landsat 4 and 5 TM, Collection 2 Level-2, via Microsoft Planetary Computer | Red, green and blue; the same brightness stretch for every date                                                                    |
-| `osm.json`      | OpenStreetMap                                                              | Runway, taxiways, aprons, town and village points and present-day roads, with retrieval time                                       |
+| `osm.json`      | OpenStreetMap                                                              | Airfield, town and village points and present-day roads (major roads only for Mogadishu), with retrieval time                      |
 | `meta.json`     | Generated                                                                  | Box, size, elevation range and scene identifiers                                                                                   |
 
-The January 1992 scene was chosen over 11 February 1992, which has coloured
-speckle artefacts. Pixels are not retouched.
+Scene choice: the 11 February 1992 Baidoa scene has coloured speckle. Mogadishu
+is often cloudy; 17 August 1993 is the clearest, and 20 October 1993 has cloud over
+the north-west. Pixels are not retouched.
 
 Rebuilding can change `osm.json`, because OpenStreetMap is edited continuously.
-Check that the runway is still tagged with its 1992 source.
+Check that the Baidoa runway is still tagged with its 1992 source.
 
-The map uses a flat local projection (equirectangular), adequate for an area
-this small at this latitude.
+The maps use a flat local projection (equirectangular), adequate for areas this
+small at this latitude.
+
+## Marked places (`data/places.json`)
+
+Each has an area, a rating, a basis shown in the app, citations, and optionally
+the date it appears (`from`) and the entries that centre on it (`events`).
+Mogadishu battle sites come from Wikipedia and OpenStreetMap, which agree closely
+and may share a source. The second crash site is **disputed**: those two put it
+about 600 m from the first, the Air Force history about a mile.

@@ -1,9 +1,130 @@
 [
   {
     "id": "airstrip",
+    "area": "baidoa",
     "name": "Baidoa airstrip",
     "lat": 3.10192,
     "lon": 43.627137,
-    "basis": "OurAirports HCMB reference point"
+    "confidence": "confirmed",
+    "basis": "OurAirports HCMB reference point",
+    "citations": [
+      {
+        "source": "ourairports",
+        "locator": "HCMB"
+      }
+    ],
+    "events": []
+  },
+  {
+    "id": "airport",
+    "area": "mogadishu",
+    "name": "Mogadishu airport",
+    "lat": 2.01444,
+    "lon": 45.304699,
+    "confidence": "confirmed",
+    "basis": "OurAirports HCMM reference point. Task Force Ranger launched its raid from the airport.",
+    "citations": [
+      {
+        "source": "ourairports",
+        "locator": "HCMM"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 25"
+      }
+    ],
+    "events": []
+  },
+  {
+    "id": "target",
+    "area": "mogadishu",
+    "name": "Raid target",
+    "lat": 2.051139,
+    "lon": 45.324694,
+    "from": "1993-10-03",
+    "confidence": "reported",
+    "basis": "Coordinates in Wikipedia, matching an OpenStreetMap building to within metres. The two may not be independent.",
+    "citations": [
+      {
+        "source": "wikibom",
+        "locator": "target coordinates"
+      },
+      {
+        "source": "osm",
+        "locator": "way 942822151"
+      }
+    ],
+    "events": ["battle-mogadishu"]
+  },
+  {
+    "id": "hotel",
+    "area": "mogadishu",
+    "name": "Olympic Hotel",
+    "lat": 2.050444,
+    "lon": 45.324611,
+    "from": "1993-10-03",
+    "confidence": "reported",
+    "basis": "Wikipedia and OpenStreetMap agree. The raid building was near it.",
+    "citations": [
+      {
+        "source": "wikibom",
+        "locator": "Olympic Hotel coordinates"
+      },
+      {
+        "source": "osm",
+        "locator": "way 934298006"
+      }
+    ],
+    "events": []
+  },
+  {
+    "id": "crash-1",
+    "area": "mogadishu",
+    "name": "First crash (Super 61)",
+    "lat": 2.052611,
+    "lon": 45.326333,
+    "from": "1993-10-03",
+    "confidence": "reported",
+    "basis": "Wikipedia and OpenStreetMap agree; about 250 m north-east of the target, consistent with the Air Force history's three or four blocks.",
+    "citations": [
+      {
+        "source": "wikibom",
+        "locator": "Super 61 coordinates"
+      },
+      {
+        "source": "osm",
+        "locator": "node 9201097499"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 26"
+      }
+    ],
+    "events": ["battle-relief"]
+  },
+  {
+    "id": "crash-2",
+    "area": "mogadishu",
+    "name": "Second crash (position disputed)",
+    "lat": 2.047139,
+    "lon": 45.32642,
+    "from": "1993-10-03",
+    "confidence": "disputed",
+    "basis": "Wikipedia and OpenStreetMap put it about 600 m south of the first crash. The Air Force history says about a mile (1.6 km).",
+    "citations": [
+      {
+        "source": "wikibom",
+        "locator": "Super 64 coordinates"
+      },
+      {
+        "source": "osm",
+        "locator": "node 9201097500"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 2, note 27"
+      }
+    ],
+    "events": []
   }
 ]

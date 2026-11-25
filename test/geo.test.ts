@@ -26,7 +26,7 @@ describe("geography", () => {
 
 describe("runway", () => {
   it("finds the two ends of the mapped Baidoa runway, about 2.9 km apart", () => {
-    const { ways } = JSON.parse(readFileSync("public/geo/osm.json", "utf8"));
+    const { ways } = JSON.parse(readFileSync("public/geo/baidoa/osm.json", "utf8"));
     const [a, b] = runwayEnds(ways).map(([lon, lat]) => toLocal(BAIDOA, lon, lat));
     expect(a && b && a.x < b.x && a.z > b.z).toBe(true);
     expect(Math.hypot((b?.x ?? 0) - (a?.x ?? 0), (b?.z ?? 0) - (a?.z ?? 0))).toBeCloseTo(2900, -3);

@@ -438,12 +438,16 @@
     "precision": "day",
     "place": "mogadishu",
     "title": "Peacekeepers ambushed",
-    "summary": "During inspections of weapon stores, Aideed's Somali National Alliance ambushes Pakistani troops, killing 24 and wounding 44.",
+    "summary": "During inspections of weapon stores, Aideed's Somali National Alliance ambushes Pakistani troops, killing 24 and wounding 44. Human Rights Watch notes that what happened was not established at the time, although the UN blamed Aideed at once.",
     "confidence": "reported",
     "citations": [
       {
         "source": "haulman",
         "locator": "Part 2, note 19"
+      },
+      {
+        "source": "hrw94",
+        "locator": ""
       }
     ]
   },
@@ -478,6 +482,21 @@
     ]
   },
   {
+    "id": "demonstration-fire",
+    "date": "1993-06-13",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "Peacekeepers fire on a crowd",
+    "summary": "Pakistani UN troops open fire on a crowd, killing at least ten, including women and children, a day after killing at least two at a demonstration. The UN calls it self-defence; witnesses question that. No public UN investigation follows.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "hrw94",
+        "locator": ""
+      }
+    ]
+  },
+  {
     "id": "hq-captured",
     "date": "1993-06-17",
     "precision": "day",
@@ -489,6 +508,21 @@
       {
         "source": "haulman",
         "locator": "Part 2, note 20"
+      }
+    ]
+  },
+  {
+    "id": "digfer-hospital",
+    "date": "1993-06-17",
+    "precision": "day",
+    "place": "mogadishu",
+    "title": "A hospital is attacked",
+    "summary": "UN forces attack the marked Digfer Hospital, which militia had entered and fired from. At least five patients are killed in the battle. No warning is given.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "hrw94",
+        "locator": ""
       }
     ]
   },
@@ -512,13 +546,21 @@
     "date": "1993-07-12",
     "precision": "day",
     "place": "mogadishu",
-    "title": "Command centre attacked without warning",
-    "summary": "US helicopters destroy a major Aideed command centre, this time without warning residents. Aideed is not killed or captured. The history gives no casualty figure.",
-    "confidence": "reported",
+    "title": "Air attack on a house, without warning",
+    "summary": "US helicopters attack a house described as a militia command centre, where MSF's compilation says elders and clan leaders were meeting, without warning. The UN first reports 13 Somalis dead; the Red Cross verifies at least 54. A crowd then kills four foreign journalists.",
+    "confidence": "disputed",
     "citations": [
       {
         "source": "haulman",
         "locator": "Part 2, note 21"
+      },
+      {
+        "source": "hrw94",
+        "locator": ""
+      },
+      {
+        "source": "msf",
+        "locator": "PDF p. 190-191, Le Monde 15 July 1993"
       }
     ]
   },
@@ -592,7 +634,7 @@
     "precision": "day",
     "place": "mogadishu",
     "title": "Battle of Mogadishu",
-    "summary": "A raid near the Olympic Hotel seizes 24 of Aideed's associates. Two Black Hawk helicopters are then shot down about a mile apart, and the fighting lasts into the next morning.",
+    "summary": "A raid near the Olympic Hotel seizes 24 of Aideed's associates. Two Black Hawk helicopters are then shot down (sources disagree how far apart), and the fighting lasts into the next morning.",
     "confidence": "reported",
     "citations": [
       {
@@ -615,7 +657,7 @@
     "precision": "day",
     "place": "mogadishu",
     "title": "Relief column reaches the survivors",
-    "summary": "An armoured column rescues troops at the first crash site. At the second, militia and a crowd had killed the defenders and crew and captured the pilot, Michael Durant. Eighteen US and two other UN soldiers are dead; The history estimates 500 to 1,500 Somalis wounded and gives no figure for Somali dead.",
+    "summary": "An armoured column rescues troops at the first crash site. At the second, militia and a crowd had killed the defenders and crew and captured the pilot, Michael Durant. Eighteen US soldiers and at least one other UN soldier are dead. Several hundred or more Somalis, fighters and civilians, are killed; no agreed count exists (see Figures).",
     "confidence": "reported",
     "citations": [
       {
@@ -629,6 +671,14 @@
       {
         "source": "haulman",
         "locator": "Part 2, note 35"
+      },
+      {
+        "source": "hrw94",
+        "locator": ""
+      },
+      {
+        "source": "msf",
+        "locator": "PDF p. 209, minutes of 20 October 1993"
       }
     ]
   },

@@ -256,3 +256,24 @@ h3 {
   border-top: 2px dashed #ff3b30;
   vertical-align: middle;
 }
+.stage {
+  position: absolute;
+  inset: 0;
+}
+.stage[hidden],
+.baidoa-only[hidden],
+#flights[hidden],
+#places[hidden] {
+  display: none;
+}
+.marker.below {
+  transform: translate(-50%, 12px);
+}
+.marker.right {
+  transform: translate(10px, -50%);
+}
+#places {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #463d30;
+}

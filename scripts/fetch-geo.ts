@@ -1,22 +1,56 @@
-/** Rebuilds public/geo from public datasets. Run: npm run geo */
-import { writeFile } from "node:fs/promises";
+/**
+ * Rebuilds public/geo from public datasets.
+ * Run: npm run geo (all areas) or npm run geo -- mogadishu (one area).
+ */
+import { mkdir, writeFile } from "node:fs/promises";
 import { fromUrl } from "geotiff";
-import { BAIDOA, sizeMetres } from "../src/geo.ts";
+import { BAIDOA, type BoundingBox, MOGADISHU, sizeMetres } from "../src/geo.ts";
 
 const AGENT = { "User-Agent": "aid-airlift-map-pipeline/0.1" };
-const OUT = new URL("../public/geo/", import.meta.url);
-const [west, south, east, north] = BAIDOA;
 const CELL = 30;
-const extent = sizeMetres(BAIDOA);
-const width = Math.round(extent.width / CELL);
-const height = Math.round(extent.height / CELL);
 
-/** Clear Landsat Thematic Mapper scenes before and during the operation. */
-const SCENES = [
-  { date: "1992-01-26", id: "LT05_L2SP_164058_19920126_02_T1", satellite: "Landsat 5" },
-  { date: "1992-12-19", id: "LT04_L2SP_164058_19921219_02_T1", satellite: "Landsat 4" },
-  { date: "1993-01-20", id: "LT04_L2SP_164058_19930120_02_T1", satellite: "Landsat 4" },
-] as const;
+type Scene = Readonly<{ date: string; id: string; satellite: string }>;
+type Area = Readonly<{
+  id: string;
+  bbox: BoundingBox;
+  /** Name of the one-degree elevation tile that covers the box. */
+  tile: string;
+  roads: string;
+  scenes: readonly Scene[];
+}>;
+
+const landsat = (date: string, satellite: 4 | 5, path: string, tier = "T1"): Scene => ({
+  date,
+  satellite: `Landsat ${satellite}`,
+  id: `LT0${satellite}_L2SP_${path}_${date.replaceAll("-", "")}_02_${tier}`,
+});
+
+/** Clear Landsat Thematic Mapper scenes from the period. */
+const AREAS: readonly Area[] = [
+  {
+    id: "baidoa",
+    bbox: BAIDOA,
+    tile: "N03_00_E043_00",
+    roads: "primary|secondary|tertiary|unclassified|track",
+    scenes: [
+      landsat("1992-01-26", 5, "164058"),
+      landsat("1992-12-19", 4, "164058"),
+      landsat("1993-01-20", 4, "164058"),
+    ],
+  },
+  {
+    id: "mogadishu",
+    bbox: MOGADISHU,
+    tile: "N02_00_E045_00",
+    roads: "primary|secondary|tertiary",
+    scenes: [
+      landsat("1993-02-06", 5, "163059"),
+      landsat("1993-08-17", 5, "163059"),
+      landsat("1993-10-20", 5, "163059"),
+      landsat("1994-01-24", 5, "163059"),
+    ],
+  },
+];
 
 const get = async (url: string, init: RequestInit = {}): Promise<Response> => {
   const response = await fetch(url, { ...init, headers: { ...AGENT, ...init.headers } });
@@ -24,9 +58,16 @@ const get = async (url: string, init: RequestInit = {}): Promise<Response> => {
   return response;
 };
 
-const terrain = async (): Promise<{ min: number; max: number }> => {
-  const tile = "Copernicus_DSM_COG_10_N03_00_E043_00_DEM";
-  const tiff = await fromUrl(`https://copernicus-dem-30m.s3.amazonaws.com/${tile}/${tile}.tif`);
+const build = async ({ id, bbox, tile, roads, scenes }: Area): Promise<void> => {
+  const out = new URL(`../public/geo/${id}/`, import.meta.url);
+  await mkdir(out, { recursive: true });
+  const [west, south, east, north] = bbox;
+  const extent = sizeMetres(bbox);
+  const width = Math.round(extent.width / CELL);
+  const height = Math.round(extent.height / CELL);
+
+  const name = `Copernicus_DSM_COG_10_${tile}_DEM`;
+  const tiff = await fromUrl(`https://copernicus-dem-30m.s3.amazonaws.com/${name}/${name}.tif`);
   const image = await tiff.getImage();
   const [originX = 0, originY = 0] = image.getOrigin();
   const [stepX = 0, stepY = 0] = image.getResolution();
@@ -38,15 +79,13 @@ const terrain = async (): Promise<{ min: number; max: number }> => {
   ];
   const raster = await image.readRasters({ window, width, height, interleave: true });
   const heights = Float32Array.from(raster as unknown as ArrayLike<number>);
-  await writeFile(new URL("terrain.bin", OUT), new Uint8Array(heights.buffer));
-  return heights.reduce((acc, h) => ({ min: Math.min(acc.min, h), max: Math.max(acc.max, h) }), {
-    min: Number.POSITIVE_INFINITY,
-    max: Number.NEGATIVE_INFINITY,
-  });
-};
+  await writeFile(new URL("terrain.bin", out), new Uint8Array(heights.buffer));
+  const elevation = heights.reduce(
+    (acc, h) => ({ min: Math.min(acc.min, h), max: Math.max(acc.max, h) }),
+    { min: Number.POSITIVE_INFINITY, max: Number.NEGATIVE_INFINITY },
+  );
 
-const imagery = async (): Promise<void> => {
-  for (const scene of SCENES) {
+  for (const scene of scenes) {
     // The same stretch for every date, so differences between scenes are real.
     const query = new URLSearchParams([
       ["collection", "landsat-c2-l2"],
@@ -58,15 +97,13 @@ const imagery = async (): Promise<void> => {
       ["color_formula", "gamma RGB 1.4"],
       ["nodata", "0"],
     ]);
-    const url = `https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/${BAIDOA.join(",")}/${width}x${height}.png?${query}`;
+    const url = `https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/${bbox.join(",")}/${width}x${height}.png?${query}`;
     const bytes = new Uint8Array(await (await get(url)).arrayBuffer());
-    await writeFile(new URL(`landsat-${scene.date}.png`, OUT), bytes);
+    await writeFile(new URL(`landsat-${scene.date}.png`, out), bytes);
   }
-};
 
-const openStreetMap = async (): Promise<void> => {
   const box = `${south},${west},${north},${east}`;
-  const data = `[out:json][timeout:90];(way["highway"~"^(primary|secondary|tertiary|unclassified|track)$"](${box});way["aeroway"~"^(runway|taxiway|apron)$"](${box});node["place"~"^(city|village)$"](${box}););out geom;`;
+  const data = `[out:json][timeout:90];(way["highway"~"^(${roads})$"](${box});way["aeroway"~"^(runway|taxiway|apron)$"](${box});node["place"~"^(city|village)$"](${box}););out geom;`;
   const response = await get("https://overpass-api.de/api/interpreter", {
     method: "POST",
     body: new URLSearchParams({ data }),
@@ -95,16 +132,17 @@ const openStreetMap = async (): Promise<void> => {
     .filter((e) => e.type === "node")
     .map(({ id, tags, lat, lon }) => ({ id, name: tags.name, place: tags.place, lat, lon }));
   await writeFile(
-    new URL("osm.json", OUT),
+    new URL("osm.json", out),
     `${JSON.stringify({ retrieved: osm3s.timestamp_osm_base, ways, towns })}\n`,
   );
+  await writeFile(
+    new URL("meta.json", out),
+    `${JSON.stringify({ bbox, width, height, elevation, scenes }, null, 2)}\n`,
+  );
+  console.log({ id, width, height, ...elevation });
 };
 
-const range = await terrain();
-await imagery();
-await openStreetMap();
-await writeFile(
-  new URL("meta.json", OUT),
-  `${JSON.stringify({ bbox: BAIDOA, width, height, elevation: range, scenes: SCENES }, null, 2)}\n`,
-);
-console.log({ width, height, ...range });
+const wanted = process.argv.slice(2);
+for (const area of AREAS) {
+  if (wanted.length === 0 || wanted.includes(area.id)) await build(area);
+}

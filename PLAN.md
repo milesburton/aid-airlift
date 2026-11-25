@@ -49,7 +49,8 @@ Chapters 1 and 2 are Part 1; 3 to 5 are Part 2.
 - Part 2: events and figures added to the timeline; nothing drawn yet.
 - Order of work step 1 (Baidoa distribution): done as a labelled reconstruction.
 - Step 2, looting and armed groups in Baidoa: done.
-- Next: step 3, the Mogadishu map and chapter structure.
+- Step 3, the Mogadishu map: done (places only). Chapters are shown as two parts.
+- Next: step 4, 3 and 4 October 1993.
 
 ## Changes from the first draft
 

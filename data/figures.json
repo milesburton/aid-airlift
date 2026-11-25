@@ -243,19 +243,64 @@
   {
     "id": "battle-casualties",
     "title": "Casualties, 3 and 4 October 1993",
-    "confidence": "reported",
+    "confidence": "disputed",
     "values": [
       {
-        "value": "18 US soldiers killed and up to 84 US personnel wounded; two other UN soldiers killed and nine wounded; between 500 and 1,500 Somalis wounded",
+        "value": "Somali: 200 dead and 700 injured, a toll MSF staff recorded after returning",
+        "citations": [
+          {
+            "source": "msf",
+            "locator": "PDF p. 209, minutes of 20 October 1993"
+          }
+        ]
+      },
+      {
+        "value": "Somali: 315 killed and 812 wounded, claimed by Aideed and called plausible by the Red Cross; eyewitnesses suggested several hundred dead",
+        "citations": [
+          {
+            "source": "hrw94",
+            "locator": ""
+          }
+        ]
+      },
+      {
+        "value": "Somali: 500 to 1,500 wounded, no figure for dead",
         "citations": [
           {
             "source": "haulman",
             "locator": "Part 2, note 33"
           }
         ]
+      },
+      {
+        "value": "Hospitals: over 700 injured, a third of them women and children (Red Cross)",
+        "citations": [
+          {
+            "source": "msf",
+            "locator": "PDF p. 206, AFP report"
+          }
+        ]
+      },
+      {
+        "value": "US and UN: 18 US soldiers killed and up to 84 US personnel wounded; two other UN soldiers killed and nine wounded",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 2, note 33"
+          }
+        ]
+      },
+      {
+        "value": "US and UN: 18 US soldiers and one Malaysian killed",
+        "citations": [
+          {
+            "source": "hrw94",
+            "locator": ""
+          }
+        ]
       }
     ],
-    "note": "A US Air Force history. It gives no figure for Somalis killed and does not separate fighters from civilians."
+    "note": "No count separates fighters from civilians reliably. The sources disagree."
   },
   {
     "id": "un-strength",
@@ -333,5 +378,66 @@
       }
     ],
     "note": "One historian's interpretation, from a US military viewpoint."
+  },
+  {
+    "id": "july-12-dead",
+    "title": "Somali dead in the air attack of 12 July 1993",
+    "confidence": "disputed",
+    "values": [
+      {
+        "value": "13, first UN claim",
+        "citations": [
+          {
+            "source": "hrw94",
+            "locator": ""
+          }
+        ]
+      },
+      {
+        "value": "At least 54, verified by the Red Cross",
+        "citations": [
+          {
+            "source": "hrw94",
+            "locator": ""
+          }
+        ]
+      },
+      {
+        "value": "At least 54 dead and 174 wounded, from Red Cross information",
+        "citations": [
+          {
+            "source": "msf",
+            "locator": "PDF p. 191"
+          }
+        ]
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "un-war-toll",
+    "title": "Toll of the fighting, June to October 1993",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "At least 500 to 600 Somalis, civilians and fighters, killed and over 2,000 wounded by US or UN forces by the end of October (Africa Watch estimate)",
+        "citations": [
+          {
+            "source": "hrw94",
+            "locator": ""
+          }
+        ]
+      },
+      {
+        "value": "74 UN or US soldiers killed and 325 wounded since 5 June (UN officials, mid-November)",
+        "citations": [
+          {
+            "source": "hrw94",
+            "locator": ""
+          }
+        ]
+      }
+    ],
+    "note": "Human Rights Watch also reports violations by Aideed's forces, including firing from hospitals and using civilians as shields."
   }
 ]

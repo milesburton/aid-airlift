@@ -97,5 +97,41 @@
     "url": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2",
     "access": "read",
     "kind": "imagery"
+  },
+  {
+    "id": "hrw94",
+    "title": "World Report 1994: Somalia",
+    "publisher": "Human Rights Watch",
+    "date": "1994",
+    "url": "https://www.hrw.org/reports/1994/WR94/Africa-08.htm",
+    "access": "read",
+    "kind": "report"
+  },
+  {
+    "id": "wikibom",
+    "title": "Battle of Mogadishu (1993)",
+    "publisher": "Wikipedia",
+    "date": "2026-11-25",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Mogadishu_(1993)",
+    "access": "read",
+    "kind": "tertiary"
+  },
+  {
+    "id": "osm",
+    "title": "OpenStreetMap place and building records",
+    "publisher": "OpenStreetMap contributors",
+    "date": "2026-11-25",
+    "url": "https://www.openstreetmap.org/way/934298006",
+    "access": "read",
+    "kind": "crowd-sourced map"
+  },
+  {
+    "id": "ourairports",
+    "title": "Airfield records",
+    "publisher": "OurAirports",
+    "date": "2026-11-25",
+    "url": "https://ourairports.com/data/",
+    "access": "read",
+    "kind": "dataset"
   }
 ]
