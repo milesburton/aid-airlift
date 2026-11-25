@@ -82,6 +82,15 @@
     "confidence": "disputed",
     "values": [
       {
+        "value": "34,400 tons on more than 3,100 C-130 and C-141 missions, to 28 February 1993",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 1, note 14"
+          }
+        ]
+      },
+      {
         "value": "48,000 tons",
         "citations": [
           {
@@ -109,7 +118,7 @@
         ]
       }
     ],
-    "note": "Official histories still to be read."
+    "note": "The Air Force history gives the most detail. It also reports 25,534 metric tons by 20 January 1993, against about 38 million pounds (roughly 17,000 metric tons) by the end of 1992 on what may be a different basis."
   },
   {
     "id": "rotations",
@@ -126,13 +135,22 @@
         ]
       }
     ],
-    "note": "A published remark, not a flight log."
+    "note": "A published remark, not a flight log. The Air Force history gives no figures for Baidoa alone."
   },
   {
     "id": "load",
     "title": "Cargo per C-130 flight",
-    "confidence": "reported",
+    "confidence": "disputed",
     "values": [
+      {
+        "value": "10 to 15 tons",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 1, note 5"
+          }
+        ]
+      },
       {
         "value": "Never more than 9 tonnes, according to MSF coordinators",
         "citations": [
@@ -143,6 +161,83 @@
         ]
       }
     ],
-    "note": "They write that their own aircraft carried 15 tonnes in similar conditions."
+    "note": "2,440 missions carrying 25,534 metric tons averages about 10.5 tonnes. The 9 tonne remark dates from November 1992."
+  },
+  {
+    "id": "fleet",
+    "title": "C-130s committed to Provide Relief",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "Rising from 8 to 14 aircraft",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 1, note 5"
+          }
+        ]
+      }
+    ],
+    "note": ""
+  },
+  {
+    "id": "food-early",
+    "title": "Food flown from Mombasa, 14 August to 4 December 1992",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "Almost 36 million pounds, about 16,000 metric tonnes, by US Air Force C-130s",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 1, note 5"
+          }
+        ]
+      }
+    ],
+    "note": "The same history dates the operation's launch to 15 August."
+  },
+  {
+    "id": "famine-deaths",
+    "title": "Deaths from famine across Somalia",
+    "confidence": "disputed",
+    "values": [
+      {
+        "value": "Up to 350,000 by 1992, including about a quarter of children under five",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 1, note 2"
+          }
+        ]
+      },
+      {
+        "value": "As many as 300,000 by mid-1992",
+        "citations": [
+          {
+            "source": "hrw93",
+            "locator": ""
+          }
+        ]
+      }
+    ],
+    "note": "Estimates, not counts."
+  },
+  {
+    "id": "conditions",
+    "title": "Flying into Somali airfields",
+    "confidence": "reported",
+    "values": [
+      {
+        "value": "Many airfields were unpaved and gravel destroyed tyres; with fighting nearby, many pilots kept engines running during unloading",
+        "citations": [
+          {
+            "source": "haulman",
+            "locator": "Part 1, note 5"
+          }
+        ]
+      }
+    ],
+    "note": "Not specific to Baidoa."
   }
 ]

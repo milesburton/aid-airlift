@@ -7,6 +7,13 @@
 - The viewer only observes. Everything plays automatically.
 - Isometric view, real-world data only, external assets where needed.
 
+## Structure
+
+- Part 1, August 1992 to May 1993: famine, Provide Relief, Restore Hope,
+  early stabilisation. Current work.
+- Part 2, May 1993 to March 1995: UNOSOM II, the conflict with Aidid, the Battle
+  of Mogadishu, withdrawal. Not started; needs its source text.
+
 ## Progress
 
 - Phase 0 (fact base): first pass done for Baidoa; gaps in `data/gaps.json`.

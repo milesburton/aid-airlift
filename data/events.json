@@ -15,6 +15,21 @@
     ]
   },
   {
+    "id": "resolution-751",
+    "date": "1992-04-24",
+    "precision": "day",
+    "place": "somalia",
+    "title": "UN Security Council Resolution 751",
+    "summary": "The Council creates the United Nations Operation in Somalia (UNOSOM) and backs large food deliveries. Rival gangs go on to fight over the cargo and obstruct ships.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 1, note 3"
+      }
+    ]
+  },
+  {
     "id": "icrc-kitchens",
     "date": "1992-06-12",
     "precision": "day",
@@ -31,13 +46,17 @@
   },
   {
     "id": "airlift-announced",
-    "date": "1992-08-01",
-    "precision": "month",
+    "date": "1992-08-15",
+    "precision": "day",
     "place": "somalia",
-    "title": "United States announces an airlift",
-    "summary": "In mid-August the US administration announces that it will airlift relief supplies to Somalia.",
+    "title": "Operation Provide Relief launched",
+    "summary": "The United States begins an operation to deliver relief supplies through Mombasa, using C-141 and then C-130 transports. The smaller C-130s can use inland airfields, Baidoa among them.",
     "confidence": "confirmed",
     "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 1, note 4"
+      },
       {
         "source": "hrw93",
         "locator": ""
@@ -90,6 +109,21 @@
       {
         "source": "csm0902",
         "locator": ""
+      }
+    ]
+  },
+  {
+    "id": "impressive-lift",
+    "date": "1992-09-13",
+    "precision": "day",
+    "place": "somalia",
+    "title": "Peacekeepers airlifted in",
+    "summary": "Operation Impressive Lift begins: by 29 September, 94 missions carry 974 Pakistani UN troops and 1,168 tons of cargo to Somalia. Theft and violence continue.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 1, note 7"
       }
     ]
   },
@@ -189,9 +223,13 @@
     "precision": "day",
     "place": "somalia",
     "title": "UN Security Council Resolution 794",
-    "summary": "The Council authorises a US-led force to secure the delivery of humanitarian aid.",
-    "confidence": "reported",
+    "summary": "The Council authorises all necessary means to secure humanitarian relief. The US-led Operation Restore Hope follows; securing Baidoa is one of its objectives.",
+    "confidence": "confirmed",
     "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 1, note 8"
+      },
       {
         "source": "wiki",
         "locator": ""
@@ -219,9 +257,13 @@
     "precision": "day",
     "place": "somalia",
     "title": "US Marines land in Mogadishu",
-    "summary": "Gunmen leaving the capital move inland, and agencies in Baidoa report a surge of attacks.",
-    "confidence": "reported",
+    "summary": "About 1,300 Marines land unopposed at Mogadishu airport. Agencies in Baidoa report a surge of attacks as gunmen leave the capital.",
+    "confidence": "confirmed",
     "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 1, note 11"
+      },
       {
         "source": "csm1216",
         "locator": ""
@@ -297,6 +339,21 @@
     ]
   },
   {
+    "id": "ceasefire",
+    "date": "1993-01-08",
+    "precision": "day",
+    "place": "somalia",
+    "title": "Factions call for a ceasefire",
+    "summary": "Leaders of fourteen Somali factions call for a ceasefire and agree to a national reconciliation conference in Addis Ababa.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 1, note 14"
+      }
+    ]
+  },
+  {
     "id": "image-after",
     "date": "1993-01-20",
     "precision": "day",
@@ -308,6 +365,55 @@
       {
         "source": "landsat",
         "locator": "Landsat 4, scene LT04_L2SP_164058_19930120_02_T1"
+      }
+    ]
+  },
+  {
+    "id": "progress-january",
+    "date": "1993-01-20",
+    "precision": "day",
+    "place": "somalia",
+    "title": "Airlift totals at 20 January",
+    "summary": "Provide Relief C-130s have completed 2,440 missions carrying 25,534 metric tons of relief supplies.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 1, note 13"
+      }
+    ]
+  },
+  {
+    "id": "provide-relief-ends",
+    "date": "1993-02-28",
+    "precision": "day",
+    "place": "somalia",
+    "title": "Operation Provide Relief ends",
+    "summary": "The airlift ends having delivered 34,400 tons of cargo on more than 3,100 C-130 and C-141 missions.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 1, note 14"
+      }
+    ]
+  },
+  {
+    "id": "restore-hope-ends",
+    "date": "1993-05-01",
+    "precision": "month",
+    "place": "somalia",
+    "title": "Handover to the United Nations",
+    "summary": "Operation Restore Hope ends in May. By then mass starvation has subsided; most US troops withdraw and the UN takes over responsibility for food deliveries.",
+    "confidence": "reported",
+    "citations": [
+      {
+        "source": "haulman",
+        "locator": "Part 1, note 14"
+      },
+      {
+        "source": "haulman",
+        "locator": "Part 1, note 15"
       }
     ]
   }

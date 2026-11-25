@@ -10,12 +10,12 @@ test("loads the map and plays the timeline without errors", async ({ page }) => 
   await expect(page.locator("canvas")).toBeVisible();
   await expect(page.getByText("Image taken 26 January 1992")).toBeVisible();
 
-  await page.getByLabel("Timeline").fill("17");
+  await page.getByLabel("Timeline").fill("19");
   await expect(page.getByRole("heading", { name: "Troops secure the airstrip" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
   await expect(page.locator(".marker.active")).toHaveText("Baidoa airstrip");
 
-  await page.getByLabel("Timeline").fill("19");
+  await page.getByLabel("Timeline").fill("22");
   await expect(page.getByText("Image taken 20 January 1993")).toBeVisible();
   expect(errors).toEqual([]);
 });
