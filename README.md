@@ -5,7 +5,7 @@ Baidoa to the withdrawal from Mogadishu. It is for teaching adults how aid reach
 what obstructs it. The viewer only watches.
 
 Real data is shown as it is. Where records are missing, nothing is shown, except
-aircraft and truck movements, sites and armed incidents, which are a
+aircraft and vehicle movements, sites, armed incidents and the battle, which are a
 **reconstruction** and are labelled as one on screen.
 
 ## What it shows
@@ -22,9 +22,10 @@ aircraft and truck movements, sites and armed incidents, which are a
 | Present-day roads (off by default)                                    | Real, but not from 1992          |
 
 | Mogadishu sites of 3 October 1993 | Public coordinates, rated; one disputed |
+| Key moments of 3 and 4 October, with Black Hawks and vehicle columns | Reconstruction at reported times |
 
-Not yet built: any movement in Mogadishu (including the battle), crowds and
-helicopters.
+Not yet built: crowds in Baidoa, other Part 2 events, and aircraft other than the
+C-130 and Black Hawk.
 
 ## Quick start
 
@@ -62,5 +63,5 @@ License as published by the Free Software Foundation, either version 2 of the
 License, or (at your option) any later version. They are distributed without any
 warranty. The full text is in [LICENSE](LICENSE).
 
-The aircraft model, map data and imagery keep their own terms: see
+The aircraft models, map data and imagery keep their own terms: see
 [THIRD-PARTY.md](THIRD-PARTY.md).

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (unreleased), 26 November 2026
+
+- Key moments of 3 and 4 October 1993: Black Hawk model, vehicle columns, areas,
+  close view and a moment-by-moment panel.
+
 ## 0.5.0 (unreleased), 25 November 2026
 
 - Mogadishu map with 1993-94 imagery and rated, sourced places.

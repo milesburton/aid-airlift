@@ -100,7 +100,8 @@
         "locator": "Part 2, note 26"
       }
     ],
-    "events": ["battle-relief"]
+    "events": ["battle-relief"],
+    "shownWith": "super-61"
   },
   {
     "id": "crash-2",
@@ -110,7 +111,7 @@
     "lon": 45.32642,
     "from": "1993-10-03",
     "confidence": "disputed",
-    "basis": "Wikipedia and OpenStreetMap put it about 600 m south of the first crash. The Air Force history says about a mile (1.6 km).",
+    "basis": "Wikipedia and OpenStreetMap coordinates put it about 600 m south of the first crash. The Air Force history and Wikipedia's own timeline say about a mile (1.6 km).",
     "citations": [
       {
         "source": "wikibom",
@@ -123,6 +124,36 @@
       {
         "source": "haulman",
         "locator": "Part 2, note 27"
+      },
+      {
+        "source": "wikitl",
+        "locator": "16:40"
+      }
+    ],
+    "events": [],
+    "shownWith": "super-64"
+  },
+  {
+    "id": "stadium",
+    "area": "mogadishu",
+    "name": "Stadium",
+    "lat": 2.06755,
+    "lon": 45.33549,
+    "from": "1993-10-03",
+    "confidence": "reported",
+    "basis": "The force is reported to have reached a stadium held by Pakistani troops. The point is the mapped Mogadishu Stadium.",
+    "citations": [
+      {
+        "source": "wikitl",
+        "locator": "06:30"
+      },
+      {
+        "source": "wikibom",
+        "locator": "Aftermath of the battle"
+      },
+      {
+        "source": "osm",
+        "locator": "way 609620231"
       }
     ],
     "events": []

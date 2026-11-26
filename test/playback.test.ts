@@ -50,6 +50,12 @@ describe("playback", () => {
     });
   });
 
+  it("keeps to a fixed rate when one is given", () => {
+    const fixed = { ...visit, seconds: 0, settled: 1000, boost: 1 };
+    const state = { entry: 2, clock: 1200, watched: 99, held: 0 };
+    expect(advance(state, 1, two, settings, fixed, () => none).clock).toBe(1210);
+  });
+
   it("freezes on the finished result before moving on", () => {
     expect(step(1095, 99)).toEqual({ entry: 2, clock: 1100, watched: 100, held: 1 });
     expect(step(1100, 99, two, settings, HOLD_SECONDS)).toEqual(enter(0, none));

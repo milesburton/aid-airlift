@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import battle from "../data/battle.json";
 import data from "../data/reconstruction.json";
 import { duration, visitLegs } from "../src/flightpath.ts";
 import { planFor } from "../src/schedule.ts";
@@ -40,6 +41,12 @@ describe("reconstruction document", () => {
     const { low, high, from, to, why } = data.losses;
     expect(doc).toContain(`**${low * 100}% to ${high * 100}%**, applied from ${from} to ${to}.`);
     expect(doc).toContain(why);
+  });
+
+  it("lists every key moment of the battle as the data has it", () => {
+    for (const m of battle.moments) {
+      expect(doc).toContain(`| ${m.title} | ${m.reported} | ${m.assumed} |`);
+    }
   });
 
   it("is right that visits never overlap", () => {

@@ -56,3 +56,24 @@ export const roadFromSouthEast = (
   const start = nearest(network, town);
   return [...pathTo(network, routesFrom(network, start), edge)].reverse();
 };
+
+/** Shortest ways by road between named places, ending exactly on them. */
+export const roadRoutes = (
+  roads: readonly (readonly Ground[])[],
+  places: Readonly<Record<string, Ground>>,
+): ((from: string, to: string) => readonly Ground[]) => {
+  const network = buildNetwork(roads);
+  const found = new Map<string, readonly Ground[]>();
+  return (from, to) => {
+    const key = `${from}>${to}`;
+    const cached = found.get(key);
+    if (cached) return cached;
+    const a = places[from];
+    const b = places[to];
+    if (!a || !b) throw new Error(`Unknown place ${from} or ${to}`);
+    const tree = routesFrom(network, nearest(network, a));
+    const route = [a, ...pathTo(network, tree, nearest(network, b)), b];
+    found.set(key, route);
+    return route;
+  };
+};

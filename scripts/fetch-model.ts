@@ -1,6 +1,6 @@
 /**
- * Rebuilds public/models/c130 from the FlightGear aircraft library, pinned to
- * one revision. Needs ImageMagick (`convert`). Run: npm run model
+ * Rebuilds public/models from the FlightGear aircraft library, pinned to one
+ * revision. Needs ImageMagick (`convert`). Run: npm run model
  */
 import { execFile } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -8,14 +8,29 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 const REVISION = 21802;
-const SOURCE = `https://svn.code.sf.net/p/flightgear/fgaddon/!svn/bc/${REVISION}/trunk/Aircraft/C130`;
-const OUT = new URL("../public/models/c130/", import.meta.url);
+const LIBRARY = `https://svn.code.sf.net/p/flightgear/fgaddon/!svn/bc/${REVISION}/trunk/Aircraft`;
+const folder = (name: string) => new URL(`../public/models/${name}/`, import.meta.url);
+const OUT = folder("c130");
 
-const FILES = [
+const C130_FILES = [
   ["Models/c130.ac", "c130.ac"],
   ["Models/texture.png", "texture-original.png"],
   ["Models/Propellers/propeller.ac", "propeller.ac"],
   ["Models/Propellers/propeller.png", "propeller.png"],
+  ["COPYING", "COPYING"],
+  ["Read-Me.txt", "Read-Me.txt"],
+] as const;
+
+/** The Black Hawk's paint carries no national markings, so it is used as it is. */
+const UH60_FILES = [
+  ["Models/uh60.ac", "uh60.ac"],
+  ["Models/texture.png", "texture.png"],
+  ["Models/Externals/MainRotor/mainrotor.ac", "mainrotor.ac"],
+  ["Models/Externals/MainRotor/blade.ac", "mainblade.ac"],
+  ["Models/Externals/MainRotor/mainrotor.png", "mainrotor.png"],
+  ["Models/Externals/TailRotor/tailrotor.ac", "tailrotor.ac"],
+  ["Models/Externals/TailRotor/blade.ac", "tailblade.ac"],
+  ["Models/Externals/TailRotor/tailrotor.png", "tailrotor.png"],
   ["COPYING", "COPYING"],
   ["Read-Me.txt", "Read-Me.txt"],
 ] as const;
@@ -37,14 +52,23 @@ const MARKINGS: readonly (readonly number[])[] = [
   [1268, 1246, 62, 42, 1268, 1300],
 ];
 
-await mkdir(OUT, { recursive: true });
-for (const [from, to] of FILES) {
-  const response = await fetch(`${SOURCE}/${from}`, {
-    headers: { "User-Agent": "aid-airlift-model-pipeline/0.1" },
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status} for ${from}`);
-  await writeFile(new URL(to, OUT), new Uint8Array(await response.arrayBuffer()));
-}
+const download = async (
+  aircraft: string,
+  files: readonly (readonly [string, string])[],
+  out: URL,
+) => {
+  await mkdir(out, { recursive: true });
+  for (const [from, to] of files) {
+    const response = await fetch(`${LIBRARY}/${aircraft}/${from}`, {
+      headers: { "User-Agent": "aid-airlift-model-pipeline/0.1" },
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${aircraft}/${from}`);
+    await writeFile(new URL(to, out), new Uint8Array(await response.arrayBuffer()));
+  }
+};
+
+await download("C130", C130_FILES, OUT);
+await download("UH-60", UH60_FILES, folder("uh60"));
 
 const original = fileURLToPath(new URL("texture-original.png", OUT));
 const patches = MARKINGS.flatMap(([x, y, w = 0, h = 0, fromX, fromY]) => [
@@ -85,4 +109,4 @@ await promisify(execFile)("convert", [
   "-strip",
   fileURLToPath(new URL("texture.png", OUT)),
 ]);
-console.log(`C-130 model from FGAddon revision ${REVISION}`);
+console.log(`C-130 and UH-60 models from FGAddon revision ${REVISION}`);

@@ -1,3 +1,4 @@
+import type { BattleScene } from "./battle.ts";
 import { type FoodState, personDays } from "./distribution.ts";
 import type { Citation, Figure, RelayEvent, Source } from "./facts.ts";
 import type { DayPlan } from "./schedule.ts";
@@ -95,3 +96,24 @@ export const placesHtml = (
 <p>${escapeHtml(p.basis)}</p>${citationList(p.citations, sources)}`,
     )
     .join("");
+
+export const momentHtml = (
+  scene: BattleScene,
+  titles: readonly string[],
+  sources: readonly Source[],
+): string => {
+  const { moment, index, count } = scene;
+  const list = titles
+    .map((title, i) =>
+      i === index
+        ? `<li aria-current="step"><strong>${escapeHtml(title)}</strong></li>`
+        : `<li>${escapeHtml(title)}</li>`,
+    )
+    .join("");
+  return `<p>Key moment ${index + 1} of ${count}</p>
+<h3>${escapeHtml(moment.title)}</h3>
+<p><strong>Reported:</strong> ${escapeHtml(moment.reported)}</p>
+<p><strong>Assumed:</strong> ${escapeHtml(moment.assumed)}</p>
+${citationList(moment.citations, sources)}
+<ol>${list}</ol>`;
+};

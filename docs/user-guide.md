@@ -33,10 +33,22 @@ number and movement are illustrative. Read **Reported** and **Assumed** aloud.
 
 ## Mogadishu
 
-Entries about Mogadishu switch to a second map. Nothing moves there. Labels mark
-places, and the panel gives the basis and rating of each. Sites of 3 October 1993
-appear from that date. Zoomed in, 30 m pixels cannot show streets clearly or any
-building as it was.
+Entries about Mogadishu switch to a second map. Labels mark places, and the panel
+gives the basis and rating of each. Zoomed in, 30 m pixels cannot show streets
+clearly or any building as it was.
+
+### 3 and 4 October
+
+These two entries play **key moments**, ten seconds each at 10×. The panel shows
+what is reported, what is assumed and the sources; read both aloud. Times are as
+reported, but all movement is reconstructed.
+
+- **Helicopters** are labelled; the close view follows the one the moment is about.
+- **White dots** are vehicles; their number is partly illustrative.
+- **Red dashed** areas are armed Somalis, **blue** US and UN troops, and **yellow**
+  the crowded district where residents were.
+
+No individual person, fire or casualty is drawn.
 
 ## Controls
 
@@ -48,6 +60,7 @@ building as it was.
 | Show every flight    | Stays on a date until all its flights have been shown; otherwise only the first                 |
 | Distribution         | Shows or hides trucks, routes and sites; only on dates with flights                             |
 | Armed incidents      | Shows or hides incident symbols                                                                 |
+| Battle               | Shows or hides helicopters, vehicles and areas                                                  |
 | Follow the aircraft  | Zooms the main view to the aircraft; untick to restore                                          |
 | Airstrip             | The 1992 survey outline and runway strip                                                        |
 | Roads                | Present-day roads, for orientation only                                                         |

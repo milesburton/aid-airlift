@@ -15,25 +15,26 @@ sources read by hand ───────────▶ data/*.json ───�
 
 ## Modules
 
-| File                  | Role                                         | Pure |
-| --------------------- | -------------------------------------------- | ---- |
-| `src/geo.ts`          | Coordinates, terrain height, runway ends     | yes  |
-| `src/facts.ts`        | Types and sourcing rules                     | yes  |
-| `src/timeline.ts`     | Date order, image choice, date text          | yes  |
-| `src/schedule.ts`     | Which flights a date has                     | yes  |
-| `src/flightpath.ts`   | A visit as legs; position at any second      | yes  |
-| `src/routes.ts`       | Road network and shortest routes             | yes  |
-| `src/sites.ts`        | Where the illustrative sites go              | yes  |
-| `src/distribution.ts` | Truckloads and where each tonne is           | yes  |
-| `src/incidents.ts`    | Reported armed incidents as scenes over time | yes  |
-| `src/losses.ts`       | Loss range for a delivery                    | yes  |
-| `src/playback.ts`     | How time and entries advance                 | yes  |
-| `src/ac3d.ts`         | Reads the model format                       | yes  |
-| `src/motions.ts`      | Moving-part data                             | yes  |
-| `src/aircraft.ts`     | Builds and animates the model                | no   |
-| `src/map.ts`          | Scene, cameras, layers, labels, close view   | no   |
-| `src/panel.ts`        | Side panel HTML; escapes all data text       | yes  |
-| `src/main.ts`         | Loads data, wires controls, runs the clock   | no   |
+| File                  | Role                                                   | Pure |
+| --------------------- | ------------------------------------------------------ | ---- |
+| `src/geo.ts`          | Coordinates, terrain height, runway ends               | yes  |
+| `src/facts.ts`        | Types and sourcing rules                               | yes  |
+| `src/timeline.ts`     | Date order, image choice, date text                    | yes  |
+| `src/schedule.ts`     | Which flights a date has                               | yes  |
+| `src/flightpath.ts`   | A visit as legs; position at any second                | yes  |
+| `src/routes.ts`       | Road network and shortest routes                       | yes  |
+| `src/sites.ts`        | Where the illustrative sites go                        | yes  |
+| `src/distribution.ts` | Truckloads and where each tonne is                     | yes  |
+| `src/incidents.ts`    | Reported armed incidents as scenes over time           | yes  |
+| `src/losses.ts`       | Loss range for a delivery                              | yes  |
+| `src/battle.ts`       | Key moments: helicopters, vehicles and areas over time | yes  |
+| `src/playback.ts`     | How time and entries advance                           | yes  |
+| `src/ac3d.ts`         | Reads the model format                                 | yes  |
+| `src/motions.ts`      | Moving-part data                                       | yes  |
+| `src/aircraft.ts`     | Builds and animates the model                          | no   |
+| `src/map.ts`          | Scene, cameras, layers, labels, close view             | no   |
+| `src/panel.ts`        | Side panel HTML; escapes all data text                 | yes  |
+| `src/main.ts`         | Loads data, wires controls, runs the clock             | no   |
 
 Logic lives in the pure modules. The few pieces of mutable state (playback
 position, camera mode, loaded aircraft) are in `main.ts` and `map.ts`.
@@ -42,7 +43,10 @@ position, camera mode, loaded aircraft) are in `main.ts` and `map.ts`.
 
 Two maps are built at start, each in its own element with its own WebGL context.
 `timeline.areaFor` chooses which an entry uses; the other is hidden. Flights,
-distribution and incidents exist only on Baidoa.
+distribution and incidents exist only on Baidoa; the battle only on Mogadishu.
+
+A battle entry plays in units of 100 per key moment; `battle.timeAt` maps those to
+the time of day, so quiet hours pass quickly.
 
 ## One frame
 

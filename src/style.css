@@ -114,7 +114,7 @@ a {
 details {
   margin-top: 1rem;
 }
-#close-up {
+.close-up {
   position: absolute;
   right: 0.75rem;
   bottom: 0.75rem;
@@ -125,7 +125,7 @@ details {
   border-radius: 6px;
   pointer-events: none;
 }
-#close-up span {
+.close-up span {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -152,7 +152,7 @@ dd {
   margin: 0 0 0.5rem;
 }
 @media (max-width: 800px) {
-  #close-up {
+  .close-up {
     right: 0.5rem;
     bottom: 12.5rem;
     width: 60%;
@@ -195,7 +195,8 @@ td {
   border-left: 3px solid #f2c36b;
 }
 #legend,
-#incident-legend {
+#incident-legend,
+#battle-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 0.7rem;
@@ -206,7 +207,10 @@ td {
   font-size: 0.8rem;
 }
 #legend[hidden],
-#incident-legend[hidden] {
+#incident-legend[hidden],
+#battle-legend[hidden],
+.mogadishu-only[hidden],
+#battle[hidden] {
   display: none;
 }
 .key {
@@ -276,4 +280,23 @@ h3 {
   margin-top: 1rem;
   padding-top: 0.5rem;
   border-top: 1px solid #463d30;
+}
+.key.area.troops {
+  border-top: 2px solid #35e0ff;
+}
+.key.area.residents {
+  border-top-color: #ffe14d;
+}
+.marker.craft {
+  z-index: 3;
+  border-color: #f2c36b;
+  color: #f2c36b;
+}
+#battle {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #463d30;
+}
+#moment ol {
+  font-size: 0.85rem;
 }

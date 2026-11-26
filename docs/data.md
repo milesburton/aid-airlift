@@ -76,10 +76,16 @@ Check that the Baidoa runway is still tagged with its 1992 source.
 The maps use a flat local projection (equirectangular), adequate for areas this
 small at this latitude.
 
+## Battle (`data/battle.json`)
+
+Key moments with citations, helicopter keyframes, vehicle legs and areas. Times
+are minutes from midnight at the start of 3 October 1993.
+
 ## Marked places (`data/places.json`)
 
 Each has an area, a rating, a basis shown in the app, citations, and optionally
-the date it appears (`from`) and the entries that centre on it (`events`).
+the date it appears (`from`), the entries that centre on it (`events`) and the
+helicopter whose crash must happen before it is labelled (`shownWith`).
 Mogadishu battle sites come from Wikipedia and OpenStreetMap, which agree closely
 and may share a source. The second crash site is **disputed**: those two put it
 about 600 m from the first, the Air Force history about a mile.

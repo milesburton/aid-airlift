@@ -133,5 +133,14 @@
     "url": "https://ourairports.com/data/",
     "access": "read",
     "kind": "dataset"
+  },
+  {
+    "id": "wikitl",
+    "title": "Timeline of the 1993 Battle of Mogadishu",
+    "publisher": "Wikipedia",
+    "date": "2026-11-26",
+    "url": "https://en.wikipedia.org/wiki/Timeline_of_the_1993_Battle_of_Mogadishu",
+    "access": "read",
+    "kind": "tertiary"
   }
 ]

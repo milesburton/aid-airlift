@@ -18,7 +18,7 @@ test("loads, flies the reconstructed aircraft and labels it", async ({ page }) =
   await page.getByLabel("Timeline").fill(entry("flights-cut"));
   await expect(page.getByText("1 a day, 9 t each. Rate: reported.")).toBeVisible();
   await expect(page.getByText("Flight 1 of 1: approach.")).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByText("Movement reconstructed.")).toBeVisible();
+  await expect(page.getByText("C-130, close view. Movement reconstructed.")).toBeVisible();
   await expect(page.getByText(/Local time 0[67]:\d\d \(reconstructed\)/)).toBeVisible();
 
   await page.getByLabel("Speed").selectOption("120");
@@ -49,6 +49,21 @@ test("loads, flies the reconstructed aircraft and labels it", async ({ page }) =
   await expect(page.getByText("This did not happen within the area shown.")).toBeHidden();
   await expect(page.getByLabel("Follow the aircraft")).toBeHidden();
   await expect(page.getByLabel("Airfield (present day)")).toBeVisible();
+
+  await expect(page.getByText("Key moment 1 of 10")).toBeVisible();
+  await expect(page.locator(".marker.craft", { hasText: "Super 61" })).toBeVisible();
+  const closeView = page.locator("#stage-mogadishu .close-up");
+  await expect(closeView).toBeVisible();
+  await expect(closeView).toContainText("Super 61, Black Hawk, close view");
+  expect((await closeView.boundingBox())?.height).toBeGreaterThan(150);
+  await expect(page.getByText(/3 October, 15:\d\d \(reconstructed\)/)).toBeVisible();
+  const crash = page.locator("#stage-mogadishu .marker", { hasText: "First crash" });
+  await expect(crash).toBeHidden();
+  await page.getByLabel("Speed").selectOption("120");
+  await expect(page.getByRole("heading", { name: "Super 61 is shot down" })).toBeVisible({
+    timeout: 60_000,
+  });
+  await expect(crash).toBeVisible();
 
   await page.getByLabel("Timeline").fill(entry("flights-cut"));
   await expect(page.getByRole("heading", { name: "Baidoa, Somalia" })).toBeVisible();

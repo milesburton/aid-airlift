@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { MapControls } from "three/addons/controls/MapControls.js";
-import type { Aircraft } from "./aircraft.ts";
+import { type Aircraft, HELICOPTER_DEPTH } from "./aircraft.ts";
+import type { BattleScene } from "./battle.ts";
 import { along, lengthOf, type Route, type Sites } from "./distribution.ts";
 import type { Pose } from "./flightpath.ts";
 import {
@@ -34,6 +35,7 @@ const RUNWAY_WIDTH = 40;
 /** View heights, in metres, when following the aircraft and in the close-up. */
 const FOLLOW_SPAN = 900;
 const CLOSE_SPAN = 33;
+const HELICOPTER_SPAN = 20;
 
 export const createMap = (
   host: HTMLElement,
@@ -280,10 +282,55 @@ export const createMap = (
     showTaken(incident.takenTrucks);
     showGunmen(incident.gunmen);
   };
-  // The only mutable view state: the loaded model, its pose and the camera mode.
+  const action = new THREE.Group();
+  scene.add(action);
+  action.visible = false;
+  const ringMaterials = new Map<string, THREE.LineBasicMaterial>();
+  const ringOf = (colour: number, dashed: boolean, outline: THREE.Vector3[]) => {
+    const key = `${colour} ${dashed}`;
+    const material =
+      ringMaterials.get(key) ??
+      (dashed
+        ? new THREE.LineDashedMaterial({
+            color: colour,
+            dashSize: 70,
+            gapSize: 45,
+            depthTest: false,
+          })
+        : new THREE.LineBasicMaterial({ color: colour, depthTest: false }));
+    ringMaterials.set(key, material);
+    const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(outline), material);
+    line.frustumCulled = false;
+    // Needed for dashes.
+    line.computeLineDistances();
+    action.add(line);
+    return line;
+  };
+  const AREA_STYLE: Readonly<Record<string, readonly [number, boolean]>> = {
+    armed: [0xff3b30, true],
+    troops: [0x35e0ff, false],
+    residents: [0xffe14d, true],
+  };
+  const rings: THREE.LineLoop[] = [];
+  const vehicles = new THREE.Points(
+    new THREE.BufferGeometry(),
+    new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 6 * window.devicePixelRatio,
+      sizeAttenuation: false,
+      depthTest: false,
+      transparent: true,
+    }),
+  );
+  vehicles.frustumCulled = false;
+  action.add(vehicles);
+  const helicopters = new Map<string, { model: THREE.Object3D; label: HTMLElement }>();
+  const battleView = { observer: true, scene: undefined as BattleScene | undefined };
+  // The only mutable view state: the loaded model and the camera mode.
   let aircraft: Aircraft | undefined;
-  let pose: Pose | undefined;
   let follow: number | undefined;
+  /** What the close view looks at, and how much it shows. */
+  let subject: Readonly<{ object: THREE.Object3D; span: number }> | undefined;
 
   const pins = markers.map((marker) => {
     const element = document.createElement("div");
@@ -321,32 +368,40 @@ export const createMap = (
     renderer.setScissorTest(false);
     renderer.render(scene, camera);
     const frame = host.querySelector<HTMLElement>(".close-up");
-    if (frame) frame.hidden = !(pose && aircraft);
-    if (pose && aircraft && frame) {
-      // A second, close view of the aircraft inside the frame.
+    if (frame) frame.hidden = !subject;
+    if (subject && frame) {
+      // A second, close view of one aircraft inside the frame.
       const outer = host.getBoundingClientRect();
       const inner = frame.getBoundingClientRect();
       const aspect = inner.width / inner.height;
+      const { span, object } = subject;
       Object.assign(close, {
-        left: (-CLOSE_SPAN * aspect) / 2,
-        right: (CLOSE_SPAN * aspect) / 2,
-        top: CLOSE_SPAN / 2,
-        bottom: -CLOSE_SPAN / 2,
+        left: (-span * aspect) / 2,
+        right: (span * aspect) / 2,
+        top: span / 2,
+        bottom: -span / 2,
       });
       close.updateProjectionMatrix();
-      const target = aircraft.model.position;
-      close.position.copy(camera.position).sub(controls.target).setLength(1000).add(target);
-      close.lookAt(target);
+      close.position
+        .copy(camera.position)
+        .sub(controls.target)
+        .setLength(1000)
+        .add(object.position);
+      close.lookAt(object.position);
       const x = inner.left - outer.left;
       const y = outer.bottom - inner.bottom;
       renderer.setViewport(x, y, inner.width, inner.height);
       renderer.setScissor(x, y, inner.width, inner.height);
       renderer.setScissorTest(true);
       // Map symbols would swamp a view this close.
-      const symbols = distribution.visible;
+      const symbols = [distribution.visible, action.children.map((c) => c.visible)] as const;
       distribution.visible = false;
+      for (const mark of [...rings, vehicles]) mark.visible = false;
       renderer.render(scene, close);
-      distribution.visible = symbols;
+      distribution.visible = symbols[0];
+      action.children.forEach((c, i) => {
+        c.visible = symbols[1][i] ?? true;
+      });
     }
     const covered = host.querySelector(".close-up:not([hidden])")?.getBoundingClientRect();
     pins.forEach(({ element, position }) => {
@@ -366,6 +421,11 @@ export const createMap = (
     });
     const origin = new THREE.Vector3().project(camera);
     const north = new THREE.Vector3(0, 0, -1000).project(camera);
+    for (const { model, label } of helicopters.values()) {
+      const p = model.position.clone().project(camera);
+      label.style.left = `${((p.x + 1) / 2) * width}px`;
+      label.style.top = `${((1 - p.y) / 2) * height}px`;
+    }
     onView(
       (camera.right - camera.left) / camera.zoom / width,
       Math.atan2((north.x - origin.x) * width, (north.y - origin.y) * height),
@@ -415,9 +475,9 @@ export const createMap = (
     },
     /** Places the aircraft, or hides it. `spin` is the propeller angle. */
     fly(next: Pose | undefined, spin: number) {
-      pose = next;
       if (aircraft) {
         aircraft.model.visible = next !== undefined;
+        subject = next ? { object: aircraft.model, span: CLOSE_SPAN } : undefined;
         if (next) {
           const ground =
             (heightAt(grid, box, next.x, next.z) - base + SURFACE_LIFT) * world.scale.y;
@@ -445,6 +505,81 @@ export const createMap = (
         camera.updateProjectionMatrix();
         draw();
       }
+    },
+    /** Adds a helicopter, hidden until a battle scene places it. */
+    addHelicopter(id: string, name: string, model: THREE.Object3D) {
+      const label = document.createElement("div");
+      label.className = "marker craft";
+      label.textContent = name;
+      label.hidden = true;
+      host.querySelector(".labels")?.append(label);
+      model.visible = false;
+      model.rotation.order = "YZX";
+      action.add(model);
+      helicopters.set(id, { model, label });
+    },
+    /** Places everything in a battle scene, or clears it. */
+    battle(next: BattleScene | undefined) {
+      battleView.scene = next;
+      action.visible = battleView.observer && next !== undefined;
+      subject = undefined;
+      for (const [id, { model, label }] of helicopters) {
+        const state = action.visible ? next?.helicopters.find((h) => h.id === id) : undefined;
+        model.visible = state !== undefined;
+        // A downed helicopter's position already has its own label.
+        label.hidden = !state || state.downed;
+        if (!state) continue;
+        const ground = (heightAt(grid, box, state.x, state.z) - base) * world.scale.y;
+        const depth = state.downed ? HELICOPTER_DEPTH / 2 : HELICOPTER_DEPTH;
+        model.position.set(state.x, ground + state.agl + depth, state.z);
+        // Downed airframes lie tilted; the nose points along negative x.
+        model.rotation.set(state.downed ? 0.35 : 0, Math.PI - state.heading, 0);
+        if (next?.moment.focus === id) subject = { object: model, span: HELICOPTER_SPAN };
+      }
+      // A handful of rings, so they are simply remade each time.
+      for (const old of rings.splice(0)) {
+        action.remove(old);
+        old.geometry.dispose();
+      }
+      for (const area of next?.areas ?? []) {
+        const [colour, dashed] = AREA_STYLE[area.kind] ?? [0xffffff, false];
+        const outline = Array.from({ length: 96 }, (_, k) => {
+          const angle = (k / 96) * 2 * Math.PI;
+          return lifted(
+            {
+              x: area.centre.x + area.radius * Math.cos(angle),
+              z: area.centre.z + area.radius * Math.sin(angle),
+            },
+            6,
+          );
+        });
+        rings.push(ringOf(colour, dashed, outline));
+      }
+      vehicles.geometry.dispose();
+      vehicles.geometry = new THREE.BufferGeometry().setFromPoints(
+        (next?.vehicles ?? []).map((p) => lifted(p, 5)),
+      );
+    },
+    showBattle(visible: boolean) {
+      battleView.observer = visible;
+      this.battle(battleView.scene);
+      draw();
+    },
+    /** Turns the rotors of helicopters still flying, then draws. */
+    render() {
+      draw();
+    },
+    /** Centres on a point at a view height in metres. */
+    lookAt(point: Readonly<{ x: number; z: number }>, span: number) {
+      const offset = camera.position.clone().sub(controls.target);
+      controls.target.copy(lifted(point, 0));
+      camera.position.copy(controls.target).add(offset);
+      // On a narrow screen, pull back so the same width of ground still fits.
+      const aspect = host.clientWidth / Math.max(host.clientHeight, 1);
+      camera.zoom = ((camera.top - camera.bottom) / span) * Math.min(aspect, 1);
+      camera.updateProjectionMatrix();
+      controls.update();
+      draw();
     },
     addSites(placed: Sites) {
       sites = placed;

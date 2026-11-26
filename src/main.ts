@@ -1,17 +1,34 @@
+import battleData from "../data/battle.json";
 import events from "../data/events.json";
 import figures from "../data/figures.json";
 import gaps from "../data/gaps.json";
 import places from "../data/places.json";
 import reconstruction from "../data/reconstruction.json";
 import sources from "../data/sources.json";
-import { loadAircraft } from "./aircraft.ts";
+import { loadAircraft, loadHelicopter } from "./aircraft.ts";
+import {
+  type Battle,
+  battleAt,
+  formatBattleTime,
+  MOMENT_UNITS,
+  momentsOf,
+  placeKnown,
+} from "./battle.ts";
 import { foodAt, type Trip, tripsFor } from "./distribution.ts";
 import { duration, type Ground, poseAt, visitLegs } from "./flightpath.ts";
 import { type BoundingBox, runwayEnds, toLocal, type Way } from "./geo.ts";
 import { type Incident, sceneAt, secondsOf } from "./incidents.ts";
 import { reaching } from "./losses.ts";
 import { createMap } from "./map.ts";
-import { basisHtml, eventHtml, figuresHtml, foodHtml, incidentHtml, placesHtml } from "./panel.ts";
+import {
+  basisHtml,
+  eventHtml,
+  figuresHtml,
+  foodHtml,
+  incidentHtml,
+  momentHtml,
+  placesHtml,
+} from "./panel.ts";
 import {
   activeVisit,
   advance,
@@ -21,7 +38,7 @@ import {
   type Playback,
 } from "./playback.ts";
 import { planFor } from "./schedule.ts";
-import { placeSites, roadFromSouthEast } from "./sites.ts";
+import { placeSites, roadFromSouthEast, roadRoutes } from "./sites.ts";
 import { type AreaId, areaFor, chronological, formatDate, sceneFor } from "./timeline.ts";
 
 /** Propeller turn per frame, in radians. */
@@ -34,6 +51,9 @@ const LABEL_SIDES: Readonly<Record<string, "below" | "right">> = {
   "crash-2": "below",
 };
 const AREA_NAMES = { baidoa: "Baidoa, Somalia", mogadishu: "Mogadishu, Somalia" } as const;
+const battle = battleData as unknown as Battle;
+/** Rotor turn per frame, in radians. */
+const ROTOR_STEP = 0.55;
 
 const element = <T extends HTMLElement = HTMLElement>(id: string): T => {
   const found = document.getElementById(id);
@@ -159,11 +179,38 @@ const start = async () => {
         ),
       ),
     );
-  const [baidoaImages, mogadishuImages, aircraft] = await Promise.all([
+  const [baidoaImages, mogadishuImages, aircraft, helicopter] = await Promise.all([
     imagery("baidoa", baidoa),
     imagery("mogadishu", mogadishu),
     loadAircraft(asset("models/c130/")),
+    loadHelicopter(asset("models/uh60/")),
   ]);
+  const inMogadishu = ({ lon, lat }: { lon: number; lat: number }): Ground =>
+    toLocal(mogadishu.box, lon, lat);
+  const marked: Record<string, Ground> = Object.fromEntries(
+    places.filter((p) => p.area === "mogadishu").map((p) => [p.id, inMogadishu(p)]),
+  );
+  const waypoints = Object.entries(battle.waypoints).map(([name, ends]) => {
+    const points = ends.flatMap((end) => marked[end] ?? []);
+    const mean = (pick: (p: Ground) => number) =>
+      points.reduce((total, p) => total + pick(p) / points.length, 0);
+    return [name, { x: mean((p) => p.x), z: mean((p) => p.z) }] as const;
+  });
+  const battlePlaces = { ...marked, ...Object.fromEntries(waypoints) };
+  const battleSetting = {
+    places: battlePlaces,
+    route: roadRoutes(
+      mogadishu.ways
+        .filter((w) => w.kind === "road")
+        .map((w) => w.points.map(([lon, lat]) => toLocal(mogadishu.box, lon, lat))),
+      battlePlaces,
+    ),
+  };
+  const craft = battle.helicopters.map((h) => {
+    const copy = helicopter();
+    maps.mogadishu.addHelicopter(h.id, h.name, copy.model);
+    return { id: h.id, ...copy };
+  });
   const views = {
     baidoa: { scenes: baidoa.scenes, images: baidoaImages },
     mogadishu: { scenes: mogadishu.scenes, images: mogadishuImages },
@@ -192,6 +239,11 @@ const start = async () => {
     assumed: string;
   })[];
   const incidentOf = (entry: number) => incidents.find((i) => i.event === ordered[entry]?.id);
+  /** The event id of an entry that shows the battle. */
+  const battleOf = (entry: number) => {
+    const id = ordered[entry]?.id;
+    return id !== undefined && id in battle.ends ? id : undefined;
+  };
   const planOf = (entry: number) => {
     const plan = plans[entry];
     if (!plan) throw new Error(`No timeline entry ${entry}`);
@@ -201,10 +253,16 @@ const start = async () => {
   const playOf = (entry: number) => {
     const incident = incidentOf(entry);
     const plan = planOf(entry);
+    if (battleOf(entry)) return { ...plan, starts: [0] };
     return incident ? { ...plan, starts: [incident.startSeconds] } : plan;
   };
   const visitOf = (entry: number) => {
     const incident = incidentOf(entry);
+    const fighting = battleOf(entry);
+    if (fighting) {
+      const settled = momentsOf(battle, fighting).length * MOMENT_UNITS;
+      return { seconds: 0, unloading: [0, 0] as const, settled, boost: 1 };
+    }
     return incident
       ? { seconds: 0, unloading: [0, 0] as const, settled: secondsOf(incident, setting) }
       : { ...flight, settled: runs[entry]?.settled ?? 0 };
@@ -249,6 +307,12 @@ const start = async () => {
     shown.highlight(inBaidoa ? event.place : (site?.id ?? ""));
     if (!inBaidoa) shown.focus(site?.id, SITE_SPAN);
     element("places-list").innerHTML = inBaidoa ? "" : placesHtml(dated, sources);
+    for (const only of document.querySelectorAll<HTMLElement>(".mogadishu-only")) {
+      only.hidden = inBaidoa;
+    }
+    element("battle").hidden = !battleOf(entry);
+    // The next frame frames the first moment afresh.
+    shownMoment = "";
     element("event").innerHTML = eventHtml(
       event,
       sources,
@@ -270,6 +334,45 @@ const start = async () => {
   let shownFood = "";
 
   let shownIncident = "";
+  let shownMoment = "";
+
+  /** Draws the battle for entries that have it, or clears it. */
+  const fight = (state: Playback, spin: number) => {
+    const event = battleOf(state.entry);
+    if (!event) {
+      maps.mogadishu.battle(undefined);
+      return;
+    }
+    const now = battleAt(battle, event, state.clock, battleSetting);
+    for (const h of craft) {
+      const flying = now.helicopters.some((x) => x.id === h.id && !x.downed);
+      if (flying) h.spin(spin * ROTOR_STEP);
+    }
+    maps.mogadishu.battle(now);
+    element("clock").textContent = `${formatBattleTime(now.time)} (reconstructed)`;
+    const focus = now.helicopters.find((h) => h.id === now.moment.focus);
+    element("close-name").textContent = focus
+      ? `${focus.name}, Black Hawk, close view. Movement reconstructed.`
+      : "";
+    if (shownMoment !== now.moment.id) {
+      shownMoment = now.moment.id;
+      const date = ordered[state.entry]?.date ?? "";
+      maps.mogadishu.show(
+        places
+          .filter((x) => x.area === "mogadishu" && (x.from ?? "") <= date)
+          .filter((x) => placeKnown(battle, x.shownWith, now.time))
+          .map((x) => x.id),
+      );
+      const titles = momentsOf(battle, event).map((m) => m.title);
+      element("moment").innerHTML = momentHtml(now, titles, sources);
+      const points = now.moment.view.at.flatMap((name) => battlePlaces[name] ?? []);
+      const centre = (pick: (p: Ground) => number) =>
+        points.reduce((total, p) => total + pick(p) / points.length, 0);
+      maps.mogadishu.lookAt({ x: centre((p) => p.x), z: centre((p) => p.z) }, now.moment.view.span);
+    } else {
+      maps.mogadishu.render();
+    }
+  };
 
   const write = (id: string, html: string, shown: string) => {
     // Rewritten only on change, so screen readers and selections are left alone.
@@ -293,6 +396,9 @@ const start = async () => {
     map.fly(pose, spin);
     element("clock").textContent =
       plan.starts.length > 0 ? `Local time ${formatClock(state.clock)} (reconstructed)` : "";
+
+    fight(state, spin);
+    if (battleOf(state.entry)) return;
 
     const delivered = deliveredBy(plan, state.clock, unloadEnd);
     const now = pose
@@ -371,6 +477,10 @@ const start = async () => {
   toggle("distribution", (on) => {
     map.showDistribution(on);
     element("legend").hidden = !on;
+  });
+  toggle("battle-layer", (on) => {
+    maps.mogadishu.showBattle(on);
+    element("battle-legend").hidden = !on;
   });
   toggle("incidents", (on) => {
     map.showIncidents(on);

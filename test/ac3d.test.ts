@@ -96,3 +96,20 @@ describe("the C-130 model", () => {
     );
   });
 });
+
+describe("the Black Hawk model", () => {
+  const read = (name: string) => parseAc3d(readFileSync(`public/models/uh60/${name}.ac`, "latin1"));
+
+  it("reads every file, with a detailed airframe about 15 m long", () => {
+    for (const name of ["mainrotor", "mainblade", "tailrotor", "tailblade"]) read(name);
+    const parts = read("uh60").root.children;
+    const count = parts.reduce(
+      (n, o) => n + o.surfaces.reduce((m, s) => m + Math.max(s.corners.length - 2, 0), 0),
+      0,
+    );
+    expect(count).toBeGreaterThan(30_000);
+    const fuselage = parts.find((p) => p.name === "fuselage");
+    const along = fuselage?.vertices.map((v) => v[0]) ?? [];
+    expect(Math.max(...along) - Math.min(...along)).toBeCloseTo(15.3, 0);
+  });
+});

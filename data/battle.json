@@ -1,0 +1,615 @@
+{
+  "note": "Key moments only. Times are as reported; paths, heights, areas and numbers drawn are reconstructed.",
+  "ends": {
+    "battle-mogadishu": 1066,
+    "battle-relief": 1840
+  },
+  "moments": [
+    {
+      "id": "launch",
+      "event": "battle-mogadishu",
+      "time": 932,
+      "focus": "super-61",
+      "view": {
+        "at": ["airport", "target"],
+        "span": 6500
+      },
+      "title": "The force leaves the airport",
+      "reported": "19 aircraft, 12 vehicles and 160 men set out. The Air Force history gives 11 or 12 vehicles.",
+      "assumed": "Which helicopters are shown, their height and straight paths, and the road the vehicles take.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "15:32"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 25"
+        }
+      ]
+    },
+    {
+      "id": "assault",
+      "event": "battle-mogadishu",
+      "time": 942,
+      "focus": "super-61",
+      "view": {
+        "at": ["target"],
+        "span": 1500
+      },
+      "title": "The raid reaches the target",
+      "reported": "Troops rope down from helicopters around a house near the Olympic Hotel.",
+      "assumed": "Only Super 61 is shown over the target. Other assault helicopters, including the small Little Birds, are not shown.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "15:42"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 25"
+        }
+      ]
+    },
+    {
+      "id": "crowds",
+      "event": "battle-mogadishu",
+      "time": 947,
+      "focus": "super-61",
+      "view": {
+        "at": ["target"],
+        "span": 1800
+      },
+      "title": "Crowds and armed Somalis converge",
+      "reported": "Large crowds converge from 15:47, and armed groups from across the city around 16:00.",
+      "assumed": "The areas and how fast they grow. The ground convoy's time of arrival.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "15:47, 16:00"
+        }
+      ]
+    },
+    {
+      "id": "captured",
+      "event": "battle-mogadishu",
+      "time": 962,
+      "focus": "super-61",
+      "view": {
+        "at": ["target"],
+        "span": 1500
+      },
+      "title": "The wanted men are captured",
+      "reported": "About two dozen of Aideed's associates are in custody. The convoy is delayed before moving off.",
+      "assumed": "Positions around the target.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "16:02, 16:15"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 25"
+        }
+      ]
+    },
+    {
+      "id": "super-61-down",
+      "event": "battle-mogadishu",
+      "time": 980,
+      "focus": "super-61",
+      "view": {
+        "at": ["target", "crash-1"],
+        "span": 1500
+      },
+      "title": "Super 61 is shot down",
+      "reported": "A rocket-propelled grenade brings down the Black Hawk a few blocks from the target. Both pilots are killed.",
+      "assumed": "Its flight path before the crash.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "16:20"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 26"
+        }
+      ]
+    },
+    {
+      "id": "rescue",
+      "event": "battle-mogadishu",
+      "time": 988,
+      "focus": "super-68",
+      "view": {
+        "at": ["target", "crash-1"],
+        "span": 1500
+      },
+      "title": "A rescue team ropes in",
+      "reported": "A search and rescue team drops to the first wreck from Super 68, which is hit and limps back to the airport. Super 64 takes over circling.",
+      "assumed": "Exact times of the hit and departure, and all flight paths.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "16:26, 16:28"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 26"
+        }
+      ]
+    },
+    {
+      "id": "super-64-down",
+      "event": "battle-mogadishu",
+      "time": 1000,
+      "focus": "super-64",
+      "view": {
+        "at": ["crash-1", "crash-2"],
+        "span": 2000
+      },
+      "title": "Super 64 is shot down",
+      "reported": "A second Black Hawk is hit and crashes, reported about a mile from the first. Hostile crowds move towards it.",
+      "assumed": "The path and the crash position, which is disputed.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "16:40"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 27"
+        }
+      ]
+    },
+    {
+      "id": "snipers",
+      "event": "battle-mogadishu",
+      "time": 1002,
+      "focus": "super-62",
+      "view": {
+        "at": ["crash-2"],
+        "span": 1500
+      },
+      "title": "Two soldiers are set down to defend the crew",
+      "reported": "Gary Gordon and Randall Shughart are put down near the second wreck by helicopter.",
+      "assumed": "The helicopter's callsign and path, and the landing spot.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "16:42"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 34"
+        }
+      ]
+    },
+    {
+      "id": "convoy-back",
+      "event": "battle-mogadishu",
+      "time": 1014,
+      "focus": null,
+      "view": {
+        "at": ["airport", "crash-1"],
+        "span": 6000
+      },
+      "title": "The ground convoy turns back",
+      "reported": "Lost in narrow streets, with more than half its force dead or wounded, the convoy gives up reaching the wreck and fights back to the airport.",
+      "assumed": "Its route. The wrong turns are not recorded in a form that can be mapped.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "16:35, 16:54"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 27"
+        }
+      ]
+    },
+    {
+      "id": "overrun",
+      "event": "battle-mogadishu",
+      "time": 1060,
+      "focus": null,
+      "view": {
+        "at": ["crash-2"],
+        "span": 1500
+      },
+      "title": "The second site is overrun",
+      "reported": "The defenders and crew are killed except the pilot, Michael Durant, who is taken prisoner. Around the first wreck 99 men remain surrounded.",
+      "assumed": "The shape and size of every area.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "17:40, 17:45"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 34"
+        }
+      ]
+    },
+    {
+      "id": "relief-out",
+      "event": "battle-relief",
+      "time": 1403,
+      "focus": null,
+      "view": {
+        "at": ["airport", "crash-1"],
+        "span": 6500
+      },
+      "title": "A relief column sets out",
+      "reported": "US troops with Pakistani tanks and Malaysian armoured vehicles leave to reach the trapped force. The history gives several score of vehicles.",
+      "assumed": "The number of vehicles drawn and the route.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "21:00, 23:23"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 33"
+        }
+      ]
+    },
+    {
+      "id": "relief-arrives",
+      "event": "battle-relief",
+      "time": 1555,
+      "focus": null,
+      "view": {
+        "at": ["crash-1", "crash-2"],
+        "span": 2000
+      },
+      "title": "The column reaches the first wreck",
+      "reported": "The column reaches the surrounded troops. Part of it reaches the second wreck and finds nobody.",
+      "assumed": "The approach route.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "01:55"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 33"
+        }
+      ]
+    },
+    {
+      "id": "withdraw",
+      "event": "battle-relief",
+      "time": 1770,
+      "focus": null,
+      "view": {
+        "at": ["crash-1", "stadium"],
+        "span": 4000
+      },
+      "title": "The force pulls out",
+      "reported": "Vehicles leave the city; some soldiers have to run alongside or behind.",
+      "assumed": "The route to the stadium.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "05:30"
+        }
+      ]
+    },
+    {
+      "id": "safe",
+      "event": "battle-relief",
+      "time": 1830,
+      "focus": null,
+      "view": {
+        "at": ["stadium"],
+        "span": 2500
+      },
+      "title": "The force reaches the stadium",
+      "reported": "Survivors reach a stadium held by Pakistani troops. Eighteen US and one Malaysian soldier are dead or dying. Somali deaths are far more numerous and were never agreed.",
+      "assumed": "Where within the stadium they gathered.",
+      "citations": [
+        {
+          "source": "wikitl",
+          "locator": "06:30"
+        },
+        {
+          "source": "haulman",
+          "locator": "Part 2, note 33"
+        },
+        {
+          "source": "hrw94",
+          "locator": ""
+        }
+      ]
+    }
+  ],
+  "helicopters": [
+    {
+      "id": "super-61",
+      "name": "Super 61",
+      "downAt": 980,
+      "keys": [
+        {
+          "time": 932,
+          "at": "airport",
+          "agl": 5,
+          "orbit": 0
+        },
+        {
+          "time": 935,
+          "at": "airport",
+          "agl": 90,
+          "orbit": 0
+        },
+        {
+          "time": 942,
+          "at": "target",
+          "agl": 50,
+          "orbit": 180
+        },
+        {
+          "time": 976,
+          "at": "target",
+          "agl": 60,
+          "orbit": 220
+        },
+        {
+          "time": 980,
+          "at": "crash-1",
+          "agl": 0,
+          "orbit": 0
+        }
+      ]
+    },
+    {
+      "id": "super-64",
+      "name": "Super 64",
+      "downAt": 1000,
+      "keys": [
+        {
+          "time": 982,
+          "at": "airport",
+          "agl": 10,
+          "orbit": 0
+        },
+        {
+          "time": 988,
+          "at": "target",
+          "agl": 80,
+          "orbit": 260
+        },
+        {
+          "time": 997,
+          "at": "crash-1",
+          "agl": 80,
+          "orbit": 180
+        },
+        {
+          "time": 1000,
+          "at": "crash-2",
+          "agl": 0,
+          "orbit": 0
+        }
+      ]
+    },
+    {
+      "id": "super-68",
+      "name": "Super 68",
+      "downAt": null,
+      "keys": [
+        {
+          "time": 982,
+          "at": "airport",
+          "agl": 10,
+          "orbit": 0
+        },
+        {
+          "time": 987,
+          "at": "crash-1",
+          "agl": 60,
+          "orbit": 0
+        },
+        {
+          "time": 988,
+          "at": "crash-1",
+          "agl": 18,
+          "orbit": 0
+        },
+        {
+          "time": 991,
+          "at": "crash-1",
+          "agl": 18,
+          "orbit": 0
+        },
+        {
+          "time": 999,
+          "at": "airport",
+          "agl": 5,
+          "orbit": 0
+        }
+      ]
+    },
+    {
+      "id": "super-62",
+      "name": "Super 62",
+      "downAt": null,
+      "keys": [
+        {
+          "time": 1001,
+          "at": "target",
+          "agl": 70,
+          "orbit": 0
+        },
+        {
+          "time": 1002,
+          "at": "crash-2",
+          "agl": 12,
+          "orbit": 0
+        },
+        {
+          "time": 1006,
+          "at": "crash-2",
+          "agl": 60,
+          "orbit": 200
+        },
+        {
+          "time": 1012,
+          "at": "crash-2",
+          "agl": 60,
+          "orbit": 200
+        },
+        {
+          "time": 1040,
+          "at": "airport",
+          "agl": 5,
+          "orbit": 0
+        }
+      ]
+    }
+  ],
+  "convoys": [
+    {
+      "id": "raid-convoy",
+      "name": "Ground convoy",
+      "vehicles": 12,
+      "spacingMetres": 40,
+      "legs": [
+        {
+          "depart": 932,
+          "arrive": 958,
+          "route": ["airport", "target"]
+        },
+        {
+          "depart": 986,
+          "arrive": 1010,
+          "route": ["target", "turn"]
+        },
+        {
+          "depart": 1014,
+          "arrive": 1065,
+          "route": ["turn", "airport"]
+        }
+      ]
+    },
+    {
+      "id": "relief-column",
+      "name": "Relief column",
+      "vehicles": 40,
+      "spacingMetres": 35,
+      "legs": [
+        {
+          "depart": 1403,
+          "arrive": 1555,
+          "route": ["airport", "crash-1"]
+        },
+        {
+          "depart": 1770,
+          "arrive": 1830,
+          "route": ["crash-1", "stadium"]
+        }
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "kind": "residents",
+      "at": ["target", "crash-1", "crash-2"],
+      "points": [
+        {
+          "time": 932,
+          "radius": 900
+        },
+        {
+          "time": 1840,
+          "radius": 900
+        }
+      ]
+    },
+    {
+      "kind": "troops",
+      "at": ["target"],
+      "points": [
+        {
+          "time": 942,
+          "radius": 120
+        },
+        {
+          "time": 986,
+          "radius": 120
+        }
+      ]
+    },
+    {
+      "kind": "troops",
+      "at": ["crash-1"],
+      "points": [
+        {
+          "time": 988,
+          "radius": 130
+        },
+        {
+          "time": 1770,
+          "radius": 130
+        }
+      ]
+    },
+    {
+      "kind": "armed",
+      "at": ["target"],
+      "points": [
+        {
+          "time": 947,
+          "radius": 180
+        },
+        {
+          "time": 980,
+          "radius": 380
+        },
+        {
+          "time": 1000,
+          "radius": 250
+        }
+      ]
+    },
+    {
+      "kind": "armed",
+      "at": ["crash-1"],
+      "points": [
+        {
+          "time": 982,
+          "radius": 200
+        },
+        {
+          "time": 1060,
+          "radius": 450
+        },
+        {
+          "time": 1555,
+          "radius": 450
+        }
+      ]
+    },
+    {
+      "kind": "armed",
+      "at": ["crash-2"],
+      "points": [
+        {
+          "time": 1000,
+          "radius": 420
+        },
+        {
+          "time": 1060,
+          "radius": 150
+        },
+        {
+          "time": 1066,
+          "radius": 150
+        }
+      ]
+    }
+  ],
+  "waypoints": {
+    "turn": ["crash-1", "crash-2"]
+  }
+}

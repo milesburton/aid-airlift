@@ -1,6 +1,8 @@
-# Aircraft model
+# Aircraft models
 
-## Origin
+## C-130
+
+### Origin
 
 |            |                                                                       |
 | ---------- | --------------------------------------------------------------------- |
@@ -9,7 +11,7 @@
 | Licence    | GNU GPL version 2 (`public/models/c130/COPYING`)                      |
 | Fetched by | `npm run model` ([scripts/fetch-model.ts](../scripts/fetch-model.ts)) |
 
-## Detail
+### Detail
 
 - Airframe: 34,210 triangles in 54 named parts.
 - Four propellers: about 10,700 triangles drawn (hubs and spinning discs).
@@ -20,7 +22,7 @@ It was the most detailed openly licensed C-130 found that could be downloaded
 without an account. Higher-polygon models are listed on Sketchfab, including a
 scan-based one, but need a sign-in and their licences were not checked at source.
 
-## Changes made
+### Changes made
 
 | Change                                               | Reason                                                                                                                                  |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -32,13 +34,13 @@ scan-based one, but need a sign-in and their licences were not checked at source
 The variant, paint and markings shown are **not** a record of any aircraft that
 flew to Baidoa.
 
-## Loading
+### Loading
 
 The AC3D files are read in the browser by [src/ac3d.ts](../src/ac3d.ts) and built
 into meshes by [src/aircraft.ts](../src/aircraft.ts). Axes: x towards the tail,
 y up, z to the left.
 
-## Moving parts
+### Moving parts
 
 [src/motions.ts](../src/motions.ts) holds hinge positions and angles converted
 from the model's `c130.xml`, whose axes are x aft, y right, z up: a point
@@ -51,3 +53,26 @@ from the model's `c130.xml`, whose axes are x aft, y right, z up: a point
 | Always                          | Propellers spin; their speed on screen is not realistic |
 
 Control surfaces, flaps, side doors and wheel rotation are not animated.
+
+## Black Hawk
+
+|         |                                                                                 |
+| ------- | ------------------------------------------------------------------------------- |
+| Model   | Sikorsky UH-60, by Emmanuel Baranger and Detlef Faber (credit on the texture)   |
+| Library | FlightGear FGAddon, `trunk/Aircraft/UH-60`, revision 21802                      |
+| Licence | GNU GPL version 2 (`public/models/uh60/COPYING`)                                |
+| Detail  | About 32,000 airframe triangles, plus main and tail rotors; about 15 m fuselage |
+
+Used as supplied: the default olive paint has no national markings. It is a
+generic UH-60, **not** the MH-60 special operations variant flown in 1993, and
+its colour and rotor tips are not a record of those aircraft.
+
+Hidden: alternative glazing, rescue hoist, nose radar, refuelling probe, stub
+wings and the rotor blur discs. Doors are closed and the interior is not loaded.
+Only the rotors move; their speed on screen is not realistic. A downed aircraft
+is shown intact and tilted, which is not what the wrecks looked like.
+
+Rotor hubs are mounted at the positions in the model's own files: main rotor
+tilted 3°, tail rotor 69° from horizontal.
+
+No openly licensed model of the AH-6 or MH-6 Little Bird was found.

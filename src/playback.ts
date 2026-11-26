@@ -45,6 +45,8 @@ export type Visit = Readonly<{
   unloading: readonly [number, number];
   /** When the last of its cargo has been delivered. */
   settled: number;
+  /** A fixed rate multiplier, in place of the unloading and road ones. */
+  boost?: number;
 }>;
 
 /**
@@ -64,7 +66,7 @@ export const advance = (
   const into = state.clock - (plan.starts[index] ?? 0);
   const unloading = index >= 0 && into >= visit.unloading[0] && into < visit.unloading[1];
   const trucksOnly = index < 0 && activeVisit(plan, state.clock, visit.settled) >= 0;
-  const boost = unloading ? UNLOADING_BOOST : trucksOnly ? TRUCK_BOOST : 1;
+  const boost = visit.boost ?? (unloading ? UNLOADING_BOOST : trucksOnly ? TRUCK_BOOST : 1);
   const clock = state.clock + realSeconds * settings.speed * boost;
   const watched = state.watched + realSeconds;
 
