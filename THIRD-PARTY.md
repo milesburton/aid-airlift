@@ -23,11 +23,16 @@ The project's own code and documentation are `GPL-2.0-or-later`
 - Elevation, imagery and map data are separate data under their own terms; the
   GPL does not relicense them.
 
-## Before publishing
+## Published copy
 
-- Terms above are a summary, not legal advice. Check the Copernicus notice
-  against the current licence text.
-- Ship each model's `COPYING`, the original C-130 texture and the script that
-  modifies it. The layered texture source is in the upstream revision
-  (`Models/texture.xcf.gz`).
-- Anyone given the built application must be able to get its source.
+The site at <https://milesburton.com/aid-airlift/> is built from <https://github.com/milesburton/aid-airlift>.
+
+- The Copernicus licence also asks for this statement: the organisations in
+  charge of the Copernicus programme by law or by delegation do not incur any
+  liability for any use of the Copernicus WorldDEM-30. The terms above are a
+  summary, not legal advice.
+- Each model's `COPYING`, the original C-130 texture and the script that modifies
+  it ship with the project. The layered texture source is in the upstream
+  revision (`Models/texture.xcf.gz`).
+- The Three.js notice ships as `public/licences/three.txt`.
+- The page links to the source, so anyone given the built application can get it.

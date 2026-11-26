@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1, 26 November 2026
+
+- Published: source at <https://github.com/milesburton/aid-airlift>, live at <https://milesburton.com/aid-airlift/>.
+- Source link and the Copernicus liability statement on the page.
+
 ## 0.6.0 (unreleased), 26 November 2026
 
 - Key moments of 3 and 4 October 1993: Black Hawk model, vehicle columns, areas,

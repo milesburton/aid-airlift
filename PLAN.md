@@ -51,8 +51,9 @@ Chapters 1 and 2 are Part 1; 3 to 5 are Part 2.
 - Step 2, looting and armed groups in Baidoa: done.
 - Step 3, the Mogadishu map: done (places only). Chapters are shown as two parts.
 - Step 4, 3 and 4 October 1993: done as key moments.
+- Published to GitHub and GitHub Pages on 26 November 2026.
 - Next: not yet decided. Candidates: teacher review, a real graphics card check,
-  reading the unread official histories, publishing.
+  reading the unread official histories.
 
 ## Changes from the first draft
 

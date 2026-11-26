@@ -31,14 +31,14 @@ TypeScript in strict mode, functional style, Biome, Conventional Commits
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs the checks, the browser test and a secret scan.
-It has never run, because there is no GitHub remote.
+`.github/workflows/ci.yml` runs the checks, the browser test and a secret scan
+on every push to `main` and every pull request.
 
 ## Deployment
 
-The build is static and uses relative paths, so `dist/` can be served from any
-web server or GitHub Pages. Deployment is not set up. Read
-[THIRD-PARTY.md](../THIRD-PARTY.md) first.
+A push to `main` that passes all three is published to GitHub Pages at
+<https://milesburton.com/aid-airlift/>. The build is static and uses relative paths, so `dist/` can also be
+served from any web server. Keep [THIRD-PARTY.md](../THIRD-PARTY.md) with it.
 
 ## Troubleshooting
 

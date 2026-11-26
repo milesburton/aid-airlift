@@ -4,6 +4,8 @@ A self-playing, isometric view of Somalia from the 1992 famine relief airlift at
 Baidoa to the withdrawal from Mogadishu. It is for teaching adults how aid reaches a crisis and
 what obstructs it. The viewer only watches.
 
+**Watch it: <https://milesburton.com/aid-airlift/>** (needs a browser with WebGL)
+
 Real data is shown as it is. Where records are missing, nothing is shown, except
 aircraft and vehicle movements, sites, armed incidents and the battle, which are a
 **reconstruction** and are labelled as one on screen.

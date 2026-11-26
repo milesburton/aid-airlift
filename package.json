@@ -1,6 +1,6 @@
 {
   "name": "aid-airlift",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "An observer's isometric view of the 1992 relief airlift to Somalia, built from real data",
   "license": "GPL-2.0-or-later",
